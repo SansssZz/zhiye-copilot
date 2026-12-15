@@ -10,11 +10,13 @@
 <span class="push tag" id="badge">本地工作台</span><button id="exit" class="plain" hidden>退出</button></header>
 <main>
 <div class="box login" id="login"><div class="art"><small>知页　/　KNOWLEDGE</small><svg viewBox="0 0 200 140" fill="none" stroke="#9ed5bc" stroke-width="1.4"><path d="M10 90l90 40 90-40-90-40z"/><path d="M10 70l90 40 90-40-90-40z" fill="#257361"/><path d="M10 50l90 40 90-40-90-40z" fill="#d6f7cf"/><path d="M55 49l45-20M72 56l45-20M89 63l30-13" stroke="#26715e" stroke-width="4"/></svg><h2>从问题出发，<br>回到原文核对。</h2></div>
-<form id="connect"><h2>连接研发知识库</h2><small>打开启动终端，复制 member 或 admin 后的令牌。令牌仅用于本次连接。</small><input required autocomplete="off" type="password" id="token" placeholder="粘贴本次访问令牌" aria-label="访问令牌"><button class="primary">进入工作台　→</button><small>Qwen3 · 本地推理　/　模拟研发制度</small></form></div>
+<form id="connect"><h2>登录知页工作台</h2><label>员工工号<input id="employee" required placeholder="请输入工号" autocomplete="username"></label><label>登录密码<input required autocomplete="current-password" type="password" id="password" placeholder="请输入密码"></label><label><input id="remember" type="checkbox" style="width:auto"> 在这台设备上保持登录 7 天</label><button class="primary">进入工作台　→</button><small>本机演示环境 · 请使用分配的员工或管理员账号</small></form></div>
 <div id="desk" hidden>
 <div class="grid" id="chat"><section><div class="row"><span class="tag" id="model"></span><button id="reset" class="plain push">＋ 新会话</button></div><h1>今天想查什么？</h1>
 <p class="sub">输入制度问题或工单号。用问号分隔多个问题，智能模式会逐项处理。</p>
-<form id="ask" class="box"><textarea id="q" maxlength="300" required placeholder="例如，新员工如何申请仓库访问权限？" aria-label="输入问题"></textarea><div class="foot"><select id="mode" aria-label="问答方式"><option value="auto">智能分流</option><option value="tools">工具协作</option><option value="dual">双角色核验</option><option value="rag">直接问答</option><option value="single">单角色选段</option><option value="extract">仅看候选原文</option></select><button class="primary push" id="send">提问　↑</button></div></form>
+<form id="ask" class="box"><textarea id="q" maxlength="300" required placeholder="例如，新员工如何申请仓库访问权限？" aria-label="输入问题"></textarea><div class="foot"><select id="mode" aria-label="问答方式"><option value="smart">智能助手</option><option value="deep">深度分析</option><option value="kb">知识库问答</option></select><button class="primary push" id="send">提问　↑</button></div></form>
+<small id="hint">自动选择聊天、查制度、查工单或统计用量</small>
+<details><summary>聊天记忆</summary><p>同一浏览器、同一角色共享一项长期偏好。请勿输入敏感资料。</p><div id="prefs"></div></details>
 <div id="progress" role="status"></div><div id="answers"></div></section>
 <aside><div class="box"><h3>试试这些问题</h3><div id="samples"></div></div><div class="box"><h3>运行概览</h3><p class="sub">当前角色最近 100 次请求</p><div id="stats" class="metrics"></div><p id="docsCount" class="sub"></p></div></aside></div>
 <section id="library" hidden><details class="box"><summary>检索图文与表格</summary><input id="findMedia" placeholder="输入图中内容或表格关键词"><button id="locate">检索</button><div id="regions"></div></details><h1>文档管理</h1><p class="sub" id="info"></p>
@@ -26,6 +28,7 @@
 <div class="row"><h2>数据 Copilot</h2><small class="push">当前角色 · 沿用上方统计范围</small></div>
 <form id="analyze" class="row"><input id="prompt" required maxlength="240" placeholder="按模式统计平均耗时" aria-label="数据问题"><button class="primary" id="go">生成报告</button></form>
 <div id="ideas" class="row"></div><div id="output" aria-live="polite"></div></section>
+<details class="box"><summary id="chatScore">Agent 对话评测</summary><p>离线固定用例，检查路由、工具轨迹及关键返回内容。开放对话不评判文采或事实正确性。</p><div class="scroll"><table><thead><tr><th>问题</th><th>预期 / 实际</th><th>调用</th><th>Tokens</th><th>结果</th></tr></thead><tbody id="chatCases"></tbody></table></div></details>
 <details class="box"><summary>检索评测 · 对比五种策略</summary><p>20 道模拟制度改写题，每题一份目标文档。点击行查看前五名未排第一的问题。</p><div class="scroll"><table><thead><tr><th>编码 / 策略</th><th>Top 1</th><th>Recall@5</th><th>Precision@5</th><th>MRR@5</th><th>NDCG@5</th><th>中位 ms</th></tr></thead><tbody id="ranking"></tbody></table></div><p id="miss"></p></details>
 <section id="tasks" class="box" hidden><h3>异步分析</h3><p class="sub">当前角色最近一万条请求 · 仅使用统计字段</p><div class="row"><button id="snapshot">生成用量快照</button><button id="warehouse">运行数据质量分析</button></div><div id="batchResult" aria-live="polite"></div></section><div id="numbers" class="metrics"></div>
 <div class="box"><h2>各模式表现</h2><p class="sub">平均耗时只统计实际调用模型的请求，排除缓存命中、原文预览和工单查询。</p><div class="scroll"><table><thead><tr><th>模式</th><th>请求</th><th>缓存命中</th><th>证据不足</th><th>平均耗时</th><th>Tokens</th><th>有帮助 / 已评价</th></tr></thead><tbody id="results"></tbody></table></div><p id="empty" class="sub"></p></div>
@@ -35,20 +38,20 @@
 <h3>统计文档引用</h3><p>从问答找到引用片段，再按文件名与版本匹配文档。COUNT(DISTINCT ...) 避免重复计数。问号由后端按顺序绑定参数。</p><pre id="docSql"></pre></details></section></main><div id="notice" role="alert"></div>
 <script>
 const $=id=>document.getElementById(id)
-let token='',session='',docs=[],admin=false,timer,epoch=0
+let employee='',session='',docs=[],admin=false,timer,epoch=0
 function note(msg){clearTimeout(timer);$('notice').textContent=msg;timer=setTimeout(()=>$('notice').textContent='',5500)}
 function add(root,tag,text,cls=''){const e=document.createElement(tag);e.className=cls;e.textContent=text;root.append(e);return e}
 function button(root,label,fn){const b=add(root,'button',label);b.onclick=fn;return b}
 window.onunhandledrejection=e=>note(e.reason.message)
 async function api(path,method='GET',body,stream=false){
-const mine=epoch,headers={Authorization:'Bearer '+token};if(typeof body==='string')headers['Content-Type']='application/json'
+const mine=epoch,headers={'X-Zhiye':'1'};if(typeof body==='string')headers['Content-Type']='application/json'
 const r=await fetch(path,{headers,method,body});if(mine!==epoch)throw Error('会话已切换')
-if(!r.ok){const d=(await r.json()).detail;throw Error(r.status===401?'令牌无效，请使用新版终端中的令牌':typeof d==='string'?d:'请求失败，请检查输入')}
+if(!r.ok){const d=(await r.json()).detail;throw Error(typeof d==='string'?d:'请求失败，请检查输入')}
 if(stream)return r; const result=await r.json();if(mine!==epoch)throw Error('会话已切换');return result}
 function reset(){session=crypto.randomUUID();$('answers').replaceChildren();$('q').value='';$('progress').textContent=''}
 function page(chat){$('insights').hidden=true;$('reports').classList.remove('active');$('chat').hidden=!chat;$('library').hidden=chat;$('talk').classList.toggle('active',chat);$('manage').classList.toggle('active',!chat)}
 $('reset').onclick=reset;$('talk').onclick=()=>page(true);$('manage').onclick=()=>page(false)
-$('exit').onclick=()=>location.reload()
+$('exit').onclick=async()=>{await api('/logout','POST');location.reload()}
 async function preview(box,id){
 const d=await api('/regions/'+id)
 const img=add(box,'img','');img.src='data:image/png;base64,'+d.png;img.style.maxWidth='100%'
@@ -71,7 +74,16 @@ async function rankings(){
  for(const v of [(run.model==='m3'?'M3':'Small')+' / '+name,run.top1,run.recall5,run.precision5,run.mrr,run.ndcg,run.median_ms.toFixed(1)])add(row,'td',String(v))
  row.style.cursor='pointer';row.onclick=()=>{$('miss').textContent=run.rows.filter(x=>x.rank!==1).map(x=>x.question+' → '+x.top[0]+'（目标 '+x.gold+'）').join(' · ')||'全部排在首位'}
  }}
+async function chatScores(){
+ const runs=await api('/evaluation/chat'),body=$('chatCases');body.replaceChildren()
+ $('chatScore').textContent='Agent 对话评测 · '+runs.filter(x=>x.passed).length+' / '+runs.length+' 通过'
+ for(const r of runs){
+ const row=add(body,'tr','')
+ for(const v of [r.q,r.expected+' / '+r.kind,r.budget.calls,r.budget.used,r.passed?'通过':'未通过'])add(row,'td',String(v))
+ row.title=r.path.join(' → ')
+ }}
 async function showReport(){
+chatScores().catch(()=>note('对话评测暂不可用'))
 rankings().catch(()=>note('评测结果暂不可用'))
 for(const name of ['chat','library'])$(name).hidden=true
 for(const name of ['talk','manage'])$(name).classList.remove('active')
@@ -93,12 +105,14 @@ $('modeSql').textContent=r.sql.modes;$('docSql').textContent=r.sql.sources
 $('reports').onclick=$('limit').onchange=$('reload').onclick=showReport
 async function refresh(){
 const stat=await api('/overview');admin=stat.role==='admin';docs=await api(admin?'/versions':'/documents')
-$('badge').textContent=admin?'管理员':'普通成员';$('model').textContent='Qwen3-1.7B · '+stat.device.toUpperCase()+' · '+stat.backend
+$('badge').textContent=employee+' · '+(admin?'管理员':'普通员工');$('model').textContent='Qwen3-1.7B · '+stat.device.toUpperCase()+' · '+stat.backend
 $('upload').hidden=$('past').hidden=!admin
 $('info').textContent='MD / TXT / DOCX / PDF'+(stat.ocr?' / PNG / JPG · 本地 OCR':'')+' · 每份不超过 5 MB'+(admin?' · 同名导入更新版本，恢复将沿用原版本权限':'')
 $('stats').replaceChildren();for(const [name,v] of [['请求',stat.count],['缓存命中',stat.cached],['拒答',stat.refusals],['中位耗时',stat.p50===null?'—':(stat.p50/1000).toFixed(2)+' s']]){const box=add($('stats'),'div','');add(box,'small',name);add(box,'b',v)}
 $('docsCount').textContent=docs.filter(d=>d.active!==0).length+' 份可见文档 · '+stat.feedback+' 条累计反馈';renderDocs()}
-$('connect').onsubmit=async e=>{e.preventDefault();token=$('token').value.trim();const login=await api('/session','POST');token=login.access;$('tasks').hidden=!login.jobs;await refresh();samples();$('token').value='';$('login').hidden=true;$('tabs').hidden=$('exit').hidden=$('desk').hidden=false;reset()}
+async function enter(){const login=await api('/me');employee=login.employee;$('tasks').hidden=!login.jobs;await refresh();samples();$('password').value='';$('login').hidden=true;$('tabs').hidden=$('exit').hidden=$('desk').hidden=false;reset()}
+$('connect').onsubmit=async e=>{e.preventDefault();await api('/login','POST',JSON.stringify({employee:$('employee').value.trim(),password:$('password').value,remember:$('remember').checked}));await enter()}
+enter().catch(e=>{if(e.message!=='请登录')note(e.message)})
 function renderDocs(){
 const list=$('list');list.replaceChildren()
 for(const d of docs){if(!d.name.toLowerCase().includes($('filter').value.toLowerCase())||(!d.active&&admin&&!$('archive').checked))continue
@@ -122,10 +136,7 @@ const bar=add(root,'div','','foot');for(const label of ['有帮助','需改进']
 button(bar,'复制回答',async()=>{await navigator.clipboard.writeText(a.answer);note('已复制')}).className='push'}
 $('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!$('send').disabled)$('ask').requestSubmit()}}
 $('ask').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim(),mine=session;if(!q)return;$('send').disabled=true;$('progress').textContent='正在连接…'
-try{if($('mode').value==='tools'){await collaborate(q,mine);await refresh();return}const r=await api('/ask/stream','POST',JSON.stringify({q,session,mode:$('mode').value}),true);const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();let buf='',finished=false
-while(true){const {value,done}=await reader.read();if(mine!==session){await reader.cancel();return}if(done)break;buf+=value;const lines=buf.split('\n');buf=lines.pop()
-for(const line of lines){if(!line)continue;const event=JSON.parse(line);if(event.error)throw Error(event.error);if(event.progress)$('progress').textContent=event.progress.step+'…';if(event.result){finished=true;card(q,event.result);if($('q').value.trim()===q)$('q').value=''}}}
-if(!finished)throw Error('连接中断，请重试');await refresh()
+try{await collaborate(q,mine);await refresh()
 }finally{$('send').disabled=false;$('progress').textContent=''}}
 for(const s of ['各模式的平均耗时','哪份文档被引用最多','每日请求量','各模式的好评率','按模式统计缓存命中率'])button($('ideas'),s,()=>{$('prompt').value=s}).className='plain'
 function saveReport(text){
@@ -152,18 +163,31 @@ $('analyze').onsubmit=async e=>{
  catch(err){$('output').textContent=err.message}finally{$('go').disabled=false}
 }
 $('limit').addEventListener('change',()=>$('output').replaceChildren())
+const device=localStorage.getItem('zhiye-device')||crypto.randomUUID()
+localStorage.setItem('zhiye-device',device)
+$('mode').onchange=()=>{$('hint').textContent=({smart:'自动选择聊天、查制度、查工单或统计用量',deep:'增加上下文预算，制度回答额外核验',kb:'仅查可见资料，保留原文出处'})[$('mode').value]}
+for(const cmd of ['记住简洁回答','记住详细回答','查看记忆','清除记忆'])button($('prefs'),cmd,()=>{if(!$('send').disabled){$('q').value=cmd;$('ask').requestSubmit()}})
 async function collaborate(q,mineSession){
- let a=await api('/assistant','POST',JSON.stringify({q,session}))
+ const body={q,session,device,mode:$('mode').value}
+ $('progress').textContent='正在判断意图并处理…'
+ const run=()=>api('/chat','POST',JSON.stringify(body))
+ let a=await run()
  if(mineSession!==session)return
  if(a.approval){
  if(!confirm('确认执行以下只读计划？\n'+a.plan.map(c=>c.name+' · '+c.question).join('\n')))return
- a=await api('/assistant','POST',JSON.stringify({q,session,approval:a.approval}))
+ body.approval=a.approval;body.q=a.resolved;a=await run()
  if(mineSession!==session)return
  }
+ if($('q').value.trim()===q)$('q').value=''
+ const info=a.budget.calls+' 次模型调用 · '+a.budget.used+' / '+a.budget.limit+' tokens'
+ if(a.card){card(q,a.card);add($('answers').firstChild,'small',info);return}
+ if(!a.results){
+ const el=document.createElement('article');$('answers').prepend(el);add(el,'h3',q);add(el,'p',a.answer,'fact');add(el,'small',info);return
+ }
  const root=document.createElement('article');$('answers').prepend(root)
- add(root,'small',a.path.join(' → '))
+ add(root,'small',info+' · '+a.path.join(' → '))
  add(root,'span',a.strategy+' · '+a.results.length+' 项工具调用','tag');add(root,'h3',q)
- for(const c of a.results){const d=c.output;add(root,'small',({manual:'知识检索',ticket:'工单查询',analytics:'数据查询'})[c.name]+' · '+c.question);add(root,'p',d.answer||d.summary||d.error)
+ for(const c of a.results){const d=c.output;add(root,'small',({manual:'知识检索',ticket:'工单查询',analytics:'数据查询'})[c.name]+' · '+c.question);add(root,'p',d.answer||d.summary||d.error,'fact');if(d.status==='denied')add(root,'small','不可访问')
  if(d.sources?.length)add(root,'small',d.sources.join(' · '))
  if(d.sql){const more=add(root,'details','');add(more,'summary','查看数据与 SQL');add(more,'p',d.rows.map(r=>r.category+'　'+r.amount+' '+d.unit).join('\n')+'\n'+d.sql)}}
  $('q').value=''

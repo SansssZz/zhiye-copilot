@@ -10,7 +10,7 @@ try{
  const p=await browser.newPage({viewport:{width:1360,height:850}})
  p.setDefaultTimeout(100000)
  p.on('pageerror',e=>console.error(e))
- await p.goto(url);await p.fill('#token',key);await p.click('#connect button');await p.waitForSelector('#desk')
+ await p.goto(url+'/classic');await p.fill('#employee','A001');await p.fill('#password',fs.readFileSync(db+'/初始账号.txt','utf8').split('A001  ')[1].split('\n')[0]);await p.click('#connect button');await p.waitForSelector('#desk')
  let i=0
  async function shot(label){
  await p.evaluate(label=>{
@@ -25,7 +25,7 @@ try{
  await p.click('#send');await p.waitForSelector('article');assert((await p.innerText('article')).includes('研发门户'))
  await p.locator('article details summary').first().click()
  await shot('02　核对回答引用的文档、版本与页码')
- await p.selectOption('#mode','tools')
+ await p.selectOption('#mode','smart')
  await p.fill('#q','工单 IT-102？各模式请求量？')
  await shot('03　一次查询工单和使用统计')
  await p.click('#send');await p.locator('article').nth(1).waitFor()

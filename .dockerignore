@@ -6,3 +6,12 @@
 !versions/
 !versions/retrieval.json
 !docker-requirements.txt
+!versions/chat-eval.json
+
+!skills.json
+!web/
+!web/index.html
+!web/style.css
+!web/dist/
+!web/dist/workspace.js
+!versions/benchmark.json

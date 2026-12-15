@@ -1,3 +1,23 @@
+from contextvars import ContextVar
+
+budget = ContextVar("budget", default=None)
+
+
+class Exhausted(Exception):
+    pass
+
+
+def charge(state, n, limit):
+    if state["calls"] >= 16 or state["used"] + n + limit > state["limit"]:
+        raise Exhausted
+    state["calls"] += 1
+    state["used"] += n
+
+
+def count_tokens(text):
+    return len(load()[0].encode(text, add_special_tokens=False))
+
+
 import os
 from functools import lru_cache
 
@@ -36,8 +56,13 @@ def generate(prompt, limit=80, usage=None):
         enable_thinking=False,
     )
     ids = tok(text, return_tensors="pt").to(model.device)
+    state = budget.get()
+    if state is not None:
+        charge(state, ids.input_ids.shape[1], limit)
     with torch.inference_mode():
         out = model.generate(**ids, max_new_tokens=limit, do_sample=False)
+    if state is not None:
+        state["used"] += out.shape[1] - ids.input_ids.shape[1]
     if usage is not None:
         usage.append(
             {

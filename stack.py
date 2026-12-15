@@ -44,6 +44,7 @@ def services(folder):
             os.environ,
             KB_REDIS=f"redis://:{password}@127.0.0.1:{port}/0",
             KB_PATH=str(folder),
+            KB_ACCOUNTS=str(folder.parent / "employees"),
             KB_PORT=os.getenv("KB_PORT", "8768"),
             KB_WARMUP="1",
             HF_HUB_OFFLINE="1",

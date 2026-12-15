@@ -1,5 +1,9 @@
 # 知页 · Zhiye Copilot
 
+**V23 本地工作台**　[八项升级与复现](versions/V16-V23.md) · [外部模型与本机 API](docs/API-SETUP.md) · [分项测试](versions/benchmark.json)
+[项目技术报告](docs/REPORT.md) · [工作台截图](site/workspace.png)
+
+**工号登录**　[首次登录与账号说明](versions/V15.md)。工作台已改用工号和密码，旧版令牌说明只适用于历史版本或兼容脚本。
 [在线体验](https://sanssszz.github.io/zhiye-copilot/) · [28 秒演示](site/demo.mp4) · [系统架构](docs/ARCHITECTURE.md) · [API](docs/API.md)
 
 面向研发团队的本地知识助手。试问“新员工申请仓库权限由谁审批？”，核对原文，再输入“工单 IT-101？各模式请求量？”查看工单状态和数据摘要。演示使用虚构制度和模拟工单。公开网页只在浏览器内返回匹配原文和评测结果。
@@ -13,6 +17,7 @@
 |V11|限流、缓存、观测与压测|[实验设计](versions/V11.md) · [原始数据](versions/performance.json)|
 |V12|图文问答与原文区域|[PDF 示例步骤](versions/V12.md)|
 |V13|构建、测试、演示|[交付说明](versions/V13.md)|
+|V14|多轮对话、预算、偏好与受限决策|[复现步骤](versions/V14.md) · [对话评测](versions/chat-eval.json)|
 
 ## 本地体验
 
@@ -25,7 +30,7 @@ uv pip install -r requirements.txt
 HF_HUB_OFFLINE=1 .venv/bin/python app.py
 ```
 
-打开 http://127.0.0.1:8766 ，用终端成员令牌查询。管理员可以导入、撤下或恢复文档。Mac OCR 需先运行 ./build-ocr.command。准备 MySQL、Redis 和 Java 参考 [本机服务](docs/NATIVE.md)。使用 ./start-suite.command 启动 8768 完整版。额外下载 BGE-M3、BGE-Reranker-v2-M3 和 Qwen3-VL-2B-Instruct 需要约 9 GB 磁盘，运行 .venv/bin/python fetch_plus.py 后用 ./start-pro.command 启动独立的 8773 实例。避免在低内存机器上同时加载多个版本。
+打开 http://127.0.0.1:8766 ，用 data/v2/初始账号.txt 中的工号密码登录。管理员可以导入、撤下或恢复文档。Mac OCR 需先运行 ./build-ocr.command。准备 MySQL、Redis 和 Java 参考 [本机服务](docs/NATIVE.md)。使用 ./start-suite.command 启动 8768 完整版。额外下载 BGE-M3、BGE-Reranker-v2-M3 和 Qwen3-VL-2B-Instruct 需要约 9 GB 磁盘，运行 .venv/bin/python fetch_plus.py 后用 ./start-pro.command 启动独立的 8773 实例。避免在低内存机器上同时加载多个版本。
 
 ## 测试和演示
 

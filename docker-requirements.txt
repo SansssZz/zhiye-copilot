@@ -16,3 +16,4 @@ transformers==4.57.6
 pymysql
 pyspark==4.0.5
 chdb
+mcp>=1.15,<2

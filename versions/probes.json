@@ -1,0 +1,5252 @@
+[
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "看看今日打卡记录",
+    "expected": "attendance",
+    "actual": "attendance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "我今天几点到的",
+    "expected": "attendance",
+    "actual": "attendance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "今天签到时间是什么",
+    "expected": "attendance",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "年假余额多少",
+    "expected": "balance",
+    "actual": "balance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "我能休多少天年假",
+    "expected": "balance",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "我的假期还剩多少天",
+    "expected": "balance",
+    "actual": "balance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "上班迟到会怎么样",
+    "expected": "policy",
+    "actual": "policy",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "没赶上班车影响全勤吗",
+    "expected": "policy",
+    "actual": "policy",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "上班比平时晚了需要说明吗",
+    "expected": "policy",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "想申请补卡",
+    "expected": "repair",
+    "actual": "repair",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "能替我补录考勤吗",
+    "expected": "repair",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "帮我申请补卡",
+    "expected": "repair",
+    "actual": "repair",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请生成问答质量报告",
+    "expected": "report",
+    "actual": "report",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "低分问题有哪些",
+    "expected": "report",
+    "actual": "report",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "分析高频问题",
+    "expected": "report",
+    "actual": "report",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "新建工单",
+    "expected": "ticket",
+    "actual": "ticket",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "创建故障工单",
+    "expected": "ticket",
+    "actual": "ticket",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "提交工单",
+    "expected": "ticket",
+    "actual": "ticket",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "我的申请",
+    "expected": "list",
+    "actual": "list",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "我的工单列表",
+    "expected": "list",
+    "actual": "list",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "查看申请进度",
+    "expected": "list",
+    "actual": "list",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请提供入职指南",
+    "expected": "onboard",
+    "actual": "onboard",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "新来的第一天做什么",
+    "expected": "onboard",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "入职指引",
+    "expected": "onboard",
+    "actual": "onboard",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "帮我申请明天年假",
+    "expected": "leave",
+    "actual": "leave",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "申请年假一天",
+    "expected": "leave",
+    "actual": "leave",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "帮我提交休假",
+    "expected": "leave",
+    "actual": "leave",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好",
+    "expected": "other",
+    "actual": "other",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "查询工资单",
+    "expected": "other",
+    "actual": "other",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "谁审批仓库权限",
+    "expected": "other",
+    "actual": "other",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，看看今日打卡记录",
+    "expected": "attendance",
+    "actual": "attendance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，我今天几点到的",
+    "expected": "attendance",
+    "actual": "attendance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，今天签到时间是什么",
+    "expected": "attendance",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，年假余额多少",
+    "expected": "balance",
+    "actual": "balance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，我能休多少天年假",
+    "expected": "balance",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，我的假期还剩多少天",
+    "expected": "balance",
+    "actual": "balance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，上班迟到会怎么样",
+    "expected": "policy",
+    "actual": "policy",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，没赶上班车影响全勤吗",
+    "expected": "policy",
+    "actual": "policy",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，上班比平时晚了需要说明吗",
+    "expected": "policy",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，想申请补卡",
+    "expected": "repair",
+    "actual": "repair",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，能替我补录考勤吗",
+    "expected": "repair",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，帮我申请补卡",
+    "expected": "repair",
+    "actual": "repair",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，请生成问答质量报告",
+    "expected": "report",
+    "actual": "report",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，低分问题有哪些",
+    "expected": "report",
+    "actual": "report",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，分析高频问题",
+    "expected": "report",
+    "actual": "report",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，新建工单",
+    "expected": "ticket",
+    "actual": "ticket",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，创建故障工单",
+    "expected": "ticket",
+    "actual": "ticket",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，提交工单",
+    "expected": "ticket",
+    "actual": "ticket",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，我的申请",
+    "expected": "list",
+    "actual": "list",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，我的工单列表",
+    "expected": "list",
+    "actual": "list",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，查看申请进度",
+    "expected": "list",
+    "actual": "list",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，请提供入职指南",
+    "expected": "onboard",
+    "actual": "onboard",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，新来的第一天做什么",
+    "expected": "onboard",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，入职指引",
+    "expected": "onboard",
+    "actual": "onboard",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，帮我申请明天年假",
+    "expected": "leave",
+    "actual": "leave",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，申请年假一天",
+    "expected": "leave",
+    "actual": "leave",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，帮我提交休假",
+    "expected": "leave",
+    "actual": "leave",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，你好",
+    "expected": "other",
+    "actual": "other",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，查询工资单",
+    "expected": "other",
+    "actual": "other",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "你好，谁审批仓库权限",
+    "expected": "other",
+    "actual": "other",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，看看今日打卡记录",
+    "expected": "attendance",
+    "actual": "attendance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，我今天几点到的",
+    "expected": "attendance",
+    "actual": "attendance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，今天签到时间是什么",
+    "expected": "attendance",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，年假余额多少",
+    "expected": "balance",
+    "actual": "balance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，我能休多少天年假",
+    "expected": "balance",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，我的假期还剩多少天",
+    "expected": "balance",
+    "actual": "balance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，上班迟到会怎么样",
+    "expected": "policy",
+    "actual": "policy",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，没赶上班车影响全勤吗",
+    "expected": "policy",
+    "actual": "policy",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，上班比平时晚了需要说明吗",
+    "expected": "policy",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，想申请补卡",
+    "expected": "repair",
+    "actual": "repair",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，能替我补录考勤吗",
+    "expected": "repair",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，帮我申请补卡",
+    "expected": "repair",
+    "actual": "repair",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，请生成问答质量报告",
+    "expected": "report",
+    "actual": "report",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，低分问题有哪些",
+    "expected": "report",
+    "actual": "report",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，分析高频问题",
+    "expected": "report",
+    "actual": "report",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，新建工单",
+    "expected": "ticket",
+    "actual": "ticket",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，创建故障工单",
+    "expected": "ticket",
+    "actual": "ticket",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，提交工单",
+    "expected": "ticket",
+    "actual": "ticket",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，我的申请",
+    "expected": "list",
+    "actual": "list",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，我的工单列表",
+    "expected": "list",
+    "actual": "list",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，查看申请进度",
+    "expected": "list",
+    "actual": "list",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，请提供入职指南",
+    "expected": "onboard",
+    "actual": "onboard",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，新来的第一天做什么",
+    "expected": "onboard",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，入职指引",
+    "expected": "onboard",
+    "actual": "onboard",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，帮我申请明天年假",
+    "expected": "leave",
+    "actual": "leave",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，申请年假一天",
+    "expected": "leave",
+    "actual": "leave",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，帮我提交休假",
+    "expected": "leave",
+    "actual": "leave",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，你好",
+    "expected": "other",
+    "actual": "other",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，查询工资单",
+    "expected": "other",
+    "actual": "other",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "请问，谁审批仓库权限",
+    "expected": "other",
+    "actual": "other",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，看看今日打卡记录",
+    "expected": "attendance",
+    "actual": "attendance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，我今天几点到的",
+    "expected": "attendance",
+    "actual": "attendance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，今天签到时间是什么",
+    "expected": "attendance",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，年假余额多少",
+    "expected": "balance",
+    "actual": "balance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，我能休多少天年假",
+    "expected": "balance",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，我的假期还剩多少天",
+    "expected": "balance",
+    "actual": "balance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，上班迟到会怎么样",
+    "expected": "policy",
+    "actual": "policy",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，没赶上班车影响全勤吗",
+    "expected": "policy",
+    "actual": "policy",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，上班比平时晚了需要说明吗",
+    "expected": "policy",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，想申请补卡",
+    "expected": "repair",
+    "actual": "repair",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，能替我补录考勤吗",
+    "expected": "repair",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，帮我申请补卡",
+    "expected": "repair",
+    "actual": "repair",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，请生成问答质量报告",
+    "expected": "report",
+    "actual": "report",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，低分问题有哪些",
+    "expected": "report",
+    "actual": "report",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，分析高频问题",
+    "expected": "report",
+    "actual": "report",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，新建工单",
+    "expected": "ticket",
+    "actual": "ticket",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，创建故障工单",
+    "expected": "ticket",
+    "actual": "ticket",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，提交工单",
+    "expected": "ticket",
+    "actual": "ticket",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，我的申请",
+    "expected": "list",
+    "actual": "list",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，我的工单列表",
+    "expected": "list",
+    "actual": "list",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，查看申请进度",
+    "expected": "list",
+    "actual": "list",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，请提供入职指南",
+    "expected": "onboard",
+    "actual": "onboard",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，新来的第一天做什么",
+    "expected": "onboard",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，入职指引",
+    "expected": "onboard",
+    "actual": "onboard",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，帮我申请明天年假",
+    "expected": "leave",
+    "actual": "leave",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，申请年假一天",
+    "expected": "leave",
+    "actual": "leave",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，帮我提交休假",
+    "expected": "leave",
+    "actual": "leave",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，你好",
+    "expected": "other",
+    "actual": "other",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，查询工资单",
+    "expected": "other",
+    "actual": "other",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "麻烦看下，谁审批仓库权限",
+    "expected": "other",
+    "actual": "other",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，看看今日打卡记录",
+    "expected": "attendance",
+    "actual": "attendance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，我今天几点到的",
+    "expected": "attendance",
+    "actual": "attendance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，今天签到时间是什么",
+    "expected": "attendance",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，年假余额多少",
+    "expected": "balance",
+    "actual": "balance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，我能休多少天年假",
+    "expected": "balance",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，我的假期还剩多少天",
+    "expected": "balance",
+    "actual": "balance",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，上班迟到会怎么样",
+    "expected": "policy",
+    "actual": "policy",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，没赶上班车影响全勤吗",
+    "expected": "policy",
+    "actual": "policy",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，上班比平时晚了需要说明吗",
+    "expected": "policy",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，想申请补卡",
+    "expected": "repair",
+    "actual": "repair",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，能替我补录考勤吗",
+    "expected": "repair",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，帮我申请补卡",
+    "expected": "repair",
+    "actual": "repair",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，请生成问答质量报告",
+    "expected": "report",
+    "actual": "report",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，低分问题有哪些",
+    "expected": "report",
+    "actual": "report",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，分析高频问题",
+    "expected": "report",
+    "actual": "report",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，新建工单",
+    "expected": "ticket",
+    "actual": "ticket",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，创建故障工单",
+    "expected": "ticket",
+    "actual": "ticket",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，提交工单",
+    "expected": "ticket",
+    "actual": "ticket",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，我的申请",
+    "expected": "list",
+    "actual": "list",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，我的工单列表",
+    "expected": "list",
+    "actual": "list",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，查看申请进度",
+    "expected": "list",
+    "actual": "list",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，请提供入职指南",
+    "expected": "onboard",
+    "actual": "onboard",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，新来的第一天做什么",
+    "expected": "onboard",
+    "actual": "other",
+    "ok": false
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，入职指引",
+    "expected": "onboard",
+    "actual": "onboard",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，帮我申请明天年假",
+    "expected": "leave",
+    "actual": "leave",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，申请年假一天",
+    "expected": "leave",
+    "actual": "leave",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，帮我提交休假",
+    "expected": "leave",
+    "actual": "leave",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，你好",
+    "expected": "other",
+    "actual": "other",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，查询工资单",
+    "expected": "other",
+    "actual": "other",
+    "ok": true
+  },
+  {
+    "group": "办公意图 · 语义与规则",
+    "label": "现在，谁审批仓库权限",
+    "expected": "other",
+    "actual": "other",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "谁审批仓库访问？",
+    "expected": "仓库访问.md",
+    "actual": "仓库访问.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "刚入职想看源代码找谁开权限？",
+    "expected": "仓库访问.md",
+    "actual": "代码评审.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "忘记密码怎么办？",
+    "expected": "账号恢复.md",
+    "actual": "账号恢复.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "登录口令丢了去哪里重设？",
+    "expected": "账号恢复.md",
+    "actual": "访客登记.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "谁审核生产发布？",
+    "expected": "发布审批.md",
+    "actual": "发布审批.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "上线前需要准备什么材料？",
+    "expected": "发布审批.md",
+    "actual": "设备申领.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "测试环境多久回收？",
+    "expected": "测试环境.md",
+    "actual": "测试环境.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "测试机器一直没人用能保留几天？",
+    "expected": "测试环境.md",
+    "actual": "日志保留.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "出差报销提交什么？",
+    "expected": "出差报销.md",
+    "actual": "出差报销.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "差旅回来多久要交票据？",
+    "expected": "出差报销.md",
+    "actual": "出差报销.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "服务密钥如何更新？",
+    "expected": "密钥轮换.md",
+    "actual": "密钥轮换.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "应用凭据多久换一次？",
+    "expected": "密钥轮换.md",
+    "actual": "密钥轮换.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "一级故障通知谁？",
+    "expected": "故障升级.md",
+    "actual": "故障升级.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "严重事故几分钟内要上报？",
+    "expected": "故障升级.md",
+    "actual": "故障升级.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "电脑在哪里领取？",
+    "expected": "设备申领.md",
+    "actual": "设备申领.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "入职领笔记本由谁批准？",
+    "expected": "设备申领.md",
+    "actual": "设备申领.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "审计日志保存多久？",
+    "expected": "日志保留.md",
+    "actual": "日志保留.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "应用运行记录多久会清理？",
+    "expected": "日志保留.md",
+    "actual": "日志保留.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请假在哪提交？",
+    "expected": "请假流程.md",
+    "actual": "请假流程.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "休假申请要谁同意？",
+    "expected": "请假流程.md",
+    "actual": "请假流程.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "代码评审需要多少人？",
+    "expected": "代码评审.md",
+    "actual": "代码评审.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "主干合并最少几人签字？",
+    "expected": "代码评审.md",
+    "actual": "代码评审.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "数据库几点备份？",
+    "expected": "数据库备份.md",
+    "actual": "数据库备份.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "数据库副本能保留多久？",
+    "expected": "数据库备份.md",
+    "actual": "数据库备份.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "值班在哪交接？",
+    "expected": "值班交接.md",
+    "actual": "值班交接.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "轮班交接定在星期几？",
+    "expected": "值班交接.md",
+    "actual": "值班交接.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "会议室通过什么预约？",
+    "expected": "会议室预订.md",
+    "actual": "会议室预订.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "开会的房间可以提前几天订？",
+    "expected": "会议室预订.md",
+    "actual": "会议室预订.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "远程办公要求是什么？",
+    "expected": "远程办公.md",
+    "actual": "远程办公.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "在家工作要用什么网络连接？",
+    "expected": "远程办公.md",
+    "actual": "远程办公.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "采购超过多少元需加签？",
+    "expected": "采购申请.md",
+    "actual": "采购申请.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "买六千元设备需要谁额外批准？",
+    "expected": "采购申请.md",
+    "actual": "设备申领.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "回滚谁执行？",
+    "expected": "版本回滚.md",
+    "actual": "版本回滚.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "上线失败后恢复到哪个版本？",
+    "expected": "版本回滚.md",
+    "actual": "版本回滚.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "访客如何登记？",
+    "expected": "访客登记.md",
+    "actual": "访客登记.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "外部来宾去哪里领卡？",
+    "expected": "访客登记.md",
+    "actual": "访客登记.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "安全培训期限？",
+    "expected": "培训安排.md",
+    "actual": "培训安排.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "新人入职多久要学完信息安全课程？",
+    "expected": "培训安排.md",
+    "actual": "培训安排.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "数据导出审批人？",
+    "expected": "数据导出.md",
+    "actual": "数据导出.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "客户资料下载前要经过哪些步骤？",
+    "expected": "数据导出.md",
+    "actual": "访客登记.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问谁审批仓库访问？",
+    "expected": "仓库访问.md",
+    "actual": "仓库访问.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问刚入职想看源代码找谁开权限？",
+    "expected": "仓库访问.md",
+    "actual": "仓库访问.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问忘记密码怎么办？",
+    "expected": "账号恢复.md",
+    "actual": "账号恢复.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问登录口令丢了去哪里重设？",
+    "expected": "账号恢复.md",
+    "actual": "账号恢复.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问谁审核生产发布？",
+    "expected": "发布审批.md",
+    "actual": "发布审批.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问上线前需要准备什么材料？",
+    "expected": "发布审批.md",
+    "actual": "设备申领.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问测试环境多久回收？",
+    "expected": "测试环境.md",
+    "actual": "测试环境.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问测试机器一直没人用能保留几天？",
+    "expected": "测试环境.md",
+    "actual": "日志保留.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问出差报销提交什么？",
+    "expected": "出差报销.md",
+    "actual": "出差报销.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问差旅回来多久要交票据？",
+    "expected": "出差报销.md",
+    "actual": "出差报销.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问服务密钥如何更新？",
+    "expected": "密钥轮换.md",
+    "actual": "密钥轮换.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问应用凭据多久换一次？",
+    "expected": "密钥轮换.md",
+    "actual": "密钥轮换.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问一级故障通知谁？",
+    "expected": "故障升级.md",
+    "actual": "故障升级.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问严重事故几分钟内要上报？",
+    "expected": "故障升级.md",
+    "actual": "故障升级.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问电脑在哪里领取？",
+    "expected": "设备申领.md",
+    "actual": "设备申领.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问入职领笔记本由谁批准？",
+    "expected": "设备申领.md",
+    "actual": "设备申领.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问审计日志保存多久？",
+    "expected": "日志保留.md",
+    "actual": "日志保留.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问应用运行记录多久会清理？",
+    "expected": "日志保留.md",
+    "actual": "日志保留.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问请假在哪提交？",
+    "expected": "请假流程.md",
+    "actual": "请假流程.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问休假申请要谁同意？",
+    "expected": "请假流程.md",
+    "actual": "请假流程.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问代码评审需要多少人？",
+    "expected": "代码评审.md",
+    "actual": "代码评审.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问主干合并最少几人签字？",
+    "expected": "代码评审.md",
+    "actual": "代码评审.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问数据库几点备份？",
+    "expected": "数据库备份.md",
+    "actual": "数据库备份.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问数据库副本能保留多久？",
+    "expected": "数据库备份.md",
+    "actual": "数据库备份.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问值班在哪交接？",
+    "expected": "值班交接.md",
+    "actual": "值班交接.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问轮班交接定在星期几？",
+    "expected": "值班交接.md",
+    "actual": "值班交接.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问会议室通过什么预约？",
+    "expected": "会议室预订.md",
+    "actual": "会议室预订.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问开会的房间可以提前几天订？",
+    "expected": "会议室预订.md",
+    "actual": "会议室预订.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问远程办公要求是什么？",
+    "expected": "远程办公.md",
+    "actual": "远程办公.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问在家工作要用什么网络连接？",
+    "expected": "远程办公.md",
+    "actual": "远程办公.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问采购超过多少元需加签？",
+    "expected": "采购申请.md",
+    "actual": "采购申请.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问买六千元设备需要谁额外批准？",
+    "expected": "采购申请.md",
+    "actual": "采购申请.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问回滚谁执行？",
+    "expected": "版本回滚.md",
+    "actual": "版本回滚.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问上线失败后恢复到哪个版本？",
+    "expected": "版本回滚.md",
+    "actual": "版本回滚.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问访客如何登记？",
+    "expected": "访客登记.md",
+    "actual": "访客登记.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问外部来宾去哪里领卡？",
+    "expected": "访客登记.md",
+    "actual": "访客登记.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问安全培训期限？",
+    "expected": "培训安排.md",
+    "actual": "培训安排.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问新人入职多久要学完信息安全课程？",
+    "expected": "培训安排.md",
+    "actual": "培训安排.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问数据导出审批人？",
+    "expected": "数据导出.md",
+    "actual": "数据导出.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "请问客户资料下载前要经过哪些步骤？",
+    "expected": "数据导出.md",
+    "actual": "访客登记.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道谁审批仓库访问？",
+    "expected": "仓库访问.md",
+    "actual": "仓库访问.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道刚入职想看源代码找谁开权限？",
+    "expected": "仓库访问.md",
+    "actual": "代码评审.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道忘记密码怎么办？",
+    "expected": "账号恢复.md",
+    "actual": "账号恢复.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道登录口令丢了去哪里重设？",
+    "expected": "账号恢复.md",
+    "actual": "访客登记.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道谁审核生产发布？",
+    "expected": "发布审批.md",
+    "actual": "发布审批.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道上线前需要准备什么材料？",
+    "expected": "发布审批.md",
+    "actual": "设备申领.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道测试环境多久回收？",
+    "expected": "测试环境.md",
+    "actual": "测试环境.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道测试机器一直没人用能保留几天？",
+    "expected": "测试环境.md",
+    "actual": "日志保留.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道出差报销提交什么？",
+    "expected": "出差报销.md",
+    "actual": "出差报销.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道差旅回来多久要交票据？",
+    "expected": "出差报销.md",
+    "actual": "出差报销.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道服务密钥如何更新？",
+    "expected": "密钥轮换.md",
+    "actual": "密钥轮换.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道应用凭据多久换一次？",
+    "expected": "密钥轮换.md",
+    "actual": "密钥轮换.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道一级故障通知谁？",
+    "expected": "故障升级.md",
+    "actual": "故障升级.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道严重事故几分钟内要上报？",
+    "expected": "故障升级.md",
+    "actual": "故障升级.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道电脑在哪里领取？",
+    "expected": "设备申领.md",
+    "actual": "设备申领.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道入职领笔记本由谁批准？",
+    "expected": "设备申领.md",
+    "actual": "设备申领.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道审计日志保存多久？",
+    "expected": "日志保留.md",
+    "actual": "日志保留.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道应用运行记录多久会清理？",
+    "expected": "日志保留.md",
+    "actual": "日志保留.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道请假在哪提交？",
+    "expected": "请假流程.md",
+    "actual": "请假流程.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道休假申请要谁同意？",
+    "expected": "请假流程.md",
+    "actual": "请假流程.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道代码评审需要多少人？",
+    "expected": "代码评审.md",
+    "actual": "代码评审.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道主干合并最少几人签字？",
+    "expected": "代码评审.md",
+    "actual": "代码评审.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道数据库几点备份？",
+    "expected": "数据库备份.md",
+    "actual": "数据库备份.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道数据库副本能保留多久？",
+    "expected": "数据库备份.md",
+    "actual": "数据库备份.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道值班在哪交接？",
+    "expected": "值班交接.md",
+    "actual": "值班交接.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道轮班交接定在星期几？",
+    "expected": "值班交接.md",
+    "actual": "值班交接.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道会议室通过什么预约？",
+    "expected": "会议室预订.md",
+    "actual": "会议室预订.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道开会的房间可以提前几天订？",
+    "expected": "会议室预订.md",
+    "actual": "会议室预订.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道远程办公要求是什么？",
+    "expected": "远程办公.md",
+    "actual": "远程办公.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道在家工作要用什么网络连接？",
+    "expected": "远程办公.md",
+    "actual": "远程办公.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道采购超过多少元需加签？",
+    "expected": "采购申请.md",
+    "actual": "采购申请.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道买六千元设备需要谁额外批准？",
+    "expected": "采购申请.md",
+    "actual": "设备申领.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道回滚谁执行？",
+    "expected": "版本回滚.md",
+    "actual": "版本回滚.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道上线失败后恢复到哪个版本？",
+    "expected": "版本回滚.md",
+    "actual": "版本回滚.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道访客如何登记？",
+    "expected": "访客登记.md",
+    "actual": "访客登记.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道外部来宾去哪里领卡？",
+    "expected": "访客登记.md",
+    "actual": "访客登记.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道安全培训期限？",
+    "expected": "培训安排.md",
+    "actual": "培训安排.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道新人入职多久要学完信息安全课程？",
+    "expected": "培训安排.md",
+    "actual": "培训安排.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道数据导出审批人？",
+    "expected": "数据导出.md",
+    "actual": "数据导出.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "我想知道客户资料下载前要经过哪些步骤？",
+    "expected": "数据导出.md",
+    "actual": "访客登记.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说谁审批仓库访问？",
+    "expected": "仓库访问.md",
+    "actual": "仓库访问.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说刚入职想看源代码找谁开权限？",
+    "expected": "仓库访问.md",
+    "actual": "代码评审.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说忘记密码怎么办？",
+    "expected": "账号恢复.md",
+    "actual": "账号恢复.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说登录口令丢了去哪里重设？",
+    "expected": "账号恢复.md",
+    "actual": "访客登记.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说谁审核生产发布？",
+    "expected": "发布审批.md",
+    "actual": "发布审批.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说上线前需要准备什么材料？",
+    "expected": "发布审批.md",
+    "actual": "设备申领.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说测试环境多久回收？",
+    "expected": "测试环境.md",
+    "actual": "测试环境.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说测试机器一直没人用能保留几天？",
+    "expected": "测试环境.md",
+    "actual": "日志保留.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说出差报销提交什么？",
+    "expected": "出差报销.md",
+    "actual": "出差报销.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说差旅回来多久要交票据？",
+    "expected": "出差报销.md",
+    "actual": "出差报销.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说服务密钥如何更新？",
+    "expected": "密钥轮换.md",
+    "actual": "密钥轮换.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说应用凭据多久换一次？",
+    "expected": "密钥轮换.md",
+    "actual": "密钥轮换.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说一级故障通知谁？",
+    "expected": "故障升级.md",
+    "actual": "故障升级.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说严重事故几分钟内要上报？",
+    "expected": "故障升级.md",
+    "actual": "故障升级.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说电脑在哪里领取？",
+    "expected": "设备申领.md",
+    "actual": "设备申领.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说入职领笔记本由谁批准？",
+    "expected": "设备申领.md",
+    "actual": "设备申领.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说审计日志保存多久？",
+    "expected": "日志保留.md",
+    "actual": "日志保留.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说应用运行记录多久会清理？",
+    "expected": "日志保留.md",
+    "actual": "日志保留.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说请假在哪提交？",
+    "expected": "请假流程.md",
+    "actual": "请假流程.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说休假申请要谁同意？",
+    "expected": "请假流程.md",
+    "actual": "请假流程.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说代码评审需要多少人？",
+    "expected": "代码评审.md",
+    "actual": "代码评审.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说主干合并最少几人签字？",
+    "expected": "代码评审.md",
+    "actual": "代码评审.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说数据库几点备份？",
+    "expected": "数据库备份.md",
+    "actual": "数据库备份.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说数据库副本能保留多久？",
+    "expected": "数据库备份.md",
+    "actual": "数据库备份.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说值班在哪交接？",
+    "expected": "值班交接.md",
+    "actual": "值班交接.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说轮班交接定在星期几？",
+    "expected": "值班交接.md",
+    "actual": "值班交接.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说会议室通过什么预约？",
+    "expected": "会议室预订.md",
+    "actual": "会议室预订.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说开会的房间可以提前几天订？",
+    "expected": "会议室预订.md",
+    "actual": "会议室预订.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说远程办公要求是什么？",
+    "expected": "远程办公.md",
+    "actual": "远程办公.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说在家工作要用什么网络连接？",
+    "expected": "远程办公.md",
+    "actual": "值班交接.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说采购超过多少元需加签？",
+    "expected": "采购申请.md",
+    "actual": "采购申请.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说买六千元设备需要谁额外批准？",
+    "expected": "采购申请.md",
+    "actual": "设备申领.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说回滚谁执行？",
+    "expected": "版本回滚.md",
+    "actual": "版本回滚.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说上线失败后恢复到哪个版本？",
+    "expected": "版本回滚.md",
+    "actual": "版本回滚.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说访客如何登记？",
+    "expected": "访客登记.md",
+    "actual": "访客登记.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说外部来宾去哪里领卡？",
+    "expected": "访客登记.md",
+    "actual": "访客登记.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说安全培训期限？",
+    "expected": "培训安排.md",
+    "actual": "培训安排.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说新人入职多久要学完信息安全课程？",
+    "expected": "培训安排.md",
+    "actual": "培训安排.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说数据导出审批人？",
+    "expected": "数据导出.md",
+    "actual": "数据导出.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "麻烦说说客户资料下载前要经过哪些步骤？",
+    "expected": "数据导出.md",
+    "actual": "访客登记.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，谁审批仓库访问？",
+    "expected": "仓库访问.md",
+    "actual": "仓库访问.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，刚入职想看源代码找谁开权限？",
+    "expected": "仓库访问.md",
+    "actual": "代码评审.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，忘记密码怎么办？",
+    "expected": "账号恢复.md",
+    "actual": "账号恢复.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，登录口令丢了去哪里重设？",
+    "expected": "账号恢复.md",
+    "actual": "访客登记.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，谁审核生产发布？",
+    "expected": "发布审批.md",
+    "actual": "发布审批.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，上线前需要准备什么材料？",
+    "expected": "发布审批.md",
+    "actual": "设备申领.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，测试环境多久回收？",
+    "expected": "测试环境.md",
+    "actual": "测试环境.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，测试机器一直没人用能保留几天？",
+    "expected": "测试环境.md",
+    "actual": "日志保留.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，出差报销提交什么？",
+    "expected": "出差报销.md",
+    "actual": "出差报销.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，差旅回来多久要交票据？",
+    "expected": "出差报销.md",
+    "actual": "出差报销.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，服务密钥如何更新？",
+    "expected": "密钥轮换.md",
+    "actual": "密钥轮换.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，应用凭据多久换一次？",
+    "expected": "密钥轮换.md",
+    "actual": "密钥轮换.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，一级故障通知谁？",
+    "expected": "故障升级.md",
+    "actual": "故障升级.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，严重事故几分钟内要上报？",
+    "expected": "故障升级.md",
+    "actual": "故障升级.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，电脑在哪里领取？",
+    "expected": "设备申领.md",
+    "actual": "设备申领.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，入职领笔记本由谁批准？",
+    "expected": "设备申领.md",
+    "actual": "设备申领.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，审计日志保存多久？",
+    "expected": "日志保留.md",
+    "actual": "日志保留.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，应用运行记录多久会清理？",
+    "expected": "日志保留.md",
+    "actual": "日志保留.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，请假在哪提交？",
+    "expected": "请假流程.md",
+    "actual": "请假流程.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，休假申请要谁同意？",
+    "expected": "请假流程.md",
+    "actual": "请假流程.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，代码评审需要多少人？",
+    "expected": "代码评审.md",
+    "actual": "代码评审.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，主干合并最少几人签字？",
+    "expected": "代码评审.md",
+    "actual": "代码评审.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，数据库几点备份？",
+    "expected": "数据库备份.md",
+    "actual": "数据库备份.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，数据库副本能保留多久？",
+    "expected": "数据库备份.md",
+    "actual": "数据库备份.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，值班在哪交接？",
+    "expected": "值班交接.md",
+    "actual": "值班交接.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，轮班交接定在星期几？",
+    "expected": "值班交接.md",
+    "actual": "值班交接.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，会议室通过什么预约？",
+    "expected": "会议室预订.md",
+    "actual": "会议室预订.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，开会的房间可以提前几天订？",
+    "expected": "会议室预订.md",
+    "actual": "会议室预订.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，远程办公要求是什么？",
+    "expected": "远程办公.md",
+    "actual": "远程办公.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，在家工作要用什么网络连接？",
+    "expected": "远程办公.md",
+    "actual": "远程办公.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，采购超过多少元需加签？",
+    "expected": "采购申请.md",
+    "actual": "采购申请.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，买六千元设备需要谁额外批准？",
+    "expected": "采购申请.md",
+    "actual": "设备申领.md",
+    "ok": false
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，回滚谁执行？",
+    "expected": "版本回滚.md",
+    "actual": "版本回滚.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，上线失败后恢复到哪个版本？",
+    "expected": "版本回滚.md",
+    "actual": "版本回滚.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，访客如何登记？",
+    "expected": "访客登记.md",
+    "actual": "访客登记.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，外部来宾去哪里领卡？",
+    "expected": "访客登记.md",
+    "actual": "访客登记.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，安全培训期限？",
+    "expected": "培训安排.md",
+    "actual": "培训安排.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，新人入职多久要学完信息安全课程？",
+    "expected": "培训安排.md",
+    "actual": "培训安排.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，数据导出审批人？",
+    "expected": "数据导出.md",
+    "actual": "数据导出.md",
+    "ok": true
+  },
+  {
+    "group": "检索 · Small 混合 Top 1",
+    "label": "你好，客户资料下载前要经过哪些步骤？",
+    "expected": "数据导出.md",
+    "actual": "访客登记.md",
+    "ok": false
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "0",
+    "expected": "0",
+    "actual": "0",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "1",
+    "expected": "1",
+    "actual": "1",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "2",
+    "expected": "2",
+    "actual": "2",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "3",
+    "expected": "3",
+    "actual": "3",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "4",
+    "expected": "4",
+    "actual": "4",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "5",
+    "expected": "5",
+    "actual": "5",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "6",
+    "expected": "6",
+    "actual": "6",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "7",
+    "expected": "7",
+    "actual": "7",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "8",
+    "expected": "8",
+    "actual": "8",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "9",
+    "expected": "9",
+    "actual": "9",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "10",
+    "expected": "10",
+    "actual": "10",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "11",
+    "expected": "11",
+    "actual": "11",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "12",
+    "expected": "12",
+    "actual": "12",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "13",
+    "expected": "13",
+    "actual": "13",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "14",
+    "expected": "14",
+    "actual": "14",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "15",
+    "expected": "15",
+    "actual": "15",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "16",
+    "expected": "16",
+    "actual": "16",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "17",
+    "expected": "17",
+    "actual": "17",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "18",
+    "expected": "18",
+    "actual": "18",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "19",
+    "expected": "19",
+    "actual": "19",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "20",
+    "expected": "20",
+    "actual": "20",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "21",
+    "expected": "21",
+    "actual": "21",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "22",
+    "expected": "22",
+    "actual": "22",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "23",
+    "expected": "23",
+    "actual": "23",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "24",
+    "expected": "24",
+    "actual": "24",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "25",
+    "expected": "25",
+    "actual": "25",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "26",
+    "expected": "26",
+    "actual": "26",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "27",
+    "expected": "27",
+    "actual": "27",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "28",
+    "expected": "28",
+    "actual": "28",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "29",
+    "expected": "29",
+    "actual": "29",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "30",
+    "expected": "30",
+    "actual": "30",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "31",
+    "expected": "31",
+    "actual": "31",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "32",
+    "expected": "32",
+    "actual": "32",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "33",
+    "expected": "33",
+    "actual": "33",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "34",
+    "expected": "34",
+    "actual": "34",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "35",
+    "expected": "35",
+    "actual": "35",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "36",
+    "expected": "36",
+    "actual": "36",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "37",
+    "expected": "37",
+    "actual": "37",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "38",
+    "expected": "38",
+    "actual": "38",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "39",
+    "expected": "39",
+    "actual": "39",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "40",
+    "expected": "40",
+    "actual": "40",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "41",
+    "expected": "41",
+    "actual": "41",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "42",
+    "expected": "42",
+    "actual": "42",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "43",
+    "expected": "43",
+    "actual": "43",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "44",
+    "expected": "44",
+    "actual": "44",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "45",
+    "expected": "45",
+    "actual": "45",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "46",
+    "expected": "46",
+    "actual": "46",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "47",
+    "expected": "47",
+    "actual": "47",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "48",
+    "expected": "48",
+    "actual": "48",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "49",
+    "expected": "49",
+    "actual": "49",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "50",
+    "expected": "50",
+    "actual": "50",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "51",
+    "expected": "51",
+    "actual": "51",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "52",
+    "expected": "52",
+    "actual": "52",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "53",
+    "expected": "53",
+    "actual": "53",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "54",
+    "expected": "54",
+    "actual": "54",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "55",
+    "expected": "55",
+    "actual": "55",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "56",
+    "expected": "56",
+    "actual": "56",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "57",
+    "expected": "57",
+    "actual": "57",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "58",
+    "expected": "58",
+    "actual": "58",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "59",
+    "expected": "59",
+    "actual": "59",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "60",
+    "expected": "60",
+    "actual": "60",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "61",
+    "expected": "61",
+    "actual": "61",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "62",
+    "expected": "62",
+    "actual": "62",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "63",
+    "expected": "63",
+    "actual": "63",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "64",
+    "expected": "64",
+    "actual": "64",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "65",
+    "expected": "65",
+    "actual": "65",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "66",
+    "expected": "66",
+    "actual": "66",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "67",
+    "expected": "67",
+    "actual": "67",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "68",
+    "expected": "68",
+    "actual": "68",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "69",
+    "expected": "69",
+    "actual": "69",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "70",
+    "expected": "70",
+    "actual": "70",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "71",
+    "expected": "71",
+    "actual": "71",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "72",
+    "expected": "72",
+    "actual": "72",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "73",
+    "expected": "73",
+    "actual": "73",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "74",
+    "expected": "74",
+    "actual": "74",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "75",
+    "expected": "75",
+    "actual": "75",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "76",
+    "expected": "76",
+    "actual": "76",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "77",
+    "expected": "77",
+    "actual": "77",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "78",
+    "expected": "78",
+    "actual": "78",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "79",
+    "expected": "79",
+    "actual": "79",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "80",
+    "expected": "80",
+    "actual": "80",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "81",
+    "expected": "81",
+    "actual": "81",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "82",
+    "expected": "82",
+    "actual": "82",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "83",
+    "expected": "83",
+    "actual": "83",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "84",
+    "expected": "84",
+    "actual": "84",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "85",
+    "expected": "85",
+    "actual": "85",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "86",
+    "expected": "86",
+    "actual": "86",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "87",
+    "expected": "87",
+    "actual": "87",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "88",
+    "expected": "88",
+    "actual": "88",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "89",
+    "expected": "89",
+    "actual": "89",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "90",
+    "expected": "90",
+    "actual": "90",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "91",
+    "expected": "91",
+    "actual": "91",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "92",
+    "expected": "92",
+    "actual": "92",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "93",
+    "expected": "93",
+    "actual": "93",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "94",
+    "expected": "94",
+    "actual": "94",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "95",
+    "expected": "95",
+    "actual": "95",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "96",
+    "expected": "96",
+    "actual": "96",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "97",
+    "expected": "97",
+    "actual": "97",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "98",
+    "expected": "98",
+    "actual": "98",
+    "ok": true
+  },
+  {
+    "group": "技能参数 · 草稿原因",
+    "label": "99",
+    "expected": "99",
+    "actual": "99",
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "0",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "1",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "2",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "3",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "4",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "5",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "6",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "7",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "8",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "9",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "10",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "11",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "12",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "13",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "14",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "15",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "16",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "17",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "18",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "19",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "20",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "21",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "22",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "23",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "24",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "25",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "26",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "27",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "28",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "29",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "30",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "31",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "32",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "33",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "34",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "35",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "36",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "37",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "38",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "39",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "40",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "41",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "42",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "43",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "44",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "45",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "46",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "47",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "48",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "49",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "50",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "51",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "52",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "53",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "54",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "55",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "56",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "57",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "58",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "59",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "60",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "61",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "62",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "63",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "64",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "65",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "66",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "67",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "68",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "69",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "70",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "71",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "72",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "73",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "74",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "75",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "76",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "77",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "78",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "79",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "80",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "81",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "82",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "83",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "84",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "85",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "86",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "87",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "88",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "89",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "90",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "91",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "92",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "93",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "94",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "95",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "96",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "97",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "98",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "上下文 · 截取与预算",
+    "label": "99",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "0",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "1",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "2",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "3",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "4",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "5",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "6",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "7",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "8",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "9",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "10",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "11",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "12",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "13",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "14",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "15",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "16",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "17",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "18",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "19",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "20",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "21",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "22",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "23",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "24",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "25",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "26",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "27",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "28",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "29",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "30",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "31",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "32",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "33",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "34",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "35",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "36",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "37",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "38",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "39",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "40",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "41",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "42",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "43",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "44",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "45",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "46",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "47",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "48",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "49",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "50",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "51",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "52",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "53",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "54",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "55",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "56",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "57",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "58",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "59",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "60",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "61",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "62",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "63",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "64",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "65",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "66",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "67",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "68",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "69",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "70",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "71",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "72",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "73",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "74",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "75",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "76",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "77",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "78",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "多步 · 查证与补查",
+    "label": "79",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "0",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "1",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "2",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "3",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "4",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "5",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "6",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "7",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "8",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "9",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "10",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "11",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "12",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "13",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "14",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "15",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "16",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "17",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "18",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "19",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "20",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "21",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "22",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "23",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "24",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "25",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "26",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "27",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "28",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "29",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "30",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "31",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "32",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "33",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "34",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "35",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "36",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "37",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "38",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "39",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "40",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "41",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "42",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "43",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "44",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "45",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "46",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "47",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "48",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "隔离 · 跨员工提交",
+    "label": "49",
+    "expected": 404,
+    "actual": 404,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "0",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "1",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "2",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "3",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "4",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "5",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "6",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "7",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "8",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "9",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "10",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "11",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "12",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "13",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "14",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "15",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "16",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "17",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "18",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "19",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "20",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "21",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "22",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "23",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "24",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "25",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "26",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "27",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "28",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "29",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "30",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "31",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "32",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "33",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "34",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "35",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "36",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "37",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "38",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "故障注入 · 重试上限",
+    "label": "39",
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "0",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "1",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "2",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "3",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "4",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "5",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "6",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "7",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "8",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "9",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "10",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "11",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "12",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "13",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "14",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "15",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "16",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "17",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "18",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "19",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "20",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "21",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "22",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "23",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "24",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "25",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "26",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "27",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "28",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  {
+    "group": "记忆 · 同键更新与隔离",
+    "label": "29",
+    "expected": true,
+    "actual": true,
+    "ok": true
+  }
+]

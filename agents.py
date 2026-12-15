@@ -155,6 +155,26 @@ analytics 用于查询知识库运行指标或排名。ticket 用于查询 IT �
             if s["attempt"] < 2:
                 return {"attempt": 2, "path": path + ["Replan"]}
             out = {"error": "缺少可核验依据，请补充文档"}
+        # A ticket observation can unlock an evidence lookup, never a write.
+        if (
+            c["name"] == "ticket"
+            and out.get("status") == "ok"
+            and "等待仓库负责人审批" in out.get("answer", "")
+            and re.search("下一步|怎么办|该找谁", c["question"])
+            and len(s["plan"]) == 1
+        ):
+            return {
+                "plan": [
+                    c,
+                    {
+                        "name": "manual",
+                        "question": "仓库访问由谁审批，需要哪些申请材料？",
+                    },
+                ],
+                "path": path + ["FollowUp"],
+                "results": [dict(**c, output=out)],
+                "attempt": 0,
+            }
         if "rows" in out and not out.get("sql"):
             out = {"error": "缺少 SQL 来源"}
         return {
@@ -168,7 +188,17 @@ analytics 用于查询知识库运行指标或排名。ticket 用于查询 IT �
 
         calls = [dict(c) for c in s["plan"]]
         c = calls[len(s["results"])]
-        c["question"] = rewrite(c["question"])[:300]
+        original = c["question"]
+        expanded = rewrite(original)
+        if expanded == original:
+            hint = llm(
+                "检索证据不足，只提取原问题中的二到四个检索关键词，用空格分开。问题："
+                + original,
+                32,
+            )
+            words = [w for w in hint.split() if w in original and len(w) > 1]
+            expanded = " ".join(words) if words else original
+        c["question"] = expanded[:300]
         return {"plan": calls}
 
     def after(s):
