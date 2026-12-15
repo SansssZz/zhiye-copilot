@@ -3,11 +3,13 @@ import os
 import time
 import uuid
 from collections import OrderedDict, deque
+from contextvars import ContextVar
 
 from fastapi.responses import JSONResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 from redis import RedisError
 
+request_id = ContextVar("request_id", default="")
 hits = Counter("kb_requests", "HTTP responses", ["route", "status"])
 duration = Histogram("kb_seconds", "HTTP time to response headers", ["route"])
 buckets = OrderedDict()
@@ -28,6 +30,7 @@ def install(app):
     async def observe(request, call_next):
         start = time.monotonic()
         rid = uuid.uuid4().hex
+        request_id.set(rid)
         ip = request.client.host if request.client else "local"
         blocked = False
         if request.method in ("POST", "DELETE"):

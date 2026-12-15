@@ -12,7 +12,6 @@ rank-bm25
 pymupdf
 python-docx
 pillow
-torch>=2.6
 transformers==4.57.6
 pymysql
 pyspark==4.0.5

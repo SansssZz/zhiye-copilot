@@ -1,5 +1,6 @@
 import hashlib
 import json
+import logging
 import os
 import uuid
 
@@ -46,6 +47,11 @@ def cached_plan(role, q, llm):
     max_retries=2,
 )
 def batch(rows, kind):
+    logging.getLogger(__name__).info(
+        "job=%s request=%s",
+        batch.request.id,
+        (batch.request.headers or {}).get("kb_request"),
+    )
     if kind == "warehouse":
         from warehouse import transform
 
@@ -79,6 +85,13 @@ def submit(db, role, kind):
         if existing and queue.AsyncResult(existing.decode()).state != "FAILURE":
             return existing.decode()
         client.setex("owner:" + task_id, 3600, role)
-        batch.apply_async(args=[rows, kind], task_id=task_id, retry=False)
+        from monitoring import request_id
+
+        batch.apply_async(
+            args=[rows, kind],
+            task_id=task_id,
+            retry=False,
+            headers={"kb_request": request_id.get()},
+        )
         client.setex(key, 300, task_id)
         return task_id

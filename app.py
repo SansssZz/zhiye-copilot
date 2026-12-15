@@ -1,3 +1,4 @@
+import contextvars
 import json
 import os
 import re
@@ -20,7 +21,7 @@ from corpus import seed
 from insights import record, report
 from kb import Encoder, Store
 from local_model import device, generate
-from monitoring import install
+from monitoring import install, request_id
 from serving import Engine
 from workflow import build
 
@@ -221,6 +222,7 @@ def execute(body, user, emit=lambda _: None):
                 "elapsed_ms",
             )
         }
+        summary["request_id"] = request_id.get()
         record(store.db, user, result, summary)
         return result
 
@@ -259,7 +261,8 @@ def stream(body: Query, user=identity):
             slots.release()
             events.put(None)
 
-    threading.Thread(target=work, daemon=True).start()
+    context = contextvars.copy_context()
+    threading.Thread(target=context.run, args=(work,), daemon=True).start()
 
     def read():
         yield '{"progress":{"step":"已进入队列"}}\n'
