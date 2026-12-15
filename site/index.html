@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知页 · 研发知识工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#183931;font:16px/1.75 system-ui,sans-serif}header,main{max-width:1050px;margin:auto;padding:20px 5%}header,form,.line{display:flex;align-items:center;gap:12px}header{border-bottom:1px solid #d4ded9}a{color:#146051;text-decoration:none;font-weight:600}header a{margin-left:auto}small,footer{color:#576f69}h1{font-size:clamp(30px,5vw,50px);margin:13px 0;letter-spacing:-1px}button,input,select{font:inherit;padding:10px 16px;border:1px solid #d8e1dc;border-radius:10px;color:inherit;background:white}button,select{cursor:pointer}button:hover{border-color:#137658}form button,button.active{background:#00644e;color:white}input{min-width:0;flex:1}nav{display:flex;gap:6px;margin:20px 0;flex-wrap:wrap}nav button{padding:6px 13px;font-size:14px}section{background:white;padding:clamp(14px,4vw,32px);border-radius:18px;border:1px solid #dce5e0}article{border-top:1px solid #dae5df;margin-top:20px;padding:12px 0}h3{margin:6px 0}progress{accent-color:#00644e;width:100%}video{width:100%;border-radius:10px}footer{margin:18px 0;font-size:14px}.line{flex-wrap:wrap}select{max-width:100%}b{color:#00644e}
+</style>
+<header><b>◩　知页</b><small>研发知识工作台</small><a href="https://github.com/SansssZz/zhiye-copilot">GitHub ↗</a></header>
+<main><h1>从问题找到制度原文</h1><small>交互演示 · 20 篇模拟制度 · 在浏览器内检索，无需登录</small>
+<nav><button class="active">查制度</button><button>检索实验</button><button>系统演示视频</button></nav>
+<section><form><input aria-label="检索问题" maxlength="180" value="仓库访问由谁审批？"><button>检索</button></form>
+<nav id="examples"><button>出差报销</button><button>忘记密码</button><button>远程办公</button><button>生产发布</button></nav>
+<div id="answers"></div></section>
+<section hidden><h3>哪种策略更容易找到正确文档？</h3><p>选一道模拟问题，比较本地实验中各策略的实际名次。</p><select aria-label="测试问题"></select><div id="scores"></div></section>
+<section hidden><video controls preload="none" src="demo.mp4"></video><p>本机工作台实录 · 问答、工具协作、评测、表格和原图定位</p></section>
+<footer>公开版根据字词重合度返回原文，未连接模型、数据库或个人电脑。完整功能请查看视频与源码。</footer></main>
+<script src="samples.js"></script><script>
+const $=s=>document.querySelector(s)
+document.querySelectorAll('main>nav button').forEach((b,i)=>b.onclick=()=>{document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j);document.querySelectorAll('main>nav button').forEach((x,j)=>x.classList.toggle('active',i===j));if(i!==2)$('video').pause()})
+function line(parent,tag,text){let el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+function search(){
+let q=$('input').value.trim().replace(/[？?，的如何谁了在是吗\s]/g,'')
+const matches=policies.map(([name,text])=>{let doc=name+text,n=0;for(let i=0;i<q.length-1;i++)if(doc.includes(q.slice(i,i+2)))n+=name.includes(q.slice(i,i+2))?3:1;return {name,text,n}}).filter(x=>x.n).sort((a,b)=>b.n-a.n)
+let root=$('#answers');root.replaceChildren()
+if(!matches.length)line(root,'p','没有匹配的制度。请尝试更具体的关键词。')
+matches.slice(0,3).forEach(({name,text},i)=>{let a=line(root,'article','');line(a,'small','依据 0'+(i+1)+'　/　'+name+'.md');line(a,'h3',name);line(a,'p',text)})}
+$('form').onsubmit=e=>{e.preventDefault();search()}
+document.querySelectorAll('#examples button').forEach(b=>b.onclick=()=>{$('input').value=b.textContent;search()})
+search()
+ranking[0].rows.forEach(x=>line($('select'),'option',x.question))
+function show(){
+let root=$('#scores'),i=$('select').selectedIndex;root.replaceChildren()
+line(root,'p','目标文档 · '+ranking[0].rows[i].gold)
+for(let r of ranking){const x=r.rows[i];let a=line(root,'div','');line(a,'b',(r.model==='m3'?'BGE-M3':'BGE-Small')+' / '+r.mode+'　');line(a,'small',(x.rank?'第 '+x.rank+' 名':'前五未命中')+'　·　20 题 MRR@5 '+r.mrr);let bar=line(a,'progress','');bar.max=5;bar.value=x.rank?6-x.rank:0}}
+$('select').onchange=show;show()
+</script></html>

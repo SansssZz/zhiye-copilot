@@ -1,0 +1,8 @@
+*
+!*.py
+!requirements.txt
+!studio.html
+
+!versions/
+!versions/retrieval.json
+!docker-requirements.txt
