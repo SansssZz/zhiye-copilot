@@ -2,7 +2,7 @@
 
 ## 选择入口
 
-**想先看效果**　[90 秒静音演示](https://sanssszz.github.io/zhiye-copilot/tour.mp4) 由本地轻量版的实际页面分步录制，带讲解字幕，画面停留时长已调整，不能用于推断响应速度。
+**想先看效果**　[1 分 29 秒中文解说版](https://sanssszz.github.io/zhiye-copilot/tour.mp4) 演示制度检索、补卡追问和确认提交，配有中文字幕。画面经过剪辑，不能用于推断响应速度。
 
 **想试用应用**　从 [Release](https://github.com/SansssZz/zhiye-copilot/releases/tag/v39.1) 下载 `Zhiye-Windows-x64-v39.1.zip`，完整解压到用户目录，打开 `Zhiye\Zhiye.exe`。不要只复制 EXE。轻量版内含 64 位 Python、依赖、前端与模拟制度，使用 BM25 和证据规则，可直接办理模拟申请。建议使用较短的解压目录，避免 Windows 长路径限制。
 

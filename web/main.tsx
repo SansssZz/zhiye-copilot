@@ -49,7 +49,7 @@ function App(){
  {busy&&<p>正在处理…</p>}<div ref={end}/></section>
  {demo?<aside><b>体验多轮对话与模拟申请</b><p>此页只展示三个固定示例。下载轻量版即可在本机输入问题、修改草稿并确认提交。</p>
  <div className="downloads">
- <a href="./tour.mp4">播放 90 秒演示</a>
+ <a href="./tour.mp4">播放中文解说版（1 分 29 秒）</a>
  <a href={repo+"/releases/download/v39.1/Zhiye-Windows-x64-v39.1.zip"}>下载 Windows x64 版</a>
  <a href={repo+"#本地启动"}>源码启动指南 ↗</a>
  </div></aside>:

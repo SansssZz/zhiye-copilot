@@ -2,7 +2,7 @@
 
 用模拟企业制度回答员工问题，用多轮对话办理单日年假和补卡。个人学习项目，支持回查引用、修改草稿和确认后提交。
 
-**[播放 90 秒演示](https://sanssszz.github.io/zhiye-copilot/tour.mp4)** · **[下载 Windows x64 免安装版](https://github.com/SansssZz/zhiye-copilot/releases/download/v39.1/Zhiye-Windows-x64-v39.1.zip)** · [发布记录与校验值](https://github.com/SansssZz/zhiye-copilot/releases/tag/v39.1)
+**[播放中文解说版（1 分 29 秒）](https://sanssszz.github.io/zhiye-copilot/tour.mp4)** · **[下载 Windows x64 免安装版](https://github.com/SansssZz/zhiye-copilot/releases/download/v39.1/Zhiye-Windows-x64-v39.1.zip)** · [发布记录与校验值](https://github.com/SansssZz/zhiye-copilot/releases/tag/v39.1)
 
 Windows 体验只需完整解压 ZIP，双击 `Zhiye.exe`。轻量版内置 Python、前端及模拟制度，直接检索原文，无须下载模型、安装 Node 或申请 API 密钥。关闭窗口即停止本地服务。
 
