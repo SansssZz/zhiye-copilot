@@ -4,7 +4,8 @@ const {spawn}=require('node:child_process');
 const fs=require('node:fs'), os=require('node:os'), path=require('node:path');
 (async()=>{
  const data=fs.mkdtempSync(path.join(os.tmpdir(),'zycore-'));
- const server=spawn('.venv/bin/python',['app.py'],{env:{...process.env,ZHIYE_DATA:data,ZHIYE_PORT:'18767',ZHIYE_LOCAL:'0'},stdio:['ignore','ignore','inherit']});
+ const python=process.env.PYTHON || (process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python');
+ const server=spawn(python,['app.py'],{env:{...process.env,ZHIYE_DATA:data,ZHIYE_PORT:'18767',ZHIYE_LOCAL:'0'},stdio:['ignore','ignore','inherit']});
  let browser;
  try{
   const url='http://127.0.0.1:18767';
@@ -32,7 +33,7 @@ const fs=require('node:fs'), os=require('node:os'), path=require('node:path');
    await page.close();
   }
   const demo=await browser.newPage();
-  await demo.goto('file://'+path.resolve('site/index.html'));
+  await demo.goto(require('node:url').pathToFileURL(path.resolve('site/index.html')).href);
   await demo.locator('nav button').first().click();
   await demo.getByText(/仓库负责人/).waitFor();
   assert.equal(await demo.locator('form').count(),0);

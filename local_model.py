@@ -33,11 +33,14 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
+from devices import select_device
+
+
 def device():
-    return (
-        "mps"
-        if os.getenv("KB_DEVICE", "auto") != "cpu" and torch.backends.mps.is_available()
-        else "cpu"
+    return select_device(
+        os.getenv("KB_DEVICE", "auto"),
+        torch.cuda.is_available(),
+        torch.backends.mps.is_available(),
     )
 
 
@@ -50,8 +53,11 @@ def load():
     model = AutoModelForCausalLM.from_pretrained(
         name, local_files_only=True, dtype="auto"
     ).eval()
-    if device() == "mps":
-        model.to(device="mps", dtype=torch.float16)
+    target = device()
+    if target in ("cuda", "mps"):
+        model.to(device=target, dtype=torch.float16)
+    else:
+        model.float()
     return tokenizer, model
 
 

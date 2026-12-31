@@ -16,12 +16,12 @@ BASE = ROOT / "benchmarks/v38.2"
 
 
 def load():
-    for item in (BASE / "freeze.sha256").read_text().splitlines():
+    for item in (BASE / "freeze.sha256").read_text(encoding="utf-8").splitlines():
         key, name = item.split("  ")
         if hashlib.sha256((BASE / name).read_bytes()).hexdigest() != key:
             raise ValueError("冻结集已变化，请建立新版本")
     docs, qs = (
-        [json.loads(line) for line in (BASE / f"{name}.jsonl").read_text().splitlines()]
+        [json.loads(line) for line in (BASE / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()]
         for name in ("documents", "questions")
     )
     assert len({q["q"].casefold() for q in qs}) == len({q["id"] for q in qs}) == len(qs)
@@ -124,7 +124,7 @@ def summary(rows):
 def run(out, split):
     docs, qs = load()
     if split == "corrections":
-        targets = set((BASE / "rerun.txt").read_text().splitlines())
+        targets = set((BASE / "rerun.txt").read_text(encoding="utf-8").splitlines())
         qs = [q for q in qs if q["id"] in targets]
         assert len(qs) == len(targets)
     elif split not in ("dev", "holdout"):
@@ -142,7 +142,7 @@ def run(out, split):
     with (
         tempfile.TemporaryDirectory() as tmp,
         closing(Store(tmp, Encoder(os.getenv("ZHIYE_BGE", "data/bge")))) as store,
-        (out / "cases.jsonl").open("x") as f,
+        (out / "cases.jsonl").open("x", encoding="utf-8") as f,
     ):
         versions = Counter()
         for path in sorted((ROOT / "policies").glob("*.md")):
@@ -170,7 +170,7 @@ def run(out, split):
             print(json.dumps(row, ensure_ascii=False), file=f, flush=True)
         report = summary(rows)
         (out / "metrics.json").write_text(
-            json.dumps(report, indent=2, ensure_ascii=False) + "\n"
+            json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
         print(report)
 

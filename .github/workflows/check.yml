@@ -1,19 +1,61 @@
 name: Core tests
-on: [push, pull_request]
+on:
+  push:
+    branches: [main, v39.1-windows]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   core:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-2022, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-test.txt
-      - run: python -m pytest -q
+      - run: python -m pytest -q --junitxml=results.xml
+      - run: python practice/check.py --reference
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tests-${{ matrix.os }}
+          path: results.xml
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm ci && npm run build
         working-directory: web
+        shell: bash
+      - if: runner.os == 'Windows'
+        run: |
+          python -m venv .venv
+          .\Start-Windows.bat --check
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: NuGet/setup-nuget@v2
+      - run: ./windows/build.ps1
+      - run: ./windows/smoke.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-logs
+          path: portable/smoke/*.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-client
+          path: portable/Zhiye-Windows-x64-v39.1.zip
+          compression-level: 0
+          if-no-files-found: error

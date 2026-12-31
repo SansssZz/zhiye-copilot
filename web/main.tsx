@@ -37,7 +37,7 @@ function App(){
  }
  return <main>
  <header><strong><i>知</i>知页 <small>Copilot</small></strong><a href={repo}>GitHub ↗</a></header>
- <section className="intro"><div className="eyebrow">V39　 /　 { {checking:"正在连接",offline:"服务未连接",demo:"交互示例",local:"本地 Qwen · 混合检索",preview:"BM25 · 原文检索"}[mode]}</div>
+ <section className="intro"><div className="eyebrow">V39.1　 /　 { {checking:"正在连接",offline:"服务未连接",demo:"交互示例",local:"本地 Qwen · 混合检索",preview:"BM25 · 原文检索"}[mode]}</div>
  <h1>今天想办什么事？</h1>
  <p>{demo?"选择下方示例查看交互。此页使用固定样例，不连接模型，不收集输入。":"用模拟制度查条款，或试着办一笔单日申请。请勿输入真实个人信息。"}</p>
  </section>
@@ -47,7 +47,7 @@ function App(){
  <div className="answer">{res.text}</div>{res.sources?.map(s=><small className="src" key={s}>{s}</small>)}
  {res.confirm&&i===messages.length-1&&<div className="actions"><button disabled={busy} onClick={()=>send("确认提交",res.confirm)}>确认提交</button><button disabled={busy} onClick={()=>send("取消")}>取消</button></div>}</article>)}
  {busy&&<p>正在处理…</p>}<div ref={end}/></section>
- {demo?<aside><b>试用完整对话</b><p>在本机运行精简版，体验追问、修改日期和确认提交。</p><a href={repo+"#本地运行"}>查看启动步骤 ↗</a></aside>:
+ {demo?<aside><b>试用完整对话</b><p>在本机运行精简版，体验追问、修改日期和确认提交。</p><a href={repo+"#本地启动"}>查看启动步骤 ↗</a></aside>:
  <form onSubmit={e=>{e.preventDefault();send(input)}}><input aria-label="问题或申请" disabled={busy} maxLength={320} placeholder="例如，帮我申请明天年假" value={input} onChange={e=>setInput(e.target.value)}/><button disabled={busy||!input.trim()}>发送 ↑</button></form>}
  <footer>{demo?"模拟数据 · 示例页面":"单机演示 · 仅支持单日年假和补卡 · 草稿 15 分钟后过期"}<a href={repo+"/blob/main/docs/learning.md"}>学习笔记 ↗</a></footer>
  </main>
