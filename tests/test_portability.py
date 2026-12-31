@@ -1,3 +1,6 @@
+import os
+import subprocess
+import sys
 from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
@@ -44,3 +47,13 @@ def test_desktop(tmp_path):
         reply = c.post("/api/chat", headers={"x-zhiye-desktop":"second"},
                        json={"text":"我的申请"})
         assert reply.json()["text"].count("地铁晚点") == 1
+
+
+def test_piped_console_uses_utf8():
+    result = subprocess.run(
+        [sys.executable, "practice/check.py", "--reference"],
+        cwd=Path(__file__).resolve().parents[1],
+        env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+        capture_output=True, check=True,
+    )
+    assert "参考解 18/18" in result.stdout.decode("utf-8")

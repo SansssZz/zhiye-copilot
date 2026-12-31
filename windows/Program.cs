@@ -142,7 +142,7 @@ internal sealed class Workspace : Form {
         monitor.Start();
     }
     async Task WaitJS(string test) {
-        for (int i=0; i<300; i++) {
+        for (int i=0; i<(local ? 1450 : 300); i++) {
             if (closing) throw new Exception("Window closed");
             if (await view.ExecuteScriptAsync("Boolean(" + test + ")") == "true") return;
             await Task.Delay(120);
@@ -153,7 +153,7 @@ internal sealed class Workspace : Form {
         Record("PASS WebView2 ready");
         await view.ExecuteScriptAsync("document.querySelectorAll('nav button')[0].click()");
         await WaitJS("document.querySelector('article .answer')?.textContent.includes('仓库负责人')");
-        Record("PASS RAG");
+        Record(local ? "PASS Qwen + BGE" : "PASS RAG");
         await view.ExecuteScriptAsync("document.querySelectorAll('nav button')[1].click()");
         await WaitJS("document.body.innerText.includes('请补充补卡')");
         await view.ExecuteScriptAsync(@"const input=document.querySelector('form input');
@@ -173,12 +173,12 @@ internal sealed class Workspace : Form {
 
     [STAThread]
     static int Main(string[] args) {
-        bool smoke=args.Length==2 && args[0]=="--smoke";
+        bool smoke=args.Length>=2 && args[0]=="--smoke";
         using (var mutex=new Mutex(true, @"Local\ZhiyeCore391", out bool first)) {
             if (!first) { if (!smoke) MessageBox.Show("知页已在运行。"); return 2; }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            using (var window = new Workspace(args.Length==1 && args[0]=="--local", smoke ? args[1] : null)) {
+            using (var window = new Workspace(Array.IndexOf(args, "--local") >= 0, smoke ? args[1] : null)) {
                 Application.Run(window);
                 return smoke ? window.result : 0;
             }

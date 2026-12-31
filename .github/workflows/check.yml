@@ -4,6 +4,11 @@ on:
     branches: [main, v39.1-windows]
   pull_request:
   workflow_dispatch:
+    inputs:
+      models:
+        description: 'Also download model weights and smoke-test the packaged client on Windows CPU'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -11,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-2022, macos-latest]
+        os: [ubuntu-latest, windows-2022, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -48,11 +53,14 @@ jobs:
       - uses: NuGet/setup-nuget@v2
       - run: ./windows/build.ps1
       - run: ./windows/smoke.ps1
+      - name: Optional Windows CPU model integration
+        if: inputs.models || (github.ref == 'refs/heads/v39.1-windows' && contains(github.event.head_commit.message, '[check-models]'))
+        run: ./windows/smoke.ps1 -Models
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: desktop-logs
-          path: portable/smoke/*.log
+          path: portable/smoke*/*.log
       - uses: actions/upload-artifact@v4
         with:
           name: windows-client

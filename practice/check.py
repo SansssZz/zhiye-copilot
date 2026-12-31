@@ -1,6 +1,10 @@
 """Run from project root. No imports from the application or external packages."""
 
 import argparse
+import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--reference", action="store_true")
