@@ -1,9 +1,4 @@
-import os
-from functools import lru_cache
-
-import torch
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
-
+import re
 # Expand rather than replacing original terms, including identifiers.
 ALIASES = {
     "上线": "生产发布",
@@ -25,28 +20,34 @@ ALIASES = {
 }
 
 
+BILINGUAL = {
+    "仓库": "repository",
+    "访问权限": "access permissions",
+    "代码审查": "code review",
+    "主分支": "main branch",
+    "合并请求": "pull request",
+    "入职": "onboarding",
+    "年假": "annual leave",
+    "请假": "time off",
+    "考勤": "attendance",
+    "补卡": "missed clock-in",
+    "出差报销": "travel expenses",
+    "审批": "approval",
+    "重置密码": "password reset",
+    "双重验证": "two-factor authentication",
+    "备份": "backup",
+    "恢复": "restore",
+    "故障": "incident",
+    "发布": "deployment",
+}
+
+
 def rewrite(q):
-    return " ".join([q] + [v for k, v in ALIASES.items() if k in q and v not in q])
-
-
-@lru_cache(maxsize=1)
-def cross(path):
-    return AutoTokenizer.from_pretrained(
-        path, local_files_only=True
-    ), AutoModelForSequenceClassification.from_pretrained(
-        path, local_files_only=True
-    ).eval()
-
-
-@torch.inference_mode()
-def rerank(q, rows):
-    tokenizer, model = cross(os.environ["KB_RERANK"])
-    features = tokenizer(
-        [q] * len(rows),
-        [r["section"] + " " + r["text"] for r in rows],
-        truncation=True,
-        padding=True,
-        max_length=512,
-        return_tensors="pt",
-    )
-    return model(**features).logits.flatten().tolist()
+    expansion = [v for k, v in ALIASES.items() if k in q and v not in q]
+    lexical = q + " " + " ".join(expansion)
+    for cn, en in BILINGUAL.items():
+        if cn in lexical and en not in q.lower():
+            expansion.append(en)
+        elif cn not in lexical and re.search(r"\b" + re.escape(en) + r"\b", q, re.IGNORECASE):
+            expansion.append(cn)
+    return " ".join([q, *dict.fromkeys(expansion)])

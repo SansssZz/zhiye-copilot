@@ -15,7 +15,15 @@ def charge(state, n, limit):
 
 
 def count_tokens(text):
-    return len(load()[0].encode(text, add_special_tokens=False))
+    started = time.perf_counter()
+    state = budget.get()
+    with _model_slot:
+        if state is not None:
+            # Conversation history is tokenized before generate(), using this same lock.
+            state["model_queue_ms"] = state.get("model_queue_ms", 0) + round(
+                (time.perf_counter() - started) * 1000
+            )
+        return len(load()[0].encode(text, add_special_tokens=False))
 
 
 import os
@@ -47,7 +55,30 @@ def load():
     return tokenizer, model
 
 
+import threading
+import time
+
+_model_slot = threading.RLock()
+
+
 def generate(prompt, limit=80, usage=None):
+    started = time.perf_counter()
+    state = budget.get()
+    with _model_slot:
+        acquired = time.perf_counter()
+        try:
+            return _generate(prompt, limit, usage)
+        finally:
+            if state is not None:
+                state["model_queue_ms"] = state.get("model_queue_ms", 0) + round(
+                    (acquired - started) * 1000
+                )
+                state["model_ms"] = state.get("model_ms", 0) + round(
+                    (time.perf_counter() - acquired) * 1000
+                )
+
+
+def _generate(prompt, limit=80, usage=None):
     tok, model = load()
     text = tok.apply_chat_template(
         [{"role": "user", "content": prompt}],

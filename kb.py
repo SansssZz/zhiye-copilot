@@ -1,93 +1,48 @@
 import hashlib
-import os
 import re
-import subprocess
+import sqlite3
+import threading
 import uuid
-from io import BytesIO
 from pathlib import Path
 
-import numpy as np
-from qdrant_client import QdrantClient
-from qdrant_client import models as qm
-from rank_bm25 import BM25Okapi
+import kb_parents
+from kb_rank import LexicalIndex, fuse, tokens
 
-from database import connect
-
-
-def recognize(raw):
-    engine = Path("data/tools/recognize")
-    if not engine.is_file():
-        raise ValueError("OCR 工具未编译，请运行 ./build-ocr.command")
-    try:
-        out = subprocess.run(
-            [str(engine)], input=raw, capture_output=True, timeout=60, check=True
-        )
-    except subprocess.SubprocessError as exc:
-        raise ValueError("本机 OCR 失败，检查图片格式或尺寸") from exc
-    return out.stdout.decode().strip()
+SCHEMA = [
+    """CREATE TABLE IF NOT EXISTS docs(
+ name VARCHAR(160) NOT NULL, version INTEGER NOT NULL, digest CHAR(64) NOT NULL,
+ scope VARCHAR(12) NOT NULL, active INTEGER NOT NULL, PRIMARY KEY(name,version))""",
+    """CREATE TABLE IF NOT EXISTS chunks(
+ id CHAR(36) PRIMARY KEY, name VARCHAR(160) NOT NULL, version INTEGER NOT NULL,
+ section TEXT, text TEXT, page INTEGER, start INTEGER, end INTEGER,
+ FOREIGN KEY(name,version) REFERENCES docs(name,version))""",
+    """CREATE TABLE IF NOT EXISTS kb_parent_links(
+ child_id CHAR(36) PRIMARY KEY, parent_id CHAR(36) NOT NULL,
+ FOREIGN KEY(child_id) REFERENCES chunks(id) ON DELETE CASCADE,
+ FOREIGN KEY(parent_id) REFERENCES chunks(id) ON DELETE CASCADE)""",
+]
 
 
 def parse(name, raw):
-    suffix = Path(name).suffix.lower()
-    if suffix == ".pdf":
-        import pymupdf
-
-        with pymupdf.open(stream=raw, filetype="pdf") as pdf:
-            if len(pdf) > 150:
-                raise ValueError("PDF 最多 150 页")
-            pages = []
-            scanned = 0
-            for page in pdf:
-                body = page.get_text()
-                if (
-                    not body.strip()
-                    and page.get_images()
-                    and Path("data/tools/recognize").exists()
-                ):
-                    scanned += 1
-                    if scanned > 10:
-                        raise ValueError("单次最多识别 10 页扫描件")
-                    scale = min(2, 2400 / max(page.rect.width, page.rect.height))
-                    body = recognize(
-                        page.get_pixmap(matrix=pymupdf.Matrix(scale, scale)).tobytes(
-                            "png"
-                        )
-                    )
-                pages.append(body)
-        if not any(t.strip() for t in pages):
-            raise ValueError("扫描件需要先做 OCR")
-    elif suffix in (".png", ".jpg", ".jpeg"):
-        pages = [recognize(raw)]
-    elif suffix == ".docx":
-        from zipfile import ZipFile
-
-        with ZipFile(BytesIO(raw)) as z:
-            if sum(x.file_size for x in z.infolist()) > 30000000:
-                raise ValueError("DOCX 展开后过大")
-        from docx import Document
-
-        doc = Document(BytesIO(raw))
-        pages = [
-            "\n".join(
-                [p.text for p in doc.paragraphs]
-                + [
-                    " | ".join(c.text for c in r.cells)
-                    for t in doc.tables
-                    for r in t.rows
-                ]
-            )
-        ]
-    elif suffix in (".md", ".txt"):
-        pages = [raw.decode("utf-8-sig")]
-    else:
-        raise ValueError("仅支持 Markdown、TXT、DOCX、PDF")
+    if Path(name).suffix.lower() not in {".md", ".txt"}:
+        raise ValueError("学习版只读取 Markdown 和文本")
+    pages = [raw.decode("utf-8-sig")]
     for page, body in enumerate(pages, 1):
-        headings = list(re.finditer(r"(?m)^#{1,3}[ \t]+(.+)$", body))
+        headings = list(re.finditer(r"(?m)^(#{1,6})[ \t]+(.+)$", body))
+        parents = []
         start, title = 0, name
         for h in headings + [None]:
             stop = h.start() if h else len(body)
             while start < stop:
                 end = min(start + 350, stop)
+                if end < stop:
+                    # Prefer complete paragraphs / sentences. Keep exact source offsets.
+                    segment = body[start + 235 : end]
+                    for pattern in (r"\n\n", r"[。！？]|[.!?](?=\s)|\n", r"\s"):
+                        breaks = list(re.finditer(pattern, segment))
+                        if breaks:
+                            end = start + 235 + breaks[-1].end()
+                            break
                 text = body[start:end].strip()
                 if text:
                     offset = body.index(text, start, end)
@@ -101,13 +56,20 @@ def parse(name, raw):
                 if end == stop:
                     break
                 start = end - 50
+                # Avoid starting in the middle of an English token if possible.
+                if (
+                    body[start - 1 : start + 1].isascii()
+                    and body[start - 1 : start + 1].isalnum()
+                ):
+                    where = body.find(" ", start, start + 24)
+                    if where >= 0:
+                        start = where + 1
             if h:
-                start, title = h.end(), h[1].strip()
-
-
-def tokens(text):
-    s = re.sub(r"[^一-龥a-z0-9]", "", text.lower())
-    return list(s) + [s[i : i + 2] for i in range(len(s) - 1)]
+                level = len(h[1])
+                while parents and parents[-1][0] >= level:
+                    parents.pop()
+                parents.append((level, h[2].strip()))
+                start, title = h.end(), " / ".join(label for _, label in parents)
 
 
 class Encoder:
@@ -136,213 +98,141 @@ class Encoder:
 
 
 class Store:
-    def __init__(self, path, encode, mysql_root=None):
+    """Single-process corpus. SQLite is authoritative; each role has a lazy search index."""
+
+    def __init__(self, path, encode=None):
         path = Path(path)
-        path.mkdir(exist_ok=True, parents=True)
-        self.media = path / "media"
-        self.media.mkdir(exist_ok=True)
-        self.db = connect(path, mysql_root)
-        self.backend = "MySQL" if mysql_root else "SQLite"
-        self.index = QdrantClient(path=str(path / "vectors"))
+        path.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(path / "knowledge.db", check_same_thread=False)
+        self.db.row_factory = sqlite3.Row
+        self.db.execute("PRAGMA foreign_keys=ON")
+        for sql in SCHEMA:
+            self.db.execute(sql)
+        self.db.execute(
+            "CREATE INDEX IF NOT EXISTS siblings ON kb_parent_links(parent_id)"
+        )
+        self.lock = threading.RLock()
         self.encode = encode
-        self.prepared = {}
-        self.revision = 0
-        if not self.index.collection_exists("kb"):
-            self.index.create_collection(
-                "kb",
-                vectors_config=qm.VectorParams(
-                    size=len(encode(["测试"])[0]), distance=qm.Distance.COSINE
-                ),
-            )
+        self.indexes = {}
+
+    def _clear(self):
+        for _, _, client in self.indexes.values():
+            if client is not None:
+                client.close()
+        self.indexes.clear()
 
     def close(self):
-        self.index.close()
+        self._clear()
         self.db.close()
 
     def put(self, name, raw, scope="public"):
+        if scope not in {"public", "admin"}:
+            raise ValueError("Unknown scope")
         digest = hashlib.sha256(raw).hexdigest()
-        last = self.db.execute(
-            "SELECT * FROM docs WHERE name=? ORDER BY version DESC LIMIT 1", (name,)
-        ).fetchone()
-        if (
-            last
-            and last["active"]
-            and (digest, scope) == (last["digest"], last["scope"])
-        ):
-            return last["version"]
-        version = last["version"] + 1 if last else 1
-        if Path(name).suffix.lower() in (".pdf", ".jpg", ".jpeg", ".png"):
-            import json
-
-            from media import parse_media
-
-            chunks = list(parse_media(raw, recognize))
-            if not chunks or len(chunks) > 500:
-                raise ValueError("未获取图文或超出 500 块")
-            # A unique section per source region survives version restoration.
-            metadata = {}
-            for i, item in enumerate(chunks):
-                key = item["section"] + " · " + str(i + 1)
-                item["section"] = key
-                metadata[key] = {"bbox": item.pop("bbox"), "cells": item.pop("cells")}
-            (self.media / digest).write_bytes(raw)
-            (self.media / (digest + ".json")).write_text(
-                json.dumps(metadata, ensure_ascii=False)
-            )
-            return self.publish(name, version, digest, scope, chunks)
-        return self.publish(name, version, digest, scope, parse(name, raw))
-
-    def restore(self, name, source):
-        meta = self.db.execute(
-            "SELECT digest,scope FROM docs WHERE name=? AND version=?", (name, source)
-        ).fetchone()
-        if not meta:
-            raise KeyError(name)
-        version = (
-            self.db.execute(
-                "SELECT MAX(version) FROM docs WHERE name=?", (name,)
-            ).fetchone()[0]
-            + 1
-        )
-        chunks = self.db.execute(
-            "SELECT * FROM chunks WHERE name=? AND version=? ORDER BY page,start",
-            (name, source),
-        )
-        return self.publish(name, version, meta["digest"], meta["scope"], chunks)
-
-    def publish(self, name, version, digest, scope, chunks):
-        rows = []
-        for c in chunks:
-            if len(rows) >= 500:
-                raise ValueError("超过 500 个片段")
-            rows.append(dict(c, id=str(uuid.uuid4()), name=name, version=version))
-        if not rows or len(rows) > 500:
-            raise ValueError("文档为空或超过 500 个片段")
-        # SQLite is the visibility boundary. A partial vector upload is never searchable.
-        try:
-            for i in range(0, len(rows), 16):
-                batch = rows[i : i + 16]
-                vectors = self.encode([r["section"] + " " + r["text"] for r in batch])
-                self.index.upsert(
-                    "kb",
-                    [
-                        qm.PointStruct(id=r["id"], vector=v.tolist())
-                        for r, v in zip(batch, vectors, strict=True)
-                    ],
-                )
+        with self.lock:
+            old = self.db.execute(
+                "SELECT * FROM docs WHERE name=? ORDER BY version DESC LIMIT 1", (name,)
+            ).fetchone()
+            if (
+                old
+                and old["active"]
+                and (old["digest"], old["scope"]) == (digest, scope)
+            ):
+                return old["version"]
+            version = old["version"] + 1 if old else 1
+            rows = [
+                dict(c, id=str(uuid.uuid4()), name=name, version=version)
+                for c in parse(name, raw)
+            ]
+            if not 1 <= len(rows) <= 500:
+                raise ValueError("文档为空或超过 500 个子块")
             with self.db:
-                self.delete(name)
+                self.db.execute("UPDATE docs SET active=0 WHERE name=?", (name,))
                 self.db.execute(
                     "INSERT INTO docs VALUES(?,?,?,?,1)", (name, version, digest, scope)
                 )
                 self.db.executemany(
-                    "INSERT INTO chunks VALUES(?,?,?,?,?,?,?,?)",
-                    [
-                        tuple(
-                            row[key]
-                            for key in (
-                                "id",
-                                "name",
-                                "version",
-                                "section",
-                                "text",
-                                "page",
-                                "start",
-                                "end",
-                            )
-                        )
-                        for row in rows
-                    ],
+                    "INSERT INTO chunks VALUES(:id,:name,:version,:section,:text,:page,:start,:end)",
+                    rows,
                 )
-        except Exception:
-            self.index.delete("kb", [r["id"] for r in rows])
-            raise
-        return version
-
-    def delete(self, name):
-        self.prepared.clear()
-        self.revision += 1
-        self.db.execute("UPDATE docs SET active=0 WHERE name=?", (name,))
+                kb_parents.persist(self.db, rows)
+            self._clear()
+            return version
 
     def visible(self, user):
-        return [
-            dict(r)
+        with self.lock:
+            return [
+                dict(r)
+                for r in self.db.execute(
+                    "SELECT c.* FROM chunks c JOIN docs d USING(name,version) WHERE active=1 AND (scope='public' OR ?='admin') ORDER BY name,page,start",
+                    (user,),
+                )
+            ]
+
+    def _allowed(self, ids, user, _media=False):
+        if not ids:
+            return {}
+        marks = ",".join("?" for _ in ids)
+        return {
+            r["id"]: dict(r)
             for r in self.db.execute(
-                "SELECT c.* FROM chunks c JOIN docs d USING(name,version) WHERE active=1 AND (scope='public' OR ?='admin') ORDER BY name,page,start",
-                (user,),
+                "SELECT c.* FROM chunks c JOIN docs d USING(name,version) WHERE active=1 AND (scope='public' OR ?='admin') "
+                f"AND c.id IN ({marks})",
+                (user, *ids),
             )
-        ]
+        }
 
-    def search(self, q, user, mode="hybrid", k=5, vector=None, media_only=False):
-        cache_key = (user, media_only)
-        if cache_key not in self.prepared:
-            rows = self.visible(user)
-            if media_only:
-                rows = [
-                    r for r in rows if re.match(r"^(图片|表格|正文) · ", r["section"])
-                ]
-            if not rows:
-                return []
-            ids = {r["id"]: i for i, r in enumerate(rows)}
-            corpus = [tokens(r["section"] + " " + r["text"]) for r in rows]
-            bm = BM25Okapi(corpus) if len(rows) >= 4 and any(corpus) else None
-            self.prepared[cache_key] = (rows, ids, corpus, bm)
-        rows, ids, corpus, bm = self.prepared[cache_key]
-        if mode == "rewrite" or (mode == "rerank" and os.getenv("KB_REWRITE") == "1"):
-            from retrieval import rewrite
+    def parent_context(self, hits, user):
+        with self.lock:
+            return kb_parents.fetch(self, hits, user)
 
-            q = rewrite(q)
-            vector = None
-            mode = "rerank"
-        terms = tokens(q)
-        if bm is not None:
-            sparse = bm.get_scores(terms)
-        else:
-            sparse = np.array([len(set(terms) & set(t)) for t in corpus])
-        dense = np.zeros(len(rows))
-        if mode != "bm25":
-            vec = self.encode([q])[0] if vector is None else vector
-            hits = self.index.query_points(
-                "kb",
-                query=vec.tolist(),
-                query_filter=qm.Filter(must=[qm.HasIdCondition(has_id=list(ids))]),
-                limit=len(rows),
-            ).points
-            for hit in hits:
-                dense[ids[hit.id]] = hit.score
+    def _prepare(self, user):
+        rows = self.visible(user)
+        client = None
+        if self.encode and rows:
+            from qdrant_client import QdrantClient, models
 
-        def rank(scores):
-            return np.argsort(-scores, kind="stable")
-
-        if mode == "bm25":
-            order = rank(sparse)
-        elif mode == "dense":
-            order = rank(dense)
-        else:
-            fusion = np.zeros(len(rows))
-            for scores in (dense, sparse):
-                for pos, j in enumerate(rank(scores)[:20]):
-                    if scores[j] > 0:
-                        fusion[j] += 1 / (60 + pos)
-            order = rank(fusion)
-            if mode == "rerank" and os.getenv("KB_RERANK"):
-                from retrieval import rerank
-
-                pool = order[:10]
-                order = pool[rank(np.array(rerank(q, [rows[j] for j in pool])))]
-            elif mode == "rerank":
-                pool = order[:10]
-                order = pool[
-                    rank(
-                        dense[pool]
-                        + np.array(
-                            [
-                                0.25
-                                * len(set(terms) & set(corpus[j]))
-                                / max(1, len(set(terms)))
-                                for j in pool
-                            ]
-                        )
+            client = QdrantClient(":memory:")
+            for i in range(0, len(rows), 16):
+                batch = rows[i : i + 16]
+                vecs = self.encode([r["section"] + " " + r["text"] for r in batch])
+                if not i:
+                    client.create_collection(
+                        "kb",
+                        vectors_config=models.VectorParams(
+                            size=len(vecs[0]), distance=models.Distance.COSINE
+                        ),
                     )
-                ]
-        return [dict(rows[j], similarity=round(float(dense[j]), 4)) for j in order[:k]]
+                client.upsert(
+                    "kb",
+                    [
+                        models.PointStruct(id=r["id"], vector=v.tolist())
+                        for r, v in zip(batch, vecs, strict=True)
+                    ],
+                )
+        return {r["id"]: r for r in rows}, LexicalIndex(rows), client
+
+    def search(self, q, user="member", mode="rerank", k=5):
+        with self.lock:
+            if user not in self.indexes:
+                self.indexes[user] = self._prepare(user)
+            rows, lexical, client = self.indexes[user]
+            terms = tokens(q)
+            sparse = lexical.top(terms, 20)
+            dense = {}
+            if client and mode != "bm25":
+                hits = client.query_points(
+                    "kb", query=self.encode([q])[0].tolist(), limit=20
+                ).points
+                dense = {str(hit.id): hit.score for hit in hits}
+            order = fuse(dense, sparse)
+            if dense and mode == "rerank":
+                query = set(terms)
+
+                def score(i):
+                    return dense.get(i, 0) + 0.25 * len(
+                        query.intersection(tokens(rows[i]["text"]))
+                    ) / max(1, len(query))
+
+                order = sorted(order[:10], key=score, reverse=True)
+            return [dict(rows[i]) for i in order[:k]]

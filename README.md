@@ -1,46 +1,80 @@
-# 知页 · Zhiye Copilot
+# 知页 Copilot · Core V39
 
-**V23 本地工作台**　[八项升级与复现](versions/V16-V23.md) · [外部模型与本机 API](docs/API-SETUP.md) · [分项测试](versions/benchmark.json)
-[项目技术报告](docs/REPORT.md) · [工作台截图](site/workspace.png)
+一个面向模拟办公场景的个人学习项目。用制度问答练习检索和证据核验，用单日年假、补卡申请练习多轮工作流和工具调用。
 
-**工号登录**　[首次登录与账号说明](versions/V15.md)。工作台已改用工号和密码，旧版令牌说明只适用于历史版本或兼容脚本。
-[在线体验](https://sanssszz.github.io/zhiye-copilot/) · [28 秒演示](site/demo.mp4) · [系统架构](docs/ARCHITECTURE.md) · [API](docs/API.md)
+[静态交互示例](https://sanssszz.github.io/zhiye-copilot/) · [七天复现](docs/learning.md) · [实验与失败记录](docs/changes.md) · [面试自测](docs/interview.md)
 
-面向研发团队的本地知识助手。试问“新员工申请仓库权限由谁审批？”，核对原文，再输入“工单 IT-101？各模式请求量？”查看工单状态和数据摘要。演示使用虚构制度和模拟工单。公开网页只在浏览器内返回匹配原文和评测结果。
+## 先试两个任务
 
-## 版本与证据
+1. 问「仓库访问由谁审批？」。对照 [模拟制度](policies/仓库访问.md) 检查回答与版本。
+2. 输入「帮我申请昨天补卡」，补充「地铁延误」，再输入「改成前天」。检查草稿，点击 **确认提交**，最后输入「我的申请」。只写入本地模拟记录。
 
-|版本|重点|复现材料|
-|---|---|---|
-|V9|混合检索与消融|[方法](versions/V9.md) · [逐题数据](versions/retrieval.json)|
-|V10|LangGraph 工具协作与确认|[计划和失败分支](versions/V10.md)|
-|V11|限流、缓存、观测与压测|[实验设计](versions/V11.md) · [原始数据](versions/performance.json)|
-|V12|图文问答与原文区域|[PDF 示例步骤](versions/V12.md)|
-|V13|构建、测试、演示|[交付说明](versions/V13.md)|
-|V14|多轮对话、预算、偏好与受限决策|[复现步骤](versions/V14.md) · [对话评测](versions/chat-eval.json)|
+网页示例只展示三组固定内容。要自由输入或调用模型，请在本机运行。所有业务数据均为模拟数据，请勿输入个人信息。
 
-## 本地体验
+## 本地启动
 
-推荐 Python 3.12。Mac 上可用 uv 创建环境。权重仅在准备时下载。先运行轻量版，SQLite 和本地 Qdrant 无需单独安装，Redis 任务需完整版。
+使用 Python 3.12。下载压缩包后进入包含 app.py 的目录。也可用 Git 获取固定版本。
 
 ```sh
-uv venv --python 3.12 .venv
-uv pip install -r requirements.txt
-.venv/bin/python fetch_models.py
-HF_HUB_OFFLINE=1 .venv/bin/python app.py
+git clone --branch v39-core https://github.com/SansssZz/zhiye-copilot.git
+cd zhiye-copilot
 ```
 
-打开 http://127.0.0.1:8766 ，用 data/v2/初始账号.txt 中的工号密码登录。管理员可以导入、撤下或恢复文档。Mac OCR 需先运行 ./build-ocr.command。准备 MySQL、Redis 和 Java 参考 [本机服务](docs/NATIVE.md)。使用 ./start-suite.command 启动 8768 完整版。额外下载 BGE-M3、BGE-Reranker-v2-M3 和 Qwen3-VL-2B-Instruct 需要约 9 GB 磁盘，运行 .venv/bin/python fetch_plus.py 后用 ./start-pro.command 启动独立的 8773 实例。避免在低内存机器上同时加载多个版本。
-
-## 测试和演示
+先跑基础版。已附前端构建产物，无需 Node、模型权重或 API 密钥。
 
 ```sh
-.venv/bin/python -m pytest -q
-uv venv --python 3.12 data/lab
-uv pip install --python data/lab/bin/python -r lab.txt
-.venv/bin/python evaluate_rag.py
-RAGAS_DO_NOT_TRACK=true data/lab/bin/python score_ragas.py
-.venv/bin/python build_site.py
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python app.py
 ```
 
-视频由真实本机操作关键帧拼接，省略等待时间。要重新录制，请安装 Chrome 和 Playwright，先执行 .venv/bin/python test_media.py，随后执行 node record.cjs 及 data/lab/bin/python video.py。只使用模拟材料。应用代码包含 AI 辅助开发内容。权重、第三方库和模型受各自许可约束。
+打开 [本机工作台](http://127.0.0.1:8767)。按 Control+C 停止。基础版用 BM25 和规则筛选原文，支持完整的模拟申请流程。
+
+想复现模型实验，在同一环境中执行以下命令。首次下载 BGE-small-zh-v1.5 和 Qwen3-1.7B 需要联网，推理在本地完成，使用 Apple MPS 或 CPU。
+
+```sh
+python -m pip install -r requirements-local.txt
+python fetch_models.py
+HF_HUB_OFFLINE=1 ZHIYE_LOCAL=1 python app.py
+```
+
+Mac 完成安装后可双击 `start.command` 或 `start-local.command`，两者共用端口，请一次只开一个。模拟数据默认写入 `data/core`，更换 `ZHIYE_DATA` 可创建独立实验目录。
+
+## 一个入口，两条路径
+
+```mermaid
+flowchart TD
+  UI[React 与 TypeScript] --> API[FastAPI 会话]
+  API --> G{LangGraph 规则路由}
+  G -->|制度咨询| K[BM25 检索 · 可选 BGE 与 Qdrant]
+  K --> E[父块扩展与证据检查]
+  E --> Q[原文预览或本地 Qwen 选句]
+  Q --> V[核对版本与引文 / 拒答]
+  G -->|申请| F[追问缺失字段]
+  F --> T[MCP 日历校验]
+  T --> D[限时草稿]
+  D -->|用户确认| S[(SQLite 模拟申请)]
+  G -->|查询记录| S
+```
+
+模型版在关键词与向量检索后用 RRF 融合，结合规则重排。问答走有出处的摘录，办理走确定性流程。单进程、匿名会话、有限的日期语法，只支持模拟提交到待审批。没有真实身份认证、扣假或企业系统对接。
+
+## 如何验证
+
+```sh
+python -m pip install -r requirements-test.txt
+python -m pytest -q
+python practice/check.py --reference
+```
+
+在安装好模型的环境里复跑冻结回归集。输出路径必须是新目录，以免覆盖上次结果。
+
+```sh
+HF_HUB_OFFLINE=1 python scripts/eval_core.py data/eval-dev dev
+HF_HUB_OFFLINE=1 python scripts/eval_core.py data/eval-holdout holdout
+```
+
+历史模拟留出集上 **95/100** 通过，其中有答案题 70/70，无答案题正确拒答 25/30。五道错题都暴露了同一个问题，引用真实原文也可能答非所问。[查看判分规则和逐题案例](docs/changes.md)。
+
+[可选监控、异步评测与前端重建](docs/learning.md#可选实验) 不参与默认启动。
