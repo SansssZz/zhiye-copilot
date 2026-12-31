@@ -1,0 +1,152 @@
+[
+  {
+    "name": "开发 · 证据问答（整题）",
+    "passed": 25,
+    "total": 25
+  },
+  {
+    "name": "开发 · 证据不足时拒答或澄清",
+    "passed": 8,
+    "total": 8
+  },
+  {
+    "name": "留出 · 证据问答（整题）",
+    "passed": 95,
+    "total": 100
+  },
+  {
+    "name": "留出 · 证据不足时拒答或澄清",
+    "passed": 25,
+    "total": 30
+  },
+  {
+    "name": "开发 · 首阶段意图",
+    "passed": 53,
+    "total": 56
+  },
+  {
+    "name": "开发 · BM25 首位命中",
+    "passed": 65,
+    "total": 70
+  },
+  {
+    "name": "开发 · Small 混合 首位命中",
+    "passed": 64,
+    "total": 70
+  },
+  {
+    "name": "留出 · 首阶段意图",
+    "passed": 24,
+    "total": 24
+  },
+  {
+    "name": "留出 · BM25 首位命中",
+    "passed": 28,
+    "total": 30
+  },
+  {
+    "name": "留出 · Small 混合 首位命中",
+    "passed": 26,
+    "total": 30
+  },
+  {
+    "name": "开发 · 办公任务",
+    "passed": 20,
+    "total": 20
+  },
+  {
+    "name": "留出 · 办公任务",
+    "passed": 30,
+    "total": 30
+  },
+  {
+    "name": "双语对话 · 开发回归",
+    "passed": 40,
+    "total": 40
+  },
+  {
+    "name": "开发 · M3 纯向量 首位命中",
+    "passed": 62,
+    "total": 70
+  },
+  {
+    "name": "开发 · M3 混合 首位命中",
+    "passed": 68,
+    "total": 70
+  },
+  {
+    "name": "开发 · 混合加模型重排 首位命中",
+    "passed": 69,
+    "total": 70
+  },
+  {
+    "name": "开发 · 改写加重排 首位命中",
+    "passed": 68,
+    "total": 70
+  },
+  {
+    "name": "留出 · M3 纯向量 首位命中",
+    "passed": 29,
+    "total": 30
+  },
+  {
+    "name": "留出 · M3 混合 首位命中",
+    "passed": 28,
+    "total": 30
+  },
+  {
+    "name": "留出 · 混合加模型重排 首位命中",
+    "passed": 29,
+    "total": 30
+  },
+  {
+    "name": "留出 · 改写加重排 首位命中",
+    "passed": 29,
+    "total": 30
+  },
+  {
+    "name": "历史 WixQA · 词法检索前五条证据齐全",
+    "passed": 85,
+    "total": 200
+  },
+  {
+    "name": "旧版探针 · 办公意图 · 语义与规则",
+    "passed": 145,
+    "total": 150
+  },
+  {
+    "name": "旧版探针 · 检索 · Small 混合 Top 1",
+    "passed": 175,
+    "total": 200
+  },
+  {
+    "name": "旧版探针 · 技能参数 · 草稿原因",
+    "passed": 100,
+    "total": 100
+  },
+  {
+    "name": "旧版探针 · 上下文 · 截取与预算",
+    "passed": 100,
+    "total": 100
+  },
+  {
+    "name": "旧版探针 · 多步 · 查证与补查",
+    "passed": 80,
+    "total": 80
+  },
+  {
+    "name": "旧版探针 · 隔离 · 跨员工提交",
+    "passed": 50,
+    "total": 50
+  },
+  {
+    "name": "旧版探针 · 故障注入 · 重试上限",
+    "passed": 40,
+    "total": 40
+  },
+  {
+    "name": "旧版探针 · 记忆 · 同键更新与隔离",
+    "passed": 30,
+    "total": 30
+  }
+]

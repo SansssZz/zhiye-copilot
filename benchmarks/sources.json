@@ -1,0 +1,2402 @@
+[
+  {
+    "library": "tidb",
+    "name": "TOC-best-practices-fbbb990e4f.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/TOC-best-practices.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "b00f4fb5687aa05f0b2d305af82896e47616cf664079053a7db595b9d9431f4c"
+  },
+  {
+    "library": "tidb",
+    "name": "TOC-develop-2b0d85dfe2.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/TOC-develop.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "bfa8e67973dcb421921a1cbd7af48c18f296d134cd4ecd186be1d4cc26873d0d"
+  },
+  {
+    "library": "tidb",
+    "name": "accelerated-table-creation-881bd29d8b.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/accelerated-table-creation.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "1d53313d66488a3df04a6cebf6f6738fbf3bbef4b058297840137df56658461f"
+  },
+  {
+    "library": "tidb",
+    "name": "batch-processing-fc1a31bea0.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/batch-processing.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "4def184018d15106202cc11e9331e7a645dc84988184ed243d8a69185ac72183"
+  },
+  {
+    "library": "tidb",
+    "name": "column-pruning-31c5225574.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/column-pruning.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "800a3d7657ad847933bf52889f13067ca09712bfd2a0c3d573e9e4603b0c20cf"
+  },
+  {
+    "library": "tidb",
+    "name": "command-line-flags-for-scheduling-configuration-670fd0eb9d.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/command-line-flags-for-scheduling-configuration.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "02deb6279b8cefa1c63eb6fd738292c9e83662c7d03e2ef5b92f42f92c5a3efa"
+  },
+  {
+    "library": "tidb",
+    "name": "command-line-flags-for-tso-configuration-87d9603de2.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/command-line-flags-for-tso-configuration.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "ef5f8a651b2bb9d514a4392d5d7e303f9fe06b010f336086b5f764c5bbe42561"
+  },
+  {
+    "library": "tidb",
+    "name": "comment-syntax-56963880fa.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/comment-syntax.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "7df86418690b1efca031e0c8363a52d4a8eae53cb01cc8fdf995650dc1f16f1f"
+  },
+  {
+    "library": "tidb",
+    "name": "control-execution-plan-2673fc21af.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/control-execution-plan.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "1d30f7c386639de09e3245e74b131d774debd178dc2edfaf971ff2c0f54ce6aa"
+  },
+  {
+    "library": "tidb",
+    "name": "cost-model-1b3df1c3b8.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/cost-model.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "f71f6fa1d85650e3923558a4b70bf535825e49f131a88fa64f62d00d0a9a4bab"
+  },
+  {
+    "library": "tidb",
+    "name": "daily-check-e14049bb6f.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/daily-check.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "4f1bb0cbe3788c88786e25f8dd661b60a0fa484232c4ab99b256bc1b2a0da5b0"
+  },
+  {
+    "library": "tidb",
+    "name": "data-type-overview-4f6fdede58.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/data-type-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "be2db75a8b45ca2b78a622d93d247a79a0cbe96c29d2c8d037f215cf1ecf7966"
+  },
+  {
+    "library": "tidb",
+    "name": "download-ecosystem-tools-77a9f8ad4f.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/download-ecosystem-tools.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "9fdf8ce3a96434ed481904aef617938a60ad57df6a8633d13b3180c537af4ca7"
+  },
+  {
+    "library": "tidb",
+    "name": "dr-backup-restore-03759fe3cb.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dr-backup-restore.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "11467e09221bb35ae517c86d9c93f20a975f14c893fe35d52ae66f4d753d449b"
+  },
+  {
+    "library": "tidb",
+    "name": "ecosystem-tool-user-case-7b1d0fb6fa.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/ecosystem-tool-user-case.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "0fb67289bea529207029bdd6fb9ef1ae02f2d0393137a2413115f2ae75bf7891"
+  },
+  {
+    "library": "tidb",
+    "name": "enable-disk-spill-encrypt-65c66a6b68.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/enable-disk-spill-encrypt.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "d41f37efbbb9e73a7d4c0d2c76a518f96b4bca45351ffa8bfa299d8422d15ead"
+  },
+  {
+    "library": "tidb",
+    "name": "exporting-grafana-snapshots-7e0266a789.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/exporting-grafana-snapshots.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "38d0d7205ff9499bdd88df42557822e765346e32599f07071c81fae04f531300"
+  },
+  {
+    "library": "tidb",
+    "name": "expression-syntax-3642b4fee1.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/expression-syntax.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "317ed336fa7b719f72857ea47a8ae1252e288c0e7432902093898c6620109b06"
+  },
+  {
+    "library": "tidb",
+    "name": "integration-overview-0bcc6a3265.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/integration-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "8cfeba5eda96501c7bbcb1fa27722ef49caae264dbccbca207115c54b9f925e8"
+  },
+  {
+    "library": "tidb",
+    "name": "join-reorder-953066566e.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/join-reorder.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "6051c17bf70c400dc47c0e650f77f8330ec0a9e6b7850a817d06b6975c62ea34"
+  },
+  {
+    "library": "tidb",
+    "name": "lateral-derived-tables-f059334eed.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/lateral-derived-tables.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "a6c4bac9316ebf3bc66d8ecf0e5897d9b22177d1642a7aadb3a135bd77f1d70a"
+  },
+  {
+    "library": "tidb",
+    "name": "migrate-from-vitess-3453ff5e46.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/migrate-from-vitess.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "160badaf6294b78e34acc89fbe54a8b681ba7dd3a4d5382c5349e515cfa83bf9"
+  },
+  {
+    "library": "tidb",
+    "name": "migrate-with-pt-ghost-6fabbb1df1.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/migrate-with-pt-ghost.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "58cd5e8bda2def95a65c7525304b2e294afdb7a0c44c5f04b41fd04f48c7d5d1"
+  },
+  {
+    "library": "tidb",
+    "name": "migration-overview-8c64898708.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/migration-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "b5df788e712c5df74f462121daec30dafa7a1b4d0860a6df4a6c772f870ca2fb"
+  },
+  {
+    "library": "tidb",
+    "name": "overview-82050e1b33.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "b1809a4a521346975e1709a94119f279bf2f9027fe7381e8254dfa61164837b0"
+  },
+  {
+    "library": "tidb",
+    "name": "partitioned-raft-kv-ecbc5013c1.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/partitioned-raft-kv.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "3a2fd99eda53afb40ed8ca316bc0bed7770feae24ef485b1bddc1c38141a5da0"
+  },
+  {
+    "library": "tidb",
+    "name": "scheduling-configuration-file-e7daad2228.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/scheduling-configuration-file.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "f17054df969bd46729bbb026c8fa23e0cef8fe71389820d998802602e7d0e657"
+  },
+  {
+    "library": "tidb",
+    "name": "schema-cache-ae554e558f.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/schema-cache.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "c3863a22a7c7a646aad527c03b1801b4431c7352748339383c2fa0d8eb267435"
+  },
+  {
+    "library": "tidb",
+    "name": "schema-object-names-7a66dbe973.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/schema-object-names.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "391e386f8161976fa682d79561ae297ee912334c7e49b28fe0b8d379f1ebdafa"
+  },
+  {
+    "library": "tidb",
+    "name": "shard-row-id-bits-5a3ddb0672.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/shard-row-id-bits.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "54c846baf31084017787032214b3ccd6c5f1f1169595f60b83f3fff498b041b0"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-optimization-concepts-5968e4a591.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-optimization-concepts.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "eaa95f951d7e17ac0716b59a12a22ec23518e00e163faf1785f4e12189e50c04"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-physical-optimization-f738ed7693.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-physical-optimization.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "42127398fafdd703eaf9eecd104ade3bddd39c4d78df1d934bbcf7e111e77d23"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-tuning-overview-03985b7875.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-tuning-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "572ceb1423cf007d65a8c105e8d4e032d035f7e7b41685e5abdfc38fd23a8701"
+  },
+  {
+    "library": "tidb",
+    "name": "status-variables-3454c609b4.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/status-variables.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "e4f0be8b195408335582f0522a442006ade92ebb99cc8f46f2a940174bfbac8a"
+  },
+  {
+    "library": "tidb",
+    "name": "telemetry-ff6d958821.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/telemetry.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "b6c8c58ee1b5f417ad7e70fbebed1f3447b02c551fe702b9084100a77b22d9b3"
+  },
+  {
+    "library": "tidb",
+    "name": "tidb-architecture-cc43920488.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tidb-architecture.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "3923fcb350ac2226210ef43695b965097b6c626c10b7c7bd286cf71654583d76"
+  },
+  {
+    "library": "tidb",
+    "name": "tidb-external-ts-b6ccf281ac.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tidb-external-ts.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "5a5b2a72d302021cd83355a2cfd021e143eb12ba841359da1e9d7f5b50ce99c0"
+  },
+  {
+    "library": "tidb",
+    "name": "tidb-global-sort-0444b8b77f.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tidb-global-sort.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "5c9dab41a8a8ecdc3953140fdbc7980a2131ef94166d93216e8c3947ad239c94"
+  },
+  {
+    "library": "tidb",
+    "name": "tidb-monitoring-framework-701e892d24.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tidb-monitoring-framework.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "a2eb428b138c0dc09a7dd8413f33d79861e9a6e5d06219743e7b1cc276714c95"
+  },
+  {
+    "library": "tidb",
+    "name": "tikv-overview-03f09d935e.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tikv-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "274b23e0ed768b9455026192170ba0b3f2b4cdbba06027941378dbcc51e36621"
+  },
+  {
+    "library": "tidb",
+    "name": "tso-configuration-file-951f47d5d8.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tso-configuration-file.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "b92775576bd04729ac7fafdec9109fb35c10810d3ce46009e9d835c950e710f3"
+  },
+  {
+    "library": "tidb",
+    "name": "tune-region-performance-3035e35f99.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tune-region-performance.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "8da0ea0272329c71223d6ff032697374f07977e3e390051fdd763de1a0e14f60"
+  },
+  {
+    "library": "tidb",
+    "name": "user-defined-variables-730a766579.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/user-defined-variables.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "f64231e54cd8c8bbee1f9a042982d85bfaacef9ee82df0359859ddcc340620b0"
+  },
+  {
+    "library": "tidb",
+    "name": "wrong-index-solution-9031d1c0d1.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/wrong-index-solution.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "1d0d96a6c7737f3a4c611f658bd2576dda5d2c15a359b4096056a8628004340c"
+  },
+  {
+    "library": "tidb",
+    "name": "_index-9064b233a9.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/best-practices/_index.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "7198307e3f54fa6c3052d12295d61fc5bbc6c67a21816909ff6921483f9b547d"
+  },
+  {
+    "library": "tidb",
+    "name": "_index-c0920a1b9e.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/api/_index.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "60fd3ff99ed1c998a169f756bac1b6720cbf55ef3907f7fe6608f62c0c94f517"
+  },
+  {
+    "library": "tidb",
+    "name": "backup-and-restore-design-912bdc98f8.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/br/backup-and-restore-design.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "9afc89a877b8e27af76b1a7eedd0a8d87e98f5017e67f910541120526eb01839"
+  },
+  {
+    "library": "tidb",
+    "name": "br-batch-create-table-d86e5ad7a8.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/br/br-batch-create-table.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "176c84f11cbaefcb59dc42e8acb46c5bea727c20ad56a40e997453536373cc35"
+  },
+  {
+    "library": "tidb",
+    "name": "br-checkpoint-backup-6682a5add6.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/br/br-checkpoint-backup.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "88ba5e41be6e906da9470c216ad2eba5831659098c492313454da5b49af2d539"
+  },
+  {
+    "library": "tidb",
+    "name": "br-compact-log-backup-b4f1e28e40.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/br/br-compact-log-backup.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "fb6c89e0f4873b2779daf39a9c7686b0929ab16bbca5f1737768624839658765"
+  },
+  {
+    "library": "tidb",
+    "name": "br-incremental-guide-ab17e85835.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/br/br-incremental-guide.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "72990c11fc4e54a15aa2fb1d89a88ffc4f749b3e3bc2b967f61f3ac34a9fdead"
+  },
+  {
+    "library": "tidb",
+    "name": "clinic-introduction-780a225fb8.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/clinic/clinic-introduction.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "a98dc12bd94ef6aa131f27082945c3aa11086c816e9d3486eec2c462d818135f"
+  },
+  {
+    "library": "tidb",
+    "name": "continuous-profiling-3fb1cd3679.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dashboard/continuous-profiling.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "c0a8a5f312aaf0126cbf6a31692befc5634ac665ea882e9c6956a8b96848ba13"
+  },
+  {
+    "library": "tidb",
+    "name": "dashboard-access-0564af9d4d.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dashboard/dashboard-access.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "e3863e3f824ac2d503b74dc8be7275aa858fd18ae598c2a66c1372865c2056a3"
+  },
+  {
+    "library": "tidb",
+    "name": "dashboard-cluster-info-db11d9e589.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dashboard/dashboard-cluster-info.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "d6db51dc05a93a05109d77c4fd1f292999411ebc8d6ab664de9d1b26ac175c9d"
+  },
+  {
+    "library": "tidb",
+    "name": "dashboard-diagnostics-access-5bd2bdeb52.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dashboard/dashboard-diagnostics-access.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "ca976138d27114afd514dd2d78d92b26798923dfaa26f0a4af4afa29d796843d"
+  },
+  {
+    "library": "tidb",
+    "name": "dashboard-intro-9486dda916.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dashboard/dashboard-intro.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "ce2fcce2be8b2014d8fdeb98437ea44939cb3c309762ea4fc8474363fde3b8f7"
+  },
+  {
+    "library": "tidb",
+    "name": "dashboard-log-search-48ecb42f1e.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dashboard/dashboard-log-search.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "5cb35f0d6e022b617e1dbcee4a79e6f9450f6304ceacb644cece21da0c9af2e0"
+  },
+  {
+    "library": "tidb",
+    "name": "dashboard-overview-91d2cb7c61.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dashboard/dashboard-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "19bd901c130949e914214da8eba20369bed66564696dbe6760915280a16f1b1c"
+  },
+  {
+    "library": "tidb",
+    "name": "dashboard-profiling-53e7d71ea6.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dashboard/dashboard-profiling.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "749897a3b99435c57bb5561fb2abfad4627033aed04acf9cbd7eacbb2d61e66e"
+  },
+  {
+    "library": "tidb",
+    "name": "dashboard-session-share-9467d54b5d.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dashboard/dashboard-session-share.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "1a3e9337e9cbcd96add1415674a1c58444ca6b3d27e46c745abb05fd3f971220"
+  },
+  {
+    "library": "tidb",
+    "name": "dashboard-slow-query-18a6aec90c.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dashboard/dashboard-slow-query.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "2f4a6615844fadbeb64ca962a7ccb743d52371e4efa876c2fb1e2c0d7ff7b7ec"
+  },
+  {
+    "library": "tidb",
+    "name": "dashboard-statement-details-d0b65987c8.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dashboard/dashboard-statement-details.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "d86f76d173a41fe9d81bd91b535405b0c4ad79c2f13bd6396dd08b2ed7cf51b4"
+  },
+  {
+    "library": "tidb",
+    "name": "dashboard-statement-list-fc47efe144.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dashboard/dashboard-statement-list.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "1373a56e6c6f3e5b4376d4fe9da3043e0c2fb1a03b5e613c6efeb21b61475f24"
+  },
+  {
+    "library": "tidb",
+    "name": "deploy-tidb-lightning-da294a1d13.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tidb-lightning/deploy-tidb-lightning.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "9bf81d2d88370463731063027e2780550753ca1d05d647ff16ff218d6e5ae8ec"
+  },
+  {
+    "library": "tidb",
+    "name": "dev-guide-connect-to-tidb-56760de348.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/develop/dev-guide-connect-to-tidb.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "89ff78e43580d602086c354a70092c50f7ac93abff9e29c91e9ae526bc0f7e1b"
+  },
+  {
+    "library": "tidb",
+    "name": "dev-guide-create-database-cd9c153685.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/develop/dev-guide-create-database.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "eec3ee5ee190f4432d08ca4cc9df13e3d52ca083b69b8a48c90f6bea436825e1"
+  },
+  {
+    "library": "tidb",
+    "name": "dev-guide-mysql-tools-01996a86ec.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/develop/dev-guide-mysql-tools.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "a76d4c3e3826d90b3ccdffb5d1032f2771da9a659a5f0524770753dc90fc6196"
+  },
+  {
+    "library": "tidb",
+    "name": "dev-guide-object-naming-guidelines-6719a6cf1d.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/develop/dev-guide-object-naming-guidelines.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "467aa16b5d5485effaa3463f686e891313290054c52e5c45872839f2ee803a9b"
+  },
+  {
+    "library": "tidb",
+    "name": "dev-guide-optimize-sql-overview-b8aa5d0fe2.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/develop/dev-guide-optimize-sql-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "033b4fdfa7434426639918c3fbdd8dfd49cb2652789977913daf1b7f04493995"
+  },
+  {
+    "library": "tidb",
+    "name": "dev-guide-schema-design-overview-d7aa1bc9d6.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/develop/dev-guide-schema-design-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "ac78e615fe1480731444aa46557052332258b5701ee76349d1b46695db657949"
+  },
+  {
+    "library": "tidb",
+    "name": "dev-guide-sql-development-specification-b859cad763.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/develop/dev-guide-sql-development-specification.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "af29441b651a6f43264e66e6f9a4e220764a2e78ebd1305d507f57d83e83fb6b"
+  },
+  {
+    "library": "tidb",
+    "name": "dev-guide-tidb-basics-b8e0620705.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/develop/dev-guide-tidb-basics.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "39ede39369a7761acc606e7e7d22c143527cad99ee4685982633b959fb581ab7"
+  },
+  {
+    "library": "tidb",
+    "name": "dev-guide-tidb-crud-sql-c23f6b2257.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/develop/dev-guide-tidb-crud-sql.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "739273b8e45d752b1079097ebd6a4a8c744f815755f3335808913abe162699b0"
+  },
+  {
+    "library": "tidb",
+    "name": "dev-guide-time-to-live-d9754c8726.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/develop/dev-guide-time-to-live.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "5ef865c7811c2b28e76ce7493fe7834107b2b900cc7a34847edadf635a3e9ae2"
+  },
+  {
+    "library": "tidb",
+    "name": "dev-guide-troubleshoot-overview-663bb2b766.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/develop/dev-guide-troubleshoot-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "717469a2d7dc74491a785d9adb864d44fd76070f0bf324fec35e064aaa7eee44"
+  },
+  {
+    "library": "tidb",
+    "name": "dev-guide-unique-serial-number-generation-0538bbf278.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/develop/dev-guide-unique-serial-number-generation.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "a261779da61692977d1e51397d8c3c0ddcbb4e72f5c516001f01a8410d875838"
+  },
+  {
+    "library": "tidb",
+    "name": "dev-guide-vector-search-57e28c4378.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/develop/dev-guide-vector-search.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "6cba6ef575d52d10029d2378dd526b1786c608bcbc7a895beaf7a7606ee67399"
+  },
+  {
+    "library": "tidb",
+    "name": "dev-guide-wordpress-125e8b7e26.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/develop/dev-guide-wordpress.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "2d14ee2e5c3835565699f059a528ab75bef849571130bd4dccdbb7845f6c3437"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-api-overview-0731d6938e.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/api/dm-api-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "22227bb44f1328b1bafeb604514573fa2203702061a1ddd737381c2eb26ae403"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-arch-0336a2dc3a.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-arch.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "50a38262c28ab1523291586994b8e08c6dd23c33279679742ba2643618b8b244"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-command-line-flags-dee6b47def.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-command-line-flags.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "acdfdb1517ce400d8651d08b39348e706d1510f0f76efcfdef153eb549f5b75a"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-config-overview-1430eec5b6.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-config-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "2ef13e6c4513a8f65439b095692c7c5d25afe7a4dbd9940adc682b798a2dc4aa"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-create-task-982013e569.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-create-task.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "e4842f3cbcdc3561a257d5944c0d9ca42cb6278086f23a6b4e1bd1ec1a936a08"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-customized-secret-key-074abc820c.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-customized-secret-key.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "d5b4dec591ecbd7c4eca499732191b5732d978494c678ca7358768bfaec64136"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-daily-check-45efe16ab4.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-daily-check.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "d7565cf0310f0e0e6da0f1a5d1a44a18c1140ae8a62b27cdab66e6c7021efb08"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-diff-95f5ffab9a.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sync-diff-inspector/dm-diff.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "511248a897f5e77f05cb9bffe7002f3d596ffdf75b48e00170e1fc0c60ea74b6"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-export-import-config-b384c5eef8.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-export-import-config.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "7b1ad201fa048ada32b8dd589ea7eab07759f7be34c780195926ec0039281912"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-hardware-and-software-requirements-be10616a8f.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-hardware-and-software-requirements.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "9eccfd7f9fd4debef3ecbf6775626369569e2898d69432f35a360a9651ff0a4e"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-master-configuration-file-327baa9dc6.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-master-configuration-file.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "b49db88e4d130af8d21d6289d8ca7f636b70fedaea005a63abf555a17320f4dd"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-online-ddl-tool-support-77a247c458.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-online-ddl-tool-support.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "a5195bdd57ac6dbcc27047b8663fb6afe601db852f45f0cd2445b1e9f77b7b5c"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-pause-task-4db2ccbb5a.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-pause-task.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "e928d6d824d9a286520a400ca85e5f3f9f20be4c7e31af5148e30a4a84c2777c"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-shard-merge-744def2214.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-shard-merge.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "bd4433b6893449cb58fe3866e1e0c9dea49a885221c1420a0333991079322e25"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-stop-task-a325affd60.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-stop-task.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "e816fb48faa3e951710ef489a0ddb1c4cf864ffa5f952604345dc8feb1640b6a"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-tune-configuration-6e9527b234.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-tune-configuration.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "723156c7167f8ee91714d7b72dd5fe4b8310615e39d49d27e7fac9ffcf847023"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-webui-guide-ef2f16988c.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-webui-guide.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "ecfab7cbd124604c603dcfd9201e4a993b18456e620f0faf17b0b1844c16e278"
+  },
+  {
+    "library": "tidb",
+    "name": "dm-worker-configuration-file-a8c97dd8dd.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/dm-worker-configuration-file.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "370db4b1cccfe97f0005a16f020b4115722b758fc1c9adb65454da1460d0630a"
+  },
+  {
+    "library": "tidb",
+    "name": "faq-overview-09388c8879.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/faq/faq-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "39f41f42053d00c1ba9926ea1d39d39183237b675bd84fc0b372e64b7679b9af"
+  },
+  {
+    "library": "tidb",
+    "name": "feature-expression-filter-c197deea65.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/feature-expression-filter.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "1cabe83d184b63b6dbfdf5f36d4a7fb05609d28cde1789b416e93d1b8b985a2f"
+  },
+  {
+    "library": "tidb",
+    "name": "feature-shard-merge-a6acaf4fc6.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/feature-shard-merge.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "36b26a261bdbd7d560c05ce8db1d7c4047fde7843baff24383539648ed60ee7e"
+  },
+  {
+    "library": "tidb",
+    "name": "figma-quick-start-guide-6ed9c52175.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/resources/figma-quick-start-guide.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "a37b8e3b6e66acae15777b318198952820a6d659873c96f04d299f702f4e63e3"
+  },
+  {
+    "library": "tidb",
+    "name": "high-availability-faq-2291b28a13.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/faq/high-availability-faq.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "d266f085ddba04440462db91f71aed9040966a15fba55debe2415b156f1acf85"
+  },
+  {
+    "library": "tidb",
+    "name": "high-reliability-faq-5e237d12cd.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/faq/high-reliability-faq.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "48e9264ff9f42ac374f67b258c33b26f2ce76b9a76e361fc68251a2f04aa1b52"
+  },
+  {
+    "library": "tidb",
+    "name": "information-schema-sql-diagnostics-b0e3073f37.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/information-schema/information-schema-sql-diagnostics.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "1fe8b9d0d13b36299f29de8197fc106487e9443fb728d1aa10d19ec02f0bc6ca"
+  },
+  {
+    "library": "tidb",
+    "name": "information-schema-tidb-indexes-ccd590c4e3.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/information-schema/information-schema-tidb-indexes.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "532d919e839b40c07bcf68122e459c53d78630ddc32ad5c484ae643a796b29cd"
+  },
+  {
+    "library": "tidb",
+    "name": "information-schema-tiflash-indexes-a2016bed47.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/information-schema/information-schema-tiflash-indexes.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "164d9a940b131ba5ef0d9ae7fea70576c862381dd24c603c886f579801388ff4"
+  },
+  {
+    "library": "tidb",
+    "name": "information-schema-tiflash-replica-a16412f9a5.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/information-schema/information-schema-tiflash-replica.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "f8032e88b99728447018d65320761aff58ca043afe8712a7ed9d2cc7335d3c6f"
+  },
+  {
+    "library": "tidb",
+    "name": "information-schema-views-649dec1b51.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/information-schema/information-schema-views.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "6c788f1c686d8d76526fc19c37e7349c34f88cb2b20c15d74991e90a846425bd"
+  },
+  {
+    "library": "tidb",
+    "name": "locking-functions-2764b1d40d.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/functions-and-operators/locking-functions.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "e215e2fed95bbdb2dd314bd85b1dd499566e3e1ce8dc1167948c528fd52a118b"
+  },
+  {
+    "library": "tidb",
+    "name": "maintain-tiflash-67ef2913b7.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiflash/maintain-tiflash.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "7da9d3d2697b37661b41aea76fa589ccd03ce94dea425e8063abb85016238ca5"
+  },
+  {
+    "library": "tidb",
+    "name": "monitor-faq-d1388399a6.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/faq/monitor-faq.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "bbc9538addd15e41b9a844280a20d782f50257112b744dd0ae1a4a12d5ad9f12"
+  },
+  {
+    "library": "tidb",
+    "name": "monitoring-api-overview-44ee902440.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/api/monitoring-api-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "8a5e2f5972ea1d374f542857669949d1f6c5dee470b112ea104c55ed81b1094a"
+  },
+  {
+    "library": "tidb",
+    "name": "sequence-functions-ca77653bd5.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/functions-and-operators/sequence-functions.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "43899e4230450f0080e3c8c7afa54c186539be5559f56590649d8098cf183763"
+  },
+  {
+    "library": "tidb",
+    "name": "serverless-driver-node-example-2b29e7bb05.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/develop/serverless-driver-node-example.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "25b24f6aa72ec750a35f1b1388f8c506e883ecdab6a95ee93a0b8917675ab5f5"
+  },
+  {
+    "library": "tidb",
+    "name": "set-operators-ef2bdb4ee8.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/functions-and-operators/set-operators.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "0a4ca7fd751df8be056fbfe8797017ac96f0ca0766c2dffcbd52f68b470832b5"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-admin-cancel-ddl-41ac5ef197.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-admin-cancel-ddl.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "02c9c17f9b84b1955c420178b64c2936ea67cba18aa01cef0ae298cfb5379ef6"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-admin-check-table-index-7305dbef92.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-admin-check-table-index.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "53e12bd16b2b63b7e85ea386ff948db5de9142aa5e7dc7d5adf85b1458553aac"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-admin-cleanup-8b1be9f57b.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-admin-cleanup.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "864a9e14a64a8fd8dcb025571a6d8782dd860bea455ed58519cd663fba921707"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-admin-pause-ddl-fc3f58660d.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-admin-pause-ddl.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "3c9f5a02f718c2599e79f0db1c56ecd7626d24d74429bae137e1f6e0200a42cb"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-admin-recover-512b79af78.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-admin-recover.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "55234ad65eecd1d35061b81cf9913d87d80ec66f8ec9f0e7dba7afae36a794d0"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-admin-resume-ddl-0389f8604a.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-admin-resume-ddl.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "360834c6f552d564d286a9c7b248ec62226cd35e2e0ec7a52ecc08d9112e8a13"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-alter-instance-89d59b93f6.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-alter-instance.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "a2f7ac8e3b38fb79ee34657e6c47ec108240de348153f25d2de11ed2b9f217c7"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-alter-placement-policy-d307a1a39e.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-alter-placement-policy.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "8564f510e884e65ad52ddd95fc5aa3a1496e1341a45560d66300326758c7af79"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-batch-956b9866d5.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-batch.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "dcea7f8a3dc044f5d10418eef9b400bce5181eadca1b66b62a84fec0026bb3b1"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-commit-3b6b088200.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-commit.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "14fe4231f66335078865486872c38386bbc74fc5134c44d2a86b1e851053d3c8"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-create-database-a0bab5e52b.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-create-database.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "9a142c235bf75c6f0eaca12907aec2fa0cabcf708886af84484bc70483902c31"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-create-view-352e172466.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-create-view.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "106a6b9352f2054a57484984889ad91eae9281a85971953c19b96dd155a85cea"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-do-1a0a1a661e.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-do.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "d9df3f7521283e11bd2233e75c9a33520fab03d88fe076f77fd2e29c618b6894"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-flashback-database-47529a4381.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-flashback-database.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "25a8d758e31c051171bfe795abf0964521029837b1785b9570f2272fbac20cc1"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-insert-4084d16cf0.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-insert.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "24d21d476d8c96c27c7b2e2fbec3f9f34e85ec162ed7c1f38bde78698638619a"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-replace-a87c5b0561.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-replace.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "bfff0a248c0d72ec85178d4297ac3c857b2566cf8af20d935a5b3e555c93edd3"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-savepoint-68f70d8eae.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-savepoint.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "6b14c6512a303d62ebef0f7da551493d92375be8bf88cde0bd2dbbe499175e1d"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-set-resource-group-2c380e5ff8.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-set-resource-group.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "a66155c3d7d7d2594b59c6fba6eb1f2e71023b796b73a0457e9fe079410aee71"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-set-role-bcb01287cf.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-set-role.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "64ccbf84a5840be30d23578f349da13e69fb57b301e4c8851041414ee7005d56"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-show-affinity-d99d5cb26f.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-show-affinity.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "1891584478d90901b6d3873b24c73bee9cbc9228b58e3bf76152c017a7ef3e13"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-show-backups-708bab5dfc.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-show-backups.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "8c7828a84dd375f6ad885d53fc4447c888214ba2b23213dfb488e5c6e037e20a"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-show-processlist-f825b0d379.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-show-processlist.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "a7e420049aa51011037b2e96eea4a4671187fdf0c3965f551196f7d1044de24c"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-show-table-next-rowid-45515f16ab.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-show-table-next-rowid.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "6ada0eaf77f21da4da4bb8fb6c8ed14115595aa818bb903a9d9c733f7bb2437b"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-update-dd97df1739.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-update.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "0f5e5f7e2b33cf0bc0595233ded193e1e16215d60fdd6854546d89073508722d"
+  },
+  {
+    "library": "tidb",
+    "name": "sql-statement-with-42b4cb577f.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/sql-statements/sql-statement-with.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "73dabd711d8cd0dffdb87fdaaeaf7b9c0924ab7e0e0d27d0c7f74ce74c2eab74"
+  },
+  {
+    "library": "tidb",
+    "name": "table-selector-16114e723c.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/table-selector.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "c1f4f2bd653110580700ccf391e5106bdef7d1663c50ffa66016b643647ad1b9"
+  },
+  {
+    "library": "tidb",
+    "name": "three-dc-local-read-470c6dff05.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/best-practices/three-dc-local-read.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "1cf291903f06e592f09ad7b2924bbd4ec38358ce51ec50e262ad92372ce36ad7"
+  },
+  {
+    "library": "tidb",
+    "name": "ticdc-changefeed-overview-1891a9258c.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/ticdc/ticdc-changefeed-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "090e1e082bfb7ab8a49402c2a14d790b5d40edd26b0f10b61b59622576c56170"
+  },
+  {
+    "library": "tidb",
+    "name": "ticdc-data-replication-capabilities-2e2455762f.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/ticdc/ticdc-data-replication-capabilities.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "f66a55e1040febea8ba66a0bcc0f7e130415eba6eede7cab7976ead5853a8114"
+  },
+  {
+    "library": "tidb",
+    "name": "ticdc-glossary-83cf6cd2ac.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/ticdc/ticdc-glossary.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "b199846e84de93ec4c73d243f7bb429622431e5d179dc55aabe8462f0625a6ef"
+  },
+  {
+    "library": "tidb",
+    "name": "tidb-cloud-api-overview-bc19038ae6.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/api/tidb-cloud-api-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "9335992c1bee45d55ca22637b5a16653ddb71b82c5002a198bb4973bec8a1810"
+  },
+  {
+    "library": "tidb",
+    "name": "tidb-cloud-api-v1beta1-22f6e14dcc.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/api/tidb-cloud-api-v1beta1.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "3e7a2966643f9db1200b33c36fc8913ce4b849747997f587d95c71254401e75b"
+  },
+  {
+    "library": "tidb",
+    "name": "tidb-lightning-logical-import-mode-eb30ef5db0.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tidb-lightning/tidb-lightning-logical-import-mode.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "8c23724d2721972841948db208bc93af8cc3915f29718e5647cd7a6ebabceb97"
+  },
+  {
+    "library": "tidb",
+    "name": "tidb-lightning-logical-import-mode-usage-f59cd530c6.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tidb-lightning/tidb-lightning-logical-import-mode-usage.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "dc98ff8be6961a8003cf05f77b4e395b2ef6008ec2ffa00950d07a1593926ee3"
+  },
+  {
+    "library": "tidb",
+    "name": "tidb-lightning-overview-ce25ad5c7c.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tidb-lightning/tidb-lightning-overview.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "cba2270c98e71a400e352d085bd21ce4c576099d07df91b8378f4bf763732594"
+  },
+  {
+    "library": "tidb",
+    "name": "tidb-lightning-prechecks-d2dd166d41.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tidb-lightning/tidb-lightning-prechecks.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "f93f578426ad44dbfe9ed22cd89e3dd58e5eb97a2826b2f961db8e566b1222c3"
+  },
+  {
+    "library": "tidb",
+    "name": "tidb-lightning-web-interface-54472a080c.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tidb-lightning/tidb-lightning-web-interface.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "2772c55820b60ce16faee3c4f76ff001d98a218ce103fdf350f089b617a21d94"
+  },
+  {
+    "library": "tidb",
+    "name": "tiflash-alert-rules-09165dc8b8.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiflash/tiflash-alert-rules.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "78354248c9a311c093f793db68df33425cffef3bef597c600dda0e96919bd054"
+  },
+  {
+    "library": "tidb",
+    "name": "tiflash-compatibility-c0ea52f96d.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiflash/tiflash-compatibility.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "3680c3ce20e33376027c3538da2103b39cc7c609d3197c8ab9ccba8b91bb3726"
+  },
+  {
+    "library": "tidb",
+    "name": "tiflash-data-validation-79c9de30ca.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiflash/tiflash-data-validation.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "1fb985c5281e93b55513961f610796504f0f7502b499f81c55ff78df6085244f"
+  },
+  {
+    "library": "tidb",
+    "name": "tiflash-pipeline-model-5fd3691beb.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiflash/tiflash-pipeline-model.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "c92110e591567b96c3f35b69ccf87a4c40906435adfa3a941c09ec61280cfa4a"
+  },
+  {
+    "library": "tidb",
+    "name": "tiproxy-api-1ddc9bb6b4.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiproxy/tiproxy-api.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "a44dbbc3eee3b2d4e0364b76474b37936fdc75c861d772a839fa9df8f92e0f20"
+  },
+  {
+    "library": "tidb",
+    "name": "tiproxy-deployment-topology-7968bbc8ca.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiproxy/tiproxy-deployment-topology.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "158c436e51048d31f5808c00110be2024162ee5648d1a8f912e1d576de88fe51"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-completion-970bb1537c.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-completion.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "b1b3581eb1d6e3f78eef99ea1107a915940d30e3b3ca0926cfcdcb2708a248e3"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-env-63bf176ad7.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-env.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "8078528c9931e9799db8f68417c0bfe6ee823083cc98425875908d71dda0288f"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-install-b0fcd8a90d.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-install.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "625ed857f6232504a9abb8607a9aa4452718b9ec99b537a66328e371dbf3c14b"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-list-4e9c5f025b.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-list.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "bbb5525380275d651ecef9c69898cf349b003f8eb8e65a391bd69e68f5f978dc"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-mirror-2723837b8a.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-mirror.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "d654e899040d6bcc30b7951d83344821c6d140342ff1b7bf4af0996f3873845c"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-mirror-clone-7c5bed91ca.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-mirror-clone.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "9a98e4adab38783b67cee6ddaf82b882edd71d976ca6fc7f343f68c93286a3c8"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-mirror-genkey-e72937b227.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-mirror-genkey.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "3ca977bc8dbb637a2bc519cde0064ec7d4a199e37739173e3e1a5f51add7b3c5"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-mirror-grant-a069c33ed2.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-mirror-grant.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "be590f5f268ce7f32ea530543046212f6e84705c4901414cfeb5105190ed374d"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-mirror-init-177a9bce63.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-mirror-init.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "3ad3b4bcb4c7053b68311c999741d395c28381db6a2c2b38eb1602dcfd472332"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-mirror-merge-9414783f87.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-mirror-merge.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "1cf890f3ffacef465078ed6f9c9808acebd67c3e947667c38f53a27ded68a89f"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-mirror-modify-62ff073751.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-mirror-modify.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "97eb3b29aba2bc3924aa66891dcc5df971e05467e17864ca55669ef80448bcec"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-mirror-publish-99dbe0c3b2.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-mirror-publish.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "8cc1760bdf84850abf8c311ea5b85ec00922cf2ff82fc803ea19d334797403d2"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-mirror-rotate-10f9d3ac42.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-mirror-rotate.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "e1b86bd4e07ea4191432614182d69e2977b7b3968185a5e29bf7e48ae75d1530"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-mirror-set-41f95477a2.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-mirror-set.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "58cbb75f135b54bbddc7196d89cacb30421b130d8f75a6dee0317f15fde34b0a"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-mirror-sign-4af13d98b5.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-mirror-sign.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "3a8f221c95895b9e8ab6c96af8061178baf3523060af7533724f7bc4551b8c13"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-status-81f7c3ac82.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-status.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "c0b151e1bc6cba2358f3c708cc2ca6f30a3f16a113b434b0c82652bde302884c"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-telemetry-2b2a65723f.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-telemetry.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "0367adc5aa31294fe415bb3f38304e6af135f9ec9014a8d082a2a8ed137d97dd"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-uninstall-a43ba9acdf.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-uninstall.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "92250ad67864151597dc477152a66b1e87454dcf6fd360da24e3fcbc4feaf30a"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-command-update-2e2bb934e3.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-command-update.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "4fe0cee1dc2a9631976ca8201b74d3568db17187ad14b753b2a104593acf25fb"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-4343a74e16.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "5397008b5aaeeaa9a1ed69f4c21449d8ab6c8f154a662093ad74f6ccc7bca4b0"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-audit-8ba6b3c1bf.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-audit.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "4fa9521fd1c776dca27109577b60dd9182ac10c6c24111b73c010ba5364f0393"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-clean-f519aa2db8.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-clean.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "8d176728ab30b3594ca87603692a414e719006fed49a9f375ce811493e50e3b4"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-deploy-08bfc9b98b.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-deploy.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "3228b99dc732876ed30944e3296af000930bbf4255fc0c8c131712206a921860"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-destroy-d4d46eade6.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-destroy.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "0e6540bf33036e042e0bd594a6b572c170fbeedca77bd22e08b2890da877faf3"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-disable-839df43b0c.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-disable.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "8eec4665be94294b1963323d6d3c5e4e446907e61badf2bd1456cf8a0767cad6"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-display-cdc2810233.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-display.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "b7e6ec3056a34bff78a8a3780201b47763f99e3c08aa56b211472b6d367c58fc"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-edit-config-194dc10181.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-edit-config.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "55cdcbd94da4e141d26ca8b417f5dd4bf051b3e0c18d966085a64d7552ae4bb8"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-enable-578ad5ef16.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-enable.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "49efe7052f7416a99c2d7bc98c0fbc60b65ec79012d96799d3c2777166871ebd"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-import-f4ae04dc24.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-import.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "07be3662d64a5486eaafd20be0e66114cc624916ad46e8bd8f9876160ca5ff56"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-list-b3d8201c57.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-list.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "a7d5c0250b16e2597ffb12bace8c15419bd8885df91455052210a1d1bbb097d4"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-meta-backup-bc2cdaf218.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-meta-backup.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "438d803fee2db4dbceaccbabf06264feb8534990e241c230a9a6f92e9781bc8d"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-patch-7fcc39bb1d.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-patch.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "b8f5d1b0955082e51092d156317cc2657b10d5510ebded9772ce96d7acceee75"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-reload-d249cbc3ae.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-reload.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "ac67f7f3336d1a869ec93913b3d29131028b0545d77f5e0dcae46d7c36da5a20"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-rename-c6fe3b762d.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-rename.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "1f28175e888a1eec44188f1da42ab471ce5e24fe53c0f3a26b80f7c02435d8d3"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-replay-0d38a59d28.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-replay.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "6e89d4f5067689d3807b9931a74d29dffe4778f8001f0dfa8ad77bc21dcaa086"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-restart-521666f1a5.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-restart.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "e7153c016ed8af66fc07cbc659c804703757e1fc36d26a1003cad388cf6950e3"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-scale-in-ac9fbcf44a.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-scale-in.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "1e347479be4e3fd437bffa35b6da14536a319dcfcfceed16ce66fb65b62fbfff"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-scale-out-f264c15a6a.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-scale-out.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "636f0098dd45428b4fc6c793906929f37a9d01b96eaa98bfcd0eeb6d27c793ab"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-start-c2ed3942b0.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-start.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "f71bcb385a68281aab4348df0a8e8b2c1c042e0cc728dc8bab62d4d2a326d05c"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-stop-5ee39fabd1.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-stop.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "8ba3551b429ff4feb3b6ed36025f8d794913150e1a56395b2adf485e6e169e63"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-template-a991a61a2c.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-template.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "c45e12771fa8723bf1752a5ec7f3876bd90a270190954442e01937bc647f24e2"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-cluster-tls-09362ba216.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-cluster-tls.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "58d6179e43b87a01bd040126a82205fa4c6e184ce2fc98d06cd136708dac4916"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-2c4ea64880.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "f79e558a44e5e5258cfa603cc34bbe139c5c33f2a7337c8c1417f756add42fc5"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-audit-5ad4e755e3.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-audit.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "3744203153532529c079a4505258e4acbc0ae045038e18497ecfcd110178dc9f"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-deploy-ba90e17240.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-deploy.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "3b93c3362e268f222271aa147d1a53195d3225fdc96c419285aaea97ee5783ef"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-destroy-7917a41d62.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-destroy.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "2d64bf8f9f5b92e8ff8d6a5fe400c1771d227c537da0736d7ab43d33c8c2cb98"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-disable-ec375e6f53.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-disable.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "20bb9d5a87ba24a858d5d5572696ed4b4ae33bdfc557b1e954f0d8cea3199890"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-display-3f1098c120.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-display.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "34638a74c7494f7621bf59bdc3dcb88d54a57748f9ae482b3c6f0edf3e5c29f8"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-edit-config-abb356f3b3.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-edit-config.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "588945b273760ee3b0563e5884f253512d46463945ab1b88041c814a4830516d"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-enable-14516f541c.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-enable.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "943b22c563b6d367e4dfa3e6b32f04e8cacd3a591797722a2702f92687c05a3e"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-import-aa52d767e9.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-import.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "ce75662fbddee7f58ae178570a2a615d0a87790b7aa18803de6bb278a5011852"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-list-7c8a6f7025.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-list.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "609cfa0248955e3b1aebed47d0723114366e83f45b626075581d5e0395c7db37"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-reload-c6d09787be.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-reload.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "64b52665894fe21217f26b7903ff08e78bc5dfc7b5049037f7aa2b83e0b0f762"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-replay-8e8f9ba8a5.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-replay.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "c97f8fc7032cfae5396ee293f1508e500ed199441e855c1b16db7459e0271efc"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-restart-1f8bcb76a6.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-restart.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "985e4f2c9c2ad1e5d46696b0e71b62d2fd555faec4ceb2c270c13b1a40a5417b"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-scale-in-6543d05661.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-scale-in.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "1cb393f9625d49c433ea2bc241c1664bf747446b5ff58f005f53ad6a3a520194"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-scale-out-436fa7a950.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-scale-out.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "cb0759cf1da833ae062cec29babfd065801729fce7723377a0be108b8f7b9edb"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-start-31fa80e527.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-start.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "866a52aa6b081f66792053501b4547ec379031f5cd41f9440ee6c05e26e29c4f"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-stop-a0fce8b777.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-stop.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "2fbb325f795698addc5351a8e7ed009be52d3397c26c8da85905300a43ebea76"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-template-67de57cd3e.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-template.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "387089a37e09a9a50a440e4db94f23975d45837ce8994909076b320112aa5502"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-component-dm-upgrade-a3c2d1f62b.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-component-dm-upgrade.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "38065cd255f0403ba39c914a61ddb8e5ffa94fd9efd702c8c4129658de233544"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-documentation-guide-0e0e1a6d3e.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-documentation-guide.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "547a48097c2685f4952970cfb3e410c052517a015ef911c0bf47fa027b3d431a"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-faq-cc86f49034.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-faq.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "61f1506e4bc2a94fe59cce5e8800918f9dad84aead5a0b4552ef1ff577f1ed75"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-reference-b0d8355e5c.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-reference.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "46a0466da28c2fdb9017578aa0adc53c70afd324de6370f5afe666f4ea1194da"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-terminology-and-concepts-7996205081.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-terminology-and-concepts.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "1b7fb507a6480849d02245e269eac9c53a67f051902372b67658444f61f5eb1a"
+  },
+  {
+    "library": "tidb",
+    "name": "tiup-troubleshooting-guide-1dc03ed675.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiup/tiup-troubleshooting-guide.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "63b62cc7368259a28bae66f1aa5cae421a2f14271c4994aed2c63c5fdb859789"
+  },
+  {
+    "library": "tidb",
+    "name": "troubleshoot-tiproxy-af8d113944.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/tiproxy/troubleshoot-tiproxy.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "2348407d383245b825e911534498cde775e34d561e3c71f0965aeb1c02e4e9db"
+  },
+  {
+    "library": "tidb",
+    "name": "usage-scenario-master-slave-switch-eb95d4e3dc.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/dm/usage-scenario-master-slave-switch.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "8c18bd9c5306f5afef3ceb90bdcceae6f4bcbe784742952165758acd2b7ae520"
+  },
+  {
+    "library": "tidb",
+    "name": "uuid-3e8d101e12.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/best-practices/uuid.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "7f6e314c2a55dc359ea3c9a5698d4df33dfd3ba3fe2c4aff0cf871d639681411"
+  },
+  {
+    "library": "tidb",
+    "name": "v3.0-performance-benchmarking-with-tpcc-ea8dbd592f.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/benchmark/v3.0-performance-benchmarking-with-tpcc.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "5d949a512a41aa6d85fd1f69c970de459cfde33b66f4a1ae248ef3ddd948fdd0"
+  },
+  {
+    "library": "tidb",
+    "name": "auto-embedding-0acfd4902a.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/ai/guides/auto-embedding.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "232f7206f48463dfa508e087b57a65145a5b93006d0970f56aa06607573d73a7"
+  },
+  {
+    "library": "tidb",
+    "name": "auto-embedding-with-pytidb-aaa015bb8e.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/ai/guides/auto-embedding-with-pytidb.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "47a7dfc1426e28a28f61a1a6b2a7d5067b30e6035ce5d3989f3121efc4ce5c16"
+  },
+  {
+    "library": "tidb",
+    "name": "fulltext-search-with-pytidb-c6555cdc7b.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/ai/guides/fulltext-search-with-pytidb.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "6adab32b210247ad6a54c6f66bc31e717f95833bd2ff60f028e711d04d4fc6cf"
+  },
+  {
+    "library": "tidb",
+    "name": "image-search-8869ca9d94.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/ai/guides/image-search.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "4617e18d1aff7e88c3042a988186597df78f04a55d25981c350b5d42b600689f"
+  },
+  {
+    "library": "tidb",
+    "name": "image-search-with-pytidb-1cddb569cf.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/ai/guides/image-search-with-pytidb.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "cac11f4e3a8380c162307c60bcddb87b4b1ef54ab324e79255881008c87029a9"
+  },
+  {
+    "library": "tidb",
+    "name": "json-functions-utility-41e467f54c.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/functions-and-operators/json-functions/json-functions-utility.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "fa8b398e526072f0b70ba68e88ddc3cb5f7e5ffd379b461bb46f57d4d55c770f"
+  },
+  {
+    "library": "tidb",
+    "name": "rag-with-pytidb-403e3a6518.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/ai/guides/rag-with-pytidb.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "643003b953a258e7826a6715f59037cbdf63b3c3082f244d0dbb60477f23e717"
+  },
+  {
+    "library": "tidb",
+    "name": "raw-queries-a350a792ca.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/ai/guides/raw-queries.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "77c870bf1b07a9d4e98a2e0b5aba162c919c4905fdfce1cd381dd2ef2836ec8f"
+  },
+  {
+    "library": "tidb",
+    "name": "reranking-b8aa5714b4.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/ai/guides/reranking.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "8ef5befc33eebd34e99e3f8f4b09563f117cc38051ad8dc456aa2cbfcc09784b"
+  },
+  {
+    "library": "tidb",
+    "name": "template-concept-d635f13e4c.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/resources/doc-templates/template-concept.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "ac3dcf160ef2c8b6912df8048e3717653e369b505d367259455a0989809353a8"
+  },
+  {
+    "library": "tidb",
+    "name": "template-new-feature-5fa774bc16.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/resources/doc-templates/template-new-feature.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "d9a97540ba34f5e79c51d6e147208d3d1e213432f34ca67a378ddaaf6a0807ed"
+  },
+  {
+    "library": "tidb",
+    "name": "template-reference-7dc16aab9b.md",
+    "url": "https://github.com/pingcap/docs-cn/blob/408523affb691de67c7adaf16d9f80153a43f783/resources/doc-templates/template-reference.md",
+    "lang": "zh",
+    "license": "CC BY-SA 3.0",
+    "sha256": "e337b0f4d95caba55a1b5761b54b15526a839fb88d557c1b3bd37f437a4ae47f"
+  },
+  {
+    "library": "github",
+    "name": "about-organizations-089cead948.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/collaborating-with-groups-in-organizations/about-organizations.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "8a95c02dfded1a902411db465a747a8088ea0366caf0f47cb76a0bc33e8dfea9"
+  },
+  {
+    "library": "github",
+    "name": "about-your-organization-dashboard-ecf4605b2c.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/collaborating-with-groups-in-organizations/about-your-organization-dashboard.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "4e9109d1951d6503dff9ca316b58a21b976066a96d13525791804480386ef607"
+  },
+  {
+    "library": "github",
+    "name": "viewing-insights-for-dependencies-in-your-organization-8333957787.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/collaborating-with-groups-in-organizations/viewing-insights-for-dependencies-in-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "c7ce84d7f5b7fe361824ad3f26cb6d3f6d750d520507775df8bed9899f709873"
+  },
+  {
+    "library": "github",
+    "name": "about-two-factor-authentication-and-saml-single-sign-on-78ffdc6237.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/granting-access-to-your-organization-with-saml-single-sign-on/about-two-factor-authentication-and-saml-single-sign-on.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "cf00e90fd1191001b46bbb707fc70ed7d0f39dd3fcb6d25f675a2e191634a751"
+  },
+  {
+    "library": "github",
+    "name": "displaying-ip-addresses-in-the-audit-log-for-your-organization-485c2d619f.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/displaying-ip-addresses-in-the-audit-log-for-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "e7df92980d383aca7d8394180bd5fe32ab54d2e1e6d99ee3f347029e81eb1f0f"
+  },
+  {
+    "library": "github",
+    "name": "identifying-audit-log-events-performed-by-an-access-token-ce675b41d5.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/identifying-audit-log-events-performed-by-an-access-token.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "a0876bdfb175b91518c3e9734f7a3585672e2bb4a5e6b08c8d9d519efbe466c1"
+  },
+  {
+    "library": "github",
+    "name": "managing-security-and-analysis-settings-for-your-organization-212fcf708a.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-security-and-analysis-settings-for-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "ae779ba3a58b19a64a4431681cfa0db34f8bd68c28267492eef7c7f89f1b9fd1"
+  },
+  {
+    "library": "github",
+    "name": "restricting-email-notifications-for-your-organization-99f9a71ac3.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/restricting-email-notifications-for-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "e064ee70facf56d74529c4a94c7572ba06da32f341cd8e3fed40f5c09c4d15fb"
+  },
+  {
+    "library": "github",
+    "name": "managing-bots-and-service-accounts-with-two-factor-authentication-e476147a9e.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/managing-bots-and-service-accounts-with-two-factor-authentication.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "8e4262c09d2772a94df12c4fc52439e39c26f64a3dd98517a42bddb9365298c1"
+  },
+  {
+    "library": "github",
+    "name": "preparing-to-require-two-factor-authentication-in-your-organization-5526653db0.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/preparing-to-require-two-factor-authentication-in-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "b76c401ff5ebcfead7df03afe2b5ab1bc7af72b7a5bdf7009a061cb6bcbe4196"
+  },
+  {
+    "library": "github",
+    "name": "viewing-whether-users-in-your-organization-have-2fa-enabled-ec594f07a0.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/viewing-whether-users-in-your-organization-have-2fa-enabled.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "9a775cbebd7c7b84f1d14093d2280210b042c6a42863e2b2c5fcf4bb76b9e2e5"
+  },
+  {
+    "library": "github",
+    "name": "managing-your-organizations-ssh-certificate-authorities-b3e7d2afe0.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-git-access-to-your-organizations-repositories/managing-your-organizations-ssh-certificate-authorities.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "98f1b16de9584ee00dea51794487afa6137cef6f94b303c2059578d9a1ee1cec"
+  },
+  {
+    "library": "github",
+    "name": "adding-people-to-your-organization-3b2bc80a14.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-membership-in-your-organization/adding-people-to-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "5db3eabdcce1fcb4cdb90e293ecac33d23f42f5053df69616841fdeb11f95b14"
+  },
+  {
+    "library": "github",
+    "name": "can-i-create-accounts-for-people-in-my-organization-629bc4f50a.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-membership-in-your-organization/can-i-create-accounts-for-people-in-my-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "325ac29153c4672172d30daf1266a389b0e3c9cded3d11fa0e57769dfcc154d5"
+  },
+  {
+    "library": "github",
+    "name": "canceling-or-editing-an-invitation-to-join-your-organization-b6b806d5eb.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-membership-in-your-organization/canceling-or-editing-an-invitation-to-join-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "ee89acfa8149fe3e77b8c30443e13475959a056cd9cb87bbeec207ab605078e5"
+  },
+  {
+    "library": "github",
+    "name": "exporting-member-information-for-your-organization-0da4731b89.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-membership-in-your-organization/exporting-member-information-for-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "3b7c2086d28063e1b5a7cac3b51a18851e3f94c08bc394883991c83ecb1e1b4d"
+  },
+  {
+    "library": "github",
+    "name": "inviting-users-to-join-your-organization-c25eb2af98.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-membership-in-your-organization/inviting-users-to-join-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "2228b837549270ebff98b804bd3cb9d7bf6536d1c665a53a6611aeba62d3385d"
+  },
+  {
+    "library": "github",
+    "name": "enabling-oauth-app-access-restrictions-for-your-organization-2af9b6aafe.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-oauth-access-to-your-organizations-data/enabling-oauth-app-access-restrictions-for-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "34d6d1bfb6c5d9c602d020b02e2de79f1bdeb14deabbb64d3cd20f5ae2a564e2"
+  },
+  {
+    "library": "github",
+    "name": "allowing-project-visibility-changes-in-your-organization-4d9dc986a9.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-organization-settings/allowing-project-visibility-changes-in-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "0975946300c107ea8517a53f9654e822a09f434c0f4082488ae72152ae403a92"
+  },
+  {
+    "library": "github",
+    "name": "allowing-repository-admins-to-rename-branches-with-organization-rulesets-56b61b6c00.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-organization-settings/allowing-repository-admins-to-rename-branches-with-organization-rulesets.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "cc96079a2ce85fb1402ae7d9c4ec56ace8e25de9782920c0115e2d463be5ab75"
+  },
+  {
+    "library": "github",
+    "name": "archiving-an-organization-bc68c54162.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-organization-settings/archiving-an-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "4597e99b90c0288e1fcfa3c055888b0b186b18b3d34cda2ed468ea6d3b5dd4ff"
+  },
+  {
+    "library": "github",
+    "name": "converting-an-organization-into-a-user-b4305b29d1.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-organization-settings/converting-an-organization-into-a-user.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "e7a7b356bac6f779627de45f4d1cb8884c651392f05605b651e4165da16d389a"
+  },
+  {
+    "library": "github",
+    "name": "creating-rulesets-for-repositories-in-your-organization-410dc380b7.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-organization-settings/creating-rulesets-for-repositories-in-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "6b1b1b49d101d1426f6489809e3737945eab9fd93f8738f9743e45855b3057f5"
+  },
+  {
+    "library": "github",
+    "name": "deleting-an-organization-account-a9da5a0954.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-organization-settings/deleting-an-organization-account.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "217f9517e2fd2b855b6975ca975606092109796105a14db0a68011a487214227"
+  },
+  {
+    "library": "github",
+    "name": "disabling-project-boards-in-your-organization-c944f19292.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-organization-settings/disabling-project-boards-in-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "0915dafc8d193a17163340366b94ef4230b15791d10072671328ae811cb8def8"
+  },
+  {
+    "library": "github",
+    "name": "governing-how-people-use-repositories-in-your-organization-6a6a19860a.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-organization-settings/governing-how-people-use-repositories-in-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "36177ca97d62d2b78470ebdc4b27ed35bd0cb103023c09b39076d6925941bd15"
+  },
+  {
+    "library": "github",
+    "name": "managing-base-permissions-for-projects-509c0f5aec.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-organization-settings/managing-base-permissions-for-projects.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "92bf8823ba6b5701f5d4f27350a79a5707f38f3d079af6ee95117f8978770b7b"
+  },
+  {
+    "library": "github",
+    "name": "managing-default-labels-for-repositories-in-your-organization-22e3f4a2ee.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-organization-settings/managing-default-labels-for-repositories-in-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "25e5d3213c9d4e944f9fe3538e7e311501c8a51fceb7f38edbcd340d7d605a03"
+  },
+  {
+    "library": "github",
+    "name": "managing-pull-request-reviews-in-your-organization-7a8ca09992.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-organization-settings/managing-pull-request-reviews-in-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "778c7506382b95904d7c56c2c6c3c305361e52650801fae72237bf8704bf6e85"
+  },
+  {
+    "library": "github",
+    "name": "managing-rulesets-for-repositories-in-your-organization-972c1627ed.md",
+    "url": "https://raw.githubusercontent.com/github/docs/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/organizations/managing-organization-settings/managing-rulesets-for-repositories-in-your-organization.md",
+    "lang": "en",
+    "license": "CC BY 4.0",
+    "sha256": "55201e35a53bba26d0a8ee498be19dc528cb7300c2b14f85a85b4b1010550714"
+  },
+  {
+    "library": "gitlab",
+    "name": "general-onboarding-c8461421cf.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/general-onboarding/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "9791f52567d27146433b89ce97a457bf257a3f10c5a00fa2958f0239c4e514e6"
+  },
+  {
+    "library": "gitlab",
+    "name": "leave-of-absence-63183b6481.md",
+    "url": "https://handbook.gitlab.com/handbook/people-policies/leave-of-absence/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "a1ba23f29e2947aed2c2211c1abad9f134a845b0090e8f03fc95c76c7b27b6be"
+  },
+  {
+    "library": "gitlab",
+    "name": "ar-services-0cf1c0acb3.md",
+    "url": "https://handbook.gitlab.com/handbook/eta/corporate-it/end-user-services/access-requests/ar-services/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "3c4f80f8359b57d8f98f552e0ce533b9a6eeedca5b6957a81edd7a750ad8fc74"
+  },
+  {
+    "library": "gitlab",
+    "name": "people-group-b1585b28b0.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "d15a8d5351e6fb7ac5b1cd48cbf506fcfbb9ae4303b942e45e78b9066dd77852"
+  },
+  {
+    "library": "gitlab",
+    "name": "people-policies-638de061ff.md",
+    "url": "https://handbook.gitlab.com/handbook/people-policies/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "cd5b0b8f25d2bd5005009b3f4e3d7aa7c55c89859f84cb0b5fedd02f680f9ec7"
+  },
+  {
+    "library": "gitlab",
+    "name": "expenses-2b77b89188.md",
+    "url": "https://handbook.gitlab.com/handbook/finance/expenses/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "bf24285a2be90ba7f3c36f797453da0063550a48a63ed7478fbde4b6f1120418"
+  },
+  {
+    "library": "gitlab",
+    "name": "visas-1d9784a0e8.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/visas/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "548949ef1ea21cc6959efaa1ecd921b5f751953c35b1b164030779692472875b"
+  },
+  {
+    "library": "gitlab",
+    "name": "workflow-7f77530824.md",
+    "url": "https://handbook.gitlab.com/handbook/engineering/workflow/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "9402e497126146e4c4b04a647400eb7a0e3d9d62e3a73a56472ebcbad0cc6046"
+  },
+  {
+    "library": "gitlab",
+    "name": "pronouns-e9b8c2eff9.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/pronouns/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "b780fd91e07f03799c31c54eb517e237bea3a20f76698dfddd1b567d93f0ce64"
+  },
+  {
+    "library": "gitlab",
+    "name": "engagement-23acef4829.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/engagement/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "be8816f491a6da2b8f9c2379383b7e358aa139a364800e2d48ab1a2327a5a62d"
+  },
+  {
+    "library": "gitlab",
+    "name": "inc-usa-58ff114cfe.md",
+    "url": "https://handbook.gitlab.com/handbook/people-policies/inc-usa/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "b523456c69b91457cd5f13d6c508de558d77a7a03b7aac521193e12dfb4e4484"
+  },
+  {
+    "library": "gitlab",
+    "name": "relocation-ecd3ea01dc.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/relocation/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "829efc99c359aaee7846fa5515fd4e70b73f0594e58a433d0d1a9a06fae50205"
+  },
+  {
+    "library": "gitlab",
+    "name": "offboarding-ca00094edc.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/offboarding/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "842a824b980f929afe74fbb872f7da9e412bb2a808f4ede25ca603f220b8359c"
+  },
+  {
+    "library": "gitlab",
+    "name": "360-feedback-01d4238d64.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/360-feedback/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "48932e982193c5c074eda7a35fb6f81676ec238ef72338692d84d1f380067051"
+  },
+  {
+    "library": "gitlab",
+    "name": "competencies-9f83425843.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/competencies/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "53060ceb2119fac415ddca3f389048bd90b318a0c0c42c646185e4b79cb3e40d"
+  },
+  {
+    "library": "gitlab",
+    "name": "celebrations-71689f7a06.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/celebrations/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "2792f853100c5838444efb97d657ca95211ca3cfa2272838da2b7b065e87428b"
+  },
+  {
+    "library": "gitlab",
+    "name": "demos-6ab2fd37c5.md",
+    "url": "https://handbook.gitlab.com/handbook/engineering/workflow/demos/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "0b5007ccae9d0c6760ae2cc65d009be0fe197df795df9e930b7f461fdc3ee95a"
+  },
+  {
+    "library": "gitlab",
+    "name": "hiring-3a38a9c073.md",
+    "url": "https://handbook.gitlab.com/handbook/engineering/workflow/hiring/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "0bcc8aca8e26db3b4e260ba1d65e1f6be2db87bd5312a21a4f95b7f36002830a"
+  },
+  {
+    "library": "gitlab",
+    "name": "anti-harassment-a8b1279137.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/anti-harassment/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "a0f044b6ac97475d4a86548e059896d70167bb25933ea7178820391f499cdb7d"
+  },
+  {
+    "library": "gitlab",
+    "name": "faq-defb019c14.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/offboarding/faq/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "cb24ad0f1ee9ba73a8e152b618a3f808d4775912c6dd3f8d954fe5a320ea4681"
+  },
+  {
+    "library": "gitlab",
+    "name": "fast-boot-fde9a01021.md",
+    "url": "https://handbook.gitlab.com/handbook/engineering/workflow/fast-boot/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "6e4a8d5a8cbc50aa9813646e8da3beeabf5e7cdc02280b9cc0f8716ce79cac2d"
+  },
+  {
+    "library": "gitlab",
+    "name": "people-operations-df2dd03e9a.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/people-operations/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "49196fe92503ca87fda545debb0fc81a9102d5e9ac1d8d2f831ccadcdea523ff"
+  },
+  {
+    "library": "gitlab",
+    "name": "people-compliance-f3d47bd833.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/people-compliance/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "8c2a9fa429814484e081930530efbc7160b66c51a7d6fe9e436fdbf6b3a9aec6"
+  },
+  {
+    "library": "gitlab",
+    "name": "incident-response-7f83228233.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/incident-response/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "b593b0ac8fb866521423e0e1b2f20dc3deb087910dda25c718f04b8b2abb3f75"
+  },
+  {
+    "library": "gitlab",
+    "name": "iteration-0abb6cf386.md",
+    "url": "https://handbook.gitlab.com/handbook/engineering/workflow/iteration/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "f089501c5d422495b8fb274b1aa9aff4074a44a3e04dd027112f71c3d660beb6"
+  },
+  {
+    "library": "gitlab",
+    "name": "talent-assessment-945214f9e3.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/talent-assessment/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "ada222175b880fcd05bf19a02a44b930e9a4220d878e0d1c16633287b2012504"
+  },
+  {
+    "library": "gitlab",
+    "name": "automation-e4f007a70c.md",
+    "url": "https://handbook.gitlab.com/handbook/engineering/workflow/automation/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "12917ffa14db2f5cc26b3782ecf13f0e9e281da621f03a0a913629ab936d4ab3"
+  },
+  {
+    "library": "gitlab",
+    "name": "code-review-54087d9488.md",
+    "url": "https://handbook.gitlab.com/handbook/engineering/workflow/code-review/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "065c2f13cff19b6be738ae6f3635f8f053a149e6a4d5695747c6ec706fa67e82"
+  },
+  {
+    "library": "gitlab",
+    "name": "employment-branding-03e32be69d.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/employment-branding/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "6c6a468d7efc5cca87a8e4a2c565d7e7be19d2b1418079752df663f20562b6ec"
+  },
+  {
+    "library": "gitlab",
+    "name": "employment-solutions-056c5f8df5.md",
+    "url": "https://handbook.gitlab.com/handbook/people-group/employment-solutions/",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "sha256": "63e1160d31cf4a686f12de9adddb99127d50bd8e28ab5f715e6e2506694f96bf"
+  }
+]

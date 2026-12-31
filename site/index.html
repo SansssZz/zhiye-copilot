@@ -1,1 +1,57 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>知页 · 智能办公助手</title><link rel="stylesheet" href="./style.css"></head><body><div id="root"></div><script src="./workspace.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f8f4">
+  <meta name="description" content="知页 Copilot 是一个模拟办公场景的个人 Agent 项目。查看制度问答、补卡申请和审批的操作实录，或下载 Windows 免安装版。">
+  <title>知页 Copilot · 办公助手</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./showcase.js"></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="./" aria-label="知页首页"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="9" fill="#086850"/><path d="M8.5 9.5h19v17h-19zM18 9.5v17" fill="none" stroke="#fff" stroke-width="2"/></svg> 知页 <span>Copilot</span></a>
+  <nav><a href="#check">评测记录</a><a href="./tour.mp4">讲解视频</a><a href="https://github.com/SansssZz/zhiye-copilot">GitHub ↗</a></nav>
+</header>
+<main>
+  <section class="wrap hero" aria-label="知页办公助手">
+    <div class="intro">
+      <div class="tag"><i></i> 个人项目　/　V40.0</div>
+      <h1>查制度，<br>也能办申请。</h1>
+      <p>问一句“帮我申请昨天补卡”，知页会带你查考勤、补全申请。只有你确认后，申请才会交给管理员。</p>
+      <div class="actions">
+        <a class="download" href="https://github.com/SansssZz/zhiye-copilot/releases/download/v40.0/Zhiye-Windows-x64-v40.0.zip"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> 下载 Windows 免安装版</a>
+        <a href="https://github.com/SansssZz/zhiye-copilot/blob/main/docs/windows.md">使用说明 ↗</a>
+      </div>
+      <small>Windows x64 · 默认离线 · 使用模拟数据</small>
+    </div>
+    <div class="demo">
+      <div class="cap"><span>工作台实录</span><span id="counter">01 / 05</span></div>
+      <div class="tabs" aria-label="选择演示场景" role="group">
+        <button data-step="0" aria-pressed="true">工作台</button>
+        <button data-step="1" aria-pressed="false">查制度</button>
+        <button data-step="2" aria-pressed="false">补卡</button>
+        <button data-step="3" aria-pressed="false">审批</button>
+        <button data-step="4" aria-pressed="false">看报告</button>
+      </div>
+      <figure>
+        <a id="zoom" href="./desk.png" target="_blank" rel="noopener" title="打开原图"><img id="scene" src="./desk.png" alt="E001 员工的模拟办公工作台" width="1704" height="1080"></a>
+        <figcaption aria-live="polite"><div><b id="label">从一项任务开始</b><p id="desc">选上方场景看运行截图。此网页不连接模型，也不接收个人数据。</p></div>
+        <button id="next" aria-label="查看下一步" title="下一步">→</button></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="proof" id="check"><div class="wrap">
+    <div class="sectiontitle"><h2>怎么判断任务做对了？</h2><a href="https://github.com/SansssZz/zhiye-copilot/blob/main/docs/validation.md">查看评测方法与失败样例 ↗</a></div>
+    <div class="metrics">
+      <article><h3>制度问答</h3><strong>95<em> / 100</em></strong><p>留出题复测。70 道有答案的题全部通过，30 道应拒答或澄清的题中有 5 道误答。</p></article>
+      <article><h3>多轮任务</h3><strong>30<em> / 30</em></strong><p>留出任务逐步回放，按预设条件检查工具、参数和业务状态。另有 40 个双语对话回归场景。</p></article>
+      <article><h3>检索消融</h3><strong>29<em> / 30</em></strong><p>30 条检索留出查询中，纯向量与混合加重排的首位命中数相同。重排耗时更长。</p></article>
+    </div>
+    <p class="scope">数据来自开发机上的本地模型复测。用例由 AI 辅助编写，按程序规则判定，不能代表真实用户满意度。各组任务分别计分。</p>
+  </div></section>
+</main>
+<footer class="wrap"><span>知页 Copilot · 模拟办公工作台</span><a href="./tour.mp4">旧版操作讲解 · V39.1 · 1 分 29 秒 ↗</a></footer>
+</body>
+</html>

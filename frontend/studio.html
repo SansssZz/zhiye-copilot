@@ -1,0 +1,225 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知页 · 知识工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1c3837;background:#f7f8f5;font:15px/1.65 system-ui,"PingFang SC",sans-serif;--green:#006e59;--edge:#dfe6e1}button,input,select,textarea{font:inherit;color:inherit;border-radius:10px;background:white;padding:9px 14px;border:1px solid var(--edge);max-width:100%}button,select,summary{cursor:pointer}button:hover{background:#e3f4ed;border-color:#80baab}button:disabled{opacity:.5;cursor:wait}button.primary{background:var(--green);color:white;border-color:transparent}button.primary:hover{background:#005344}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #6fc2a9;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1px;line-height:1.35;margin:12px 0}h2{font-size:21px}h3{font-size:16px}small,.sub{color:#627774;font-size:13px}header,.row,nav,.foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#fff;border-bottom:1px solid var(--edge);padding:16px 5%;gap:24px}header b{font-size:21px;display:flex;gap:11px;align-items:center}header svg{width:35px}nav button{border:none;color:#506763}nav button.active,.tag{background:#e1f3ea;color:#006249;font-weight:600}.push{margin-left:auto}.tag{padding:4px 10px;border-radius:7px;font-size:12px}main{max-width:1120px;margin:auto;padding:36px 24px 90px}.box,article{background:white;border:1px solid var(--edge);padding:23px;border-radius:16px;margin-top:18px;box-shadow:0 4px 12px #19322d04}.login{max-width:800px;margin:6vh auto;display:grid;grid-template-columns:1fr 1.3fr;padding:0;overflow:hidden}.login>div,.login form{padding:38px}.art{color:white;background:#114a42;display:flex;flex-direction:column;justify-content:space-between;gap:26px}.art svg{max-width:210px}.art small{color:#c1eede}.login input,.login button{width:100%;margin:14px 0}.login form{align-self:center}.login form small{display:block;margin-top:14px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:24px}.row input{flex:1;min-width:140px}textarea{display:block;resize:vertical;border:0;width:100%;font-size:17px;padding:5px;min-height:105px}.foot{border-top:1px solid var(--edge);padding-top:15px;margin-top:10px}.sample{display:block;text-align:left;border:none;border-radius:0;padding:14px 0;width:100%;border-bottom:1px solid var(--edge);font-size:14px}.sample:after{content:"↗";position:absolute;right:0;top:14px;color:var(--green)}.sample{position:relative;padding-right:16px}.sub{margin:6px 0}.line{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--edge);flex-wrap:wrap}.line strong{flex:1;min-width:140px;overflow-wrap:anywhere}.line button,article button,aside button{font-size:13px;padding:6px 10px}details{padding:10px 0;color:var(--green);font-size:14px;overflow-wrap:anywhere}details p{color:#304747;background:#f6f8f6;padding:12px;margin:8px 0;border-left:3px solid #91cdb6}article p,article h3{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}.fact{font-size:17px}.bad{color:#ae4222}#notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#193c36;color:white;padding:10px 22px;border-radius:12px;max-width:90vw;width:max-content;z-index:3}#notice:empty,[hidden]{display:none!important}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px} .metrics b{display:block;font-size:20px}.plain{background:transparent;border:0;color:var(--green)}#progress{margin-top:12px;color:var(--green)}@media(max-width:760px){.login,.grid{grid-template-columns:1fr}.art svg{display:none}.login>div,.login form{padding:24px}main{padding:18px 15px 65px}header{gap:8px;padding:12px}nav{order:3;width:100%}.box:not(.login),article{padding:17px}.login{margin:20px auto}.grid{gap:0}.foot select{max-width:50%}}
+
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}th,td{padding:13px 12px;border-bottom:1px solid var(--edge)}th{color:#506763;font-size:13px;background:#f5f8f6}th:first-child,td:first-child{text-align:left}#insights .metrics{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));margin-top:20px}#insights .metrics div{background:#eff6f1;padding:16px;border-radius:10px}#insights .metrics b{font-size:26px}#insights .bar{border-radius:4px;height:7px;background:#139476;margin:7px 0 15px}#insights h2{margin-bottom:7px}#insights pre{overflow:auto;background:#153634;color:#dcfaf0;border-radius:10px;padding:18px;font-size:14px} @media(max-width:500px){nav{gap:0}nav button{padding:9px 10px}}
+#ideas button{padding:7px 0;font-size:13px}#output{overflow-wrap:anywhere}#output h3{margin:14px 0}</style>
+<header><a href="/" style="color:#096953;text-decoration:none">← 工作台</a><b><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#006e59"/><path d="M8 10l10 4 10-4v15l-10 4-10-4z" fill="#a5e4ba"/><path d="M18 14v15L8 25V10z" fill="white"/><path d="M13 7l5 2 6-2" stroke="white" stroke-width="2" fill="none"/></svg>知页</b>
+<nav hidden id="tabs"><button id="talk" class="active">知识问答</button><button id="manage">文档管理</button><button id="reports">数据分析</button></nav>
+<span class="push tag" id="badge">本地工作台</span><button id="exit" class="plain" hidden>退出</button></header>
+<main>
+<div class="box login" id="login"><div class="art"><small>知页　/　KNOWLEDGE</small><svg viewBox="0 0 200 140" fill="none" stroke="#9ed5bc" stroke-width="1.4"><path d="M10 90l90 40 90-40-90-40z"/><path d="M10 70l90 40 90-40-90-40z" fill="#257361"/><path d="M10 50l90 40 90-40-90-40z" fill="#d6f7cf"/><path d="M55 49l45-20M72 56l45-20M89 63l30-13" stroke="#26715e" stroke-width="4"/></svg><h2>从问题出发，<br>回到原文核对。</h2></div>
+<form id="connect"><h2>登录知页工作台</h2><label>员工工号<input id="employee" required placeholder="请输入工号" autocomplete="username"></label><label>登录密码<input required autocomplete="current-password" type="password" id="password" placeholder="请输入密码"></label><label><input id="remember" type="checkbox" style="width:auto"> 在这台设备上保持登录 7 天</label><button class="primary">进入工作台　→</button><small>本机演示环境 · 请使用分配的员工或管理员账号</small></form></div>
+<div id="desk" hidden>
+<div class="grid" id="chat"><section><div class="row"><span class="tag" id="model"></span><button id="reset" class="plain push">＋ 新会话</button></div><h1>今天想查什么？</h1>
+<p class="sub">输入制度问题或工单号。用问号分隔多个问题，智能模式会逐项处理。</p>
+<form id="ask" class="box"><textarea id="q" maxlength="300" required placeholder="例如，新员工如何申请仓库访问权限？" aria-label="输入问题"></textarea><div class="foot"><select id="mode" aria-label="问答方式"><option value="smart">智能助手</option><option value="deep">深度分析</option><option value="kb">知识库问答</option></select><button class="primary push" id="send">提问　↑</button></div></form>
+<small id="hint">自动选择聊天、查制度、查工单或统计用量</small>
+<details><summary>聊天记忆</summary><p>同一浏览器、同一角色共享一项长期偏好。请勿输入敏感资料。</p><div id="prefs"></div></details>
+<div id="progress" role="status"></div><div id="answers"></div></section>
+<aside><div class="box"><h3>试试这些问题</h3><div id="samples"></div></div><div class="box"><h3>运行概览</h3><p class="sub">当前角色最近 100 次请求</p><div id="stats" class="metrics"></div><p id="docsCount" class="sub"></p></div></aside></div>
+<section id="library" hidden><details class="box"><summary>检索图文与表格</summary><input id="findMedia" placeholder="输入图中内容或表格关键词"><button id="locate">检索</button><div id="regions"></div></details><h1>文档管理</h1><p class="sub" id="info"></p>
+<form id="upload" class="box row"><input id="file" type="file" required accept=".pdf,.png,.jpg,.jpeg,.docx,.xlsx,.txt,.md"><select id="scope"><option value="admin">仅管理员</option><option value="public">所有成员</option></select><button class="primary" id="import">导入文档</button></form>
+<div class="box"><div class="row"><input type="search" id="filter" placeholder="按文件名搜索"><label id="past"><input type="checkbox" id="archive"> 显示历史版本</label></div><div id="list"></div></div></section></div>
+<section hidden id="insights"><div class="row"><h1>问答数据分析</h1><span id="engine" class="tag"></span><select class="push" id="limit" aria-label="统计范围"><option value="20">最近 20 次</option><option value="100" selected>最近 100 次</option><option value="1000">最近 1000 次</option></select><button id="reload">刷新</button></div>
+<p class="sub">仅统计当前角色自本版启用以来的请求。反馈按每次回答的最后一次评价计算。</p>
+<section class="box" id="copilot">
+<div class="row"><h2>数据 Copilot</h2><small class="push">当前角色 · 沿用上方统计范围</small></div>
+<form id="analyze" class="row"><input id="prompt" required maxlength="240" placeholder="按模式统计平均耗时" aria-label="数据问题"><button class="primary" id="go">生成报告</button></form>
+<div id="ideas" class="row"></div><div id="output" aria-live="polite"></div></section>
+<details class="box"><summary id="chatScore">历史对话评测</summary><p>当前版本的复测数据见工作台「评测中心」。此处保留旧版离线固定用例，检查路由、工具轨迹及关键返回内容。开放对话不评判文采或事实正确性。</p><div class="scroll"><table><thead><tr><th>问题</th><th>预期 / 实际</th><th>调用</th><th>Tokens</th><th>结果</th></tr></thead><tbody id="chatCases"></tbody></table></div></details>
+<details class="box"><summary>历史检索评测 · 对比五种策略</summary><p>20 道模拟制度改写题，每题一份目标文档。点击行查看前五名未排第一的问题。</p><div class="scroll"><table><thead><tr><th>编码 / 策略</th><th>Top 1</th><th>Recall@5</th><th>Precision@5</th><th>MRR@5</th><th>NDCG@5</th><th>中位 ms</th></tr></thead><tbody id="ranking"></tbody></table></div><p id="miss"></p></details>
+<section id="tasks" class="box" hidden><h3>异步分析</h3><p class="sub">当前角色最近一万条请求 · 仅使用统计字段</p><div class="row"><button id="snapshot">生成用量快照</button><button id="warehouse">运行数据质量分析</button></div><div id="batchResult" aria-live="polite"></div></section><div id="numbers" class="metrics"></div>
+<div class="box"><h2>各模式表现</h2><p class="sub">平均耗时只统计实际调用模型的请求，排除缓存命中、原文预览和工单查询。</p><div class="scroll"><table><thead><tr><th>模式</th><th>请求</th><th>缓存命中</th><th>证据不足</th><th>平均耗时</th><th>Tokens</th><th>有帮助 / 已评价</th></tr></thead><tbody id="results"></tbody></table></div><p id="empty" class="sub"></p></div>
+<div class="box"><h2>最常引用的文档</h2><p class="sub">最多 10 份当前可见版本。一次回答引用同一版本的多个片段，只计算一次。</p><div id="popular"></div></div>
+<details class="box"><summary>查看实际执行的 SQL 与学习提示</summary>
+<h3>按问答模式分组</h3><p>先限定当前角色和请求数量。LEFT JOIN 保留尚未收到反馈的回答，COUNT(f.trace) 只统计有反馈的记录。</p><pre id="modeSql"></pre>
+<h3>统计文档引用</h3><p>从问答找到引用片段，再按文件名与版本匹配文档。COUNT(DISTINCT ...) 避免重复计数。问号由后端按顺序绑定参数。</p><pre id="docSql"></pre></details></section></main><div id="notice" role="alert"></div>
+<script>
+const $=id=>document.getElementById(id)
+let employee='',session='',docs=[],admin=false,timer,epoch=0
+function note(msg){clearTimeout(timer);$('notice').textContent=msg;timer=setTimeout(()=>$('notice').textContent='',5500)}
+function add(root,tag,text,cls=''){const e=document.createElement(tag);e.className=cls;e.textContent=text;root.append(e);return e}
+function button(root,label,fn){const b=add(root,'button',label);b.onclick=fn;return b}
+window.onunhandledrejection=e=>note(e.reason.message)
+async function api(path,method='GET',body,stream=false){
+const mine=epoch,headers={'X-Zhiye':'1'};if(typeof body==='string')headers['Content-Type']='application/json'
+const r=await fetch(path,{headers,method,body});if(mine!==epoch)throw Error('会话已切换')
+if(!r.ok){const d=(await r.json()).detail;throw Error(typeof d==='string'?d:'请求失败，请检查输入')}
+if(stream)return r; const result=await r.json();if(mine!==epoch)throw Error('会话已切换');return result}
+function reset(){session=crypto.randomUUID();$('answers').replaceChildren();$('q').value='';$('progress').textContent=''}
+function page(chat){$('insights').hidden=true;$('reports').classList.remove('active');$('chat').hidden=!chat;$('library').hidden=chat;$('talk').classList.toggle('active',chat);$('manage').classList.toggle('active',!chat)}
+$('reset').onclick=reset;$('talk').onclick=()=>page(true);$('manage').onclick=()=>page(false)
+$('exit').onclick=async()=>{await api('/logout','POST');location.href='/'}
+async function preview(box,id){
+const d=await api('/regions/'+id)
+const img=add(box,'img','');img.src='data:image/png;base64,'+d.png;img.style.maxWidth='100%'
+add(box,'small','第 '+d.page+' 页 · 坐标 '+d.bbox.map(Math.round).join(', '))
+if(d.cells){const table=add(add(box,'div','','scroll'),'table','');for(const row of d.cells){const tr=add(table,'tr','');for(const cell of row)add(tr,'td',cell||'')}}
+const input=add(box,'input','');input.placeholder='就这一区域提问'
+if(visionEnabled)button(box,'询问 Qwen3-VL',async()=>{if(!input.value.trim())return;note('视觉推理中…');const a=await api('/regions/'+id+'/ask','POST',JSON.stringify({q:input.value}));add(box,'p',a.answer);note('请对照原图核对')})
+}
+$('locate').onclick=async()=>{
+const box=$('regions');box.replaceChildren()
+const rows=await api('/media/search','POST',JSON.stringify({q:$('findMedia').value}))
+if(!rows.length)add(box,'p','没有可用的图文区域')
+for(const r of rows){const d=add(box,'details','');add(d,'summary',r.name+' · '+r.section+' · 第 '+r.page+' 页');add(d,'p',r.text);button(d,'显示原图',()=>preview(d,r.id))}
+}
+async function rankings(){
+ const body=$('ranking');if(body.childElementCount)return
+ for(const run of await api('/evaluation')){
+ const row=add(body,'tr','')
+ const name=({bm25:'BM25',dense:'向量',hybrid:'RRF',rerank:'重排',rewrite:'改写 + 重排'})[run.mode]
+ for(const v of [(run.model==='m3'?'M3':'Small')+' / '+name,run.top1,run.recall5,run.precision5,run.mrr,run.ndcg,run.median_ms.toFixed(1)])add(row,'td',String(v))
+ row.style.cursor='pointer';row.onclick=()=>{$('miss').textContent=run.rows.filter(x=>x.rank!==1).map(x=>x.question+' → '+x.top[0]+'（目标 '+x.gold+'）').join(' · ')||'全部排在首位'}
+ }}
+async function chatScores(){
+ const runs=await api('/evaluation/chat'),body=$('chatCases');body.replaceChildren()
+ $('chatScore').textContent='历史对话评测 · '+runs.filter(x=>x.passed).length+' / '+runs.length+' 通过'
+ for(const r of runs){
+ const row=add(body,'tr','')
+ for(const v of [r.q,r.expected+' / '+r.kind,r.budget.calls,r.budget.used,r.passed?'通过':'未通过'])add(row,'td',String(v))
+ row.title=r.path.join(' → ')
+ }}
+async function showReport(){
+chatScores().catch(()=>note('对话评测暂不可用'))
+rankings().catch(()=>note('评测结果暂不可用'))
+for(const name of ['chat','library'])$(name).hidden=true
+for(const name of ['talk','manage'])$(name).classList.remove('active')
+$('reports').classList.add('active');$('insights').hidden=false
+const n=$('limit').value
+const r=await api('/analytics?limit='+n);if(n!==$('limit').value)return
+$('engine').textContent=r.backend;$('numbers').replaceChildren();$('popular').replaceChildren();$('results').replaceChildren()
+const total=k=>r.modes.reduce((s,m)=>s+Number(m[k]),0),pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'—'
+for(const [label,val] of [['请求总数',total('requests')],['缓存命中率',pct(total('hits'),total('requests'))],['已评价中有帮助',pct(total('positive'),total('votes'))],['模型总用量',total('tokens').toLocaleString()+' tokens']]){
+const k=add($('numbers'),'div','');add(k,'small',label);add(k,'b',val)}
+$('empty').textContent=r.modes.length?'':'还没有问答记录。先在知识问答页提问，再回来查看统计。'
+for(const m of r.modes){
+const tr=add($('results'),'tr','')
+for(const v of [({auto:'智能分流',dual:'双角色核验',single:'单角色选段',rag:'直接问答',extract:'原文预览'})[m.mode],m.requests,m.hits,m.refused,m.avg_ms==null?'—':m.avg_ms+' ms',m.tokens,m.positive+' / '+m.votes])add(tr,'td',v)}
+if(!r.sources.length)add($('popular'),'p','暂无有效引用','sub')
+for(const d of r.sources){const line=add($('popular'),'div','','row');add(line,'span',d.name+' · v'+d.version);add(line,'strong',d.uses_count+' 次','push');add($('popular'),'div','','bar').style.width=(100*d.uses_count/r.sources[0].uses_count)+'%'}
+$('modeSql').textContent=r.sql.modes;$('docSql').textContent=r.sql.sources
+}
+$('reports').onclick=$('limit').onchange=$('reload').onclick=showReport
+let visionEnabled=false;async function refresh(){
+const stat=await api('/overview');visionEnabled=stat.vision;admin=stat.role==='admin';docs=await api(admin?'/versions':'/documents')
+$('badge').textContent=employee+' · '+(admin?'管理员':'普通员工');$('model').textContent=(stat.device==='offline'?'BM25 离线原文':'Qwen3-1.7B · '+stat.device.toUpperCase())+' · '+stat.backend
+$('upload').hidden=$('past').hidden=!admin
+$('info').textContent='MD / TXT / DOCX / XLSX / PDF'+(stat.ocr?' / PNG / JPG · 本地 OCR':'')+' · 每份不超过 5 MB'+(admin?' · 同名导入更新版本，恢复将沿用原版本权限':'')
+$('stats').replaceChildren();for(const [name,v] of [['请求',stat.count],['缓存命中',stat.cached],['拒答',stat.refusals],['中位耗时',stat.p50===null?'—':(stat.p50/1000).toFixed(2)+' s']]){const box=add($('stats'),'div','');add(box,'small',name);add(box,'b',v)}
+$('docsCount').textContent=docs.filter(d=>d.active!==0).length+' 份可见文档 · '+stat.feedback+' 条累计反馈';renderDocs()}
+async function enter(){const login=await api('/me');employee=login.employee;$('tasks').hidden=!login.jobs;$('warehouse').hidden=!login.warehouse;await refresh();samples();$('password').value='';$('login').hidden=true;$('tabs').hidden=$('exit').hidden=$('desk').hidden=false;reset()}
+$('connect').onsubmit=async e=>{e.preventDefault();await api('/login','POST',JSON.stringify({employee:$('employee').value.trim(),password:$('password').value,remember:$('remember').checked}));await enter()}
+enter().catch(e=>{if(e.message!=='请登录')note(e.message)})
+function renderDocs(){
+const list=$('list');list.replaceChildren()
+for(const d of docs){if(!d.name.toLowerCase().includes($('filter').value.toLowerCase())||(!d.active&&admin&&!$('archive').checked))continue
+const row=add(list,'div','','line');add(row,'strong',d.name);add(row,'span','v'+d.version+(d.active===0?' · 历史':'')+' · '+(d.scope==='public'?'成员可见':'仅管理员'),'tag')
+if(admin)button(row,d.active?'撤下':'恢复为新版',async()=>{if(!confirm((d.active?'撤下当前版本 ':'恢复并沿用该版本权限 ')+d.name+' v'+d.version+'？'))return
+await api(d.active?'/documents/'+encodeURIComponent(d.name):'/restore?'+new URLSearchParams({name:d.name,version:d.version}),d.active?'DELETE':'POST');await refresh();note('文档已更新')})}
+if(!list.children.length)add(list,'p','没有匹配的文档','sub')}
+$('filter').oninput=$('archive').onchange=renderDocs
+$('upload').onsubmit=async e=>{e.preventDefault();const file=$('file').files[0];if(file.size>5000000)return note('超过 5 MB');const form=new FormData();form.append('file',file)
+if(docs.some(d=>d.name===file.name&&d.active)&&!confirm('覆盖当前版本并使用所选可见范围？'))return
+$('import').disabled=true;$('import').textContent='处理中…';try{const r=await api('/documents?scope='+$('scope').value,'POST',form);await refresh();$('upload').reset();note('当前版本 v'+r.version)}finally{$('import').disabled=false;$('import').textContent='导入文档'}}
+function samples(){$('samples').replaceChildren();for(const q of ['新员工如何申请仓库访问权限？','谁审批仓库访问？谁审核生产发布？','仓库权限多久能批完？',admin?'查询工单 IT-102':'查询工单 IT-101'])button($('samples'),q,()=>{$('q').value=q;$('q').focus()}).className='sample'}
+function card(q,a){
+const root=document.createElement('article');$('answers').prepend(root);add(root,'span',a.cached?'缓存回复':({ok:'已回答',partial:'部分完成',insufficient:'证据不足',clarify:'请补充信息',denied:'不可访问',preview:'候选原文'})[a.status],'tag');add(root,'h3',q)
+for(const part of a.parts.length?a.parts:[{answer:a.answer,sources:[]}]){
+if(a.parts.length>1)add(root,'small',part.question);add(root,'p',part.answer,'fact')
+for(const id of part.sources){const d=a.docs.find(x=>x.id===id);const box=add(root,'details','');add(box,'summary',d.name+' · v'+d.version+' · 第 '+d.page+' 页');add(box,'p',d.text);if(/^(图片|表格|正文) · /.test(d.section))button(box,'查看原文区域',()=>preview(box,id));button(box,'检查引用是否有效',async()=>{try{await api('/sources/'+id);note('引用有效 · 字符 '+d.start+'–'+d.end)}catch{note('无法核实，请重新查询最新文档')}})}}
+const trace=add(root,'details','');add(trace,'summary',(a.elapsed_ms/1000).toFixed(2)+' 秒 · '+a.usage.length+' 次模型调用 · '+a.usage.reduce((n,c)=>n+c.input+c.output,0)+' tokens')
+for(const s of a.steps)add(trace,'div',s.step+'　'+s.ms+' ms');add(trace,'small',a.trace_id)
+const bar=add(root,'div','','foot');for(const label of ['有帮助','需改进'])button(bar,label,async()=>{await api('/feedback?trace_id='+a.trace_id+'&helpful='+(label==='有帮助'),'POST');note('反馈已保存');await refresh()})
+button(bar,'复制回答',async()=>{await navigator.clipboard.writeText(a.answer);note('已复制')}).className='push'}
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!$('send').disabled)$('ask').requestSubmit()}}
+$('ask').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim(),mine=session;if(!q)return;$('send').disabled=true;$('progress').textContent='正在连接…'
+try{await collaborate(q,mine);await refresh()
+}finally{$('send').disabled=false;$('progress').textContent=''}}
+for(const s of ['各模式的平均耗时','哪份文档被引用最多','每日请求量','各模式的好评率','按模式统计缓存命中率'])button($('ideas'),s,()=>{$('prompt').value=s}).className='plain'
+function saveReport(text){
+ const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}))
+ const a=document.createElement('a');a.href=url;a.download='知页分析报告.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function draw(d,q){
+ const root=$('output');root.replaceChildren()
+ add(root,'h3',q);add(root,'p',d.summary)
+ const info='最近 '+d.limit+' 次 · '+d.label+' · '+(d.planner===-1?'复用查询计划':d.planner?'模型规划 '+d.planner+' 次':'规则回退')
+ add(root,'small',info)
+ const lines=[q,info,d.summary]
+ for(const r of d.rows){
+ const label=r.category+'　'+r.amount+' '+d.unit;lines.push(label)
+ add(root,'div',label);add(root,'div','','bar').style.width=(100*r.amount/Math.max(d.rows[0].amount,0.001))+'%'
+ }
+ const more=add(root,'details','');add(more,'summary','核对查询计划与 SQL');add(more,'pre',JSON.stringify(d.plan)+'\n'+d.sql)
+ button(root,'下载报告',()=>saveReport([...lines,d.sql].join('\n')))
+}
+$('analyze').onsubmit=async e=>{
+ e.preventDefault();const q=$('prompt').value.trim(),limit=Number($('limit').value)
+ $('go').disabled=true;$('output').textContent='正在规划查询…'
+ try{const d=await api('/data/query','POST',JSON.stringify({q,limit}));if(Number($('limit').value)===limit)draw(d,q)}
+ catch(err){$('output').textContent=err.message}finally{$('go').disabled=false}
+}
+$('limit').addEventListener('change',()=>$('output').replaceChildren())
+const device=localStorage.getItem('zhiye-device')||crypto.randomUUID()
+localStorage.setItem('zhiye-device',device)
+$('mode').onchange=()=>{$('hint').textContent=({smart:'自动选择聊天、查制度、查工单或统计用量',deep:'增加上下文预算，制度回答额外核验',kb:'仅查可见资料，保留原文出处'})[$('mode').value]}
+for(const cmd of ['记住简洁回答','记住详细回答','查看记忆','清除记忆'])button($('prefs'),cmd,()=>{if(!$('send').disabled){$('q').value=cmd;$('ask').requestSubmit()}})
+async function collaborate(q,mineSession){
+ const body={q,session,device,mode:$('mode').value}
+ $('progress').textContent='正在判断意图并处理…'
+ const run=()=>api('/chat','POST',JSON.stringify(body))
+ let a=await run()
+ if(mineSession!==session)return
+ if(a.approval){
+ if(!confirm('确认执行以下只读计划？\n'+a.plan.map(c=>c.name+' · '+c.question).join('\n')))return
+ body.approval=a.approval;body.q=a.resolved;a=await run()
+ if(mineSession!==session)return
+ }
+ if($('q').value.trim()===q)$('q').value=''
+ const info=a.budget.calls+' 次模型调用 · '+a.budget.used+' / '+a.budget.limit+' tokens'
+ if(a.card){card(q,a.card);add($('answers').firstChild,'small',info);return}
+ if(!a.results){
+ const el=document.createElement('article');$('answers').prepend(el);add(el,'h3',q);add(el,'p',a.answer,'fact');add(el,'small',info);return
+ }
+ const root=document.createElement('article');$('answers').prepend(root)
+ add(root,'small',info+' · '+a.path.join(' → '))
+ add(root,'span',a.strategy+' · '+a.results.length+' 项工具调用','tag');add(root,'h3',q)
+ for(const c of a.results){const d=c.output;add(root,'small',({manual:'知识检索',ticket:'工单查询',analytics:'数据查询'})[c.name]+' · '+c.question);add(root,'p',d.answer||d.summary||d.error,'fact');if(d.status==='denied')add(root,'small','不可访问')
+ if(d.sources?.length)add(root,'small',d.sources.join(' · '))
+ if(d.sql){const more=add(root,'details','');add(more,'summary','查看数据与 SQL');add(more,'p',d.rows.map(r=>r.category+'　'+r.amount+' '+d.unit).join('\n')+'\n'+d.sql)}}
+ $('q').value=''
+}
+async function runJob(kind){
+ const box=$('batchResult');box.textContent='正在提交…'
+ const task=await api('/jobs/'+kind,'POST')
+ for(let i=0;i<180;i++){
+ const state=await api('/jobs/'+task.id)
+ if(state.state==='SUCCESS'){
+ const d=state.result
+ box.textContent=d.count+' 次请求 · '+d.calls+' 次调用 · '+d.tokens+' tokens · '+d.refusals+' 次拒答'
+ if(d.kind==='warehouse'){
+ add(box,'p','输入 '+d.input+' 条 · 无效 '+d.invalid+' 条 · 重复 '+d.duplicates+' 条 · 有效 '+d.count+' 条','sub')
+ if(d.daily.length){
+ const table=add(add(box,'div','','scroll'),'table','')
+ const h=add(table,'tr','');for(const name of ['日期 UTC','模式','请求','缓存','Tokens','模型 P95'])add(h,'th',name)
+ for(const day of d.daily){const row=add(table,'tr','');for(const v of [day.day,day.mode,day.requests,day.hits,day.tokens,day.p95===null?'—':day.p95+' ms'])add(row,'td',v)}
+ }
+ button(box,'导出汇总数据',()=>saveReport(JSON.stringify(d,null,2)))
+ }
+ return
+ }
+ if(state.state==='FAILURE')break
+ box.textContent='后台处理 · '+state.state
+ await new Promise(resolve=>setTimeout(resolve,1000))
+ }
+ box.textContent='任务未完成，请检查 Worker 日志'
+}
+for(const id of ['snapshot','warehouse'])$(id).onclick=async()=>{
+ $('snapshot').disabled=$('warehouse').disabled=true
+ try{await runJob(id)}catch(e){$('batchResult').textContent=e.message}
+ finally{$('snapshot').disabled=$('warehouse').disabled=false}
+}
+</script></html>

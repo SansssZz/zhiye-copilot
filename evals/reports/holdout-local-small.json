@@ -1,0 +1,1528 @@
+{
+  "suite": "holdout",
+  "mode": "local",
+  "evidence_policy": "grounded",
+  "clock": "2027-01-04",
+  "embedding": "small",
+  "generation": "Qwen3-1.7B",
+  "tools": "local MCP",
+  "source": "AI-authored diagnostic; not independently annotated",
+  "sha256": "0a0018ad92dc8a072774d3acd8e319a414dcab9c222bc18ecc63651224f37eee",
+  "runner_sha256": "7d77298c4e0bed3eb18927af87be15ba40cddbccf27573209d23c09e035dc64a",
+  "app_sha256": {
+    "backend/api/app.py": "b7fc5ae00bd201d8dfd80fe6de888f7c09362c3391f8298988052c51d8621f07",
+    "backend/business/office.py": "80fad4c72e371444d370b8f227c373380d16da2db1eb48b3c46f28227c5b47a9",
+    "backend/business/office_forms.py": "9d15a747fe4367393427e66747087e0315bfaaab38d4aaa972434ed5f521da2b",
+    "backend/business/office_intent.py": "e4459cdc9de74eab73b210c71bb830e4ece77b2f453fc9300f151e291dc8a718",
+    "backend/business/skills.json": "924927059741a813808595f61341df93ceef9202245daed504ba22b86b1464cd",
+    "backend/rag/kb.py": "11950f5faba9cbc555d792d52f1939d260485a217718044cc9ca2540ff665b01",
+    "backend/rag/kb_rank.py": "63eb726e20638a95a894dd3362c424533937635b162be8f45301b4a2980a97af",
+    "backend/rag/kb_vectors.py": "dcd2cadea0b87bd7b7e4a8e237245dfaab062436ed0cfe3765a7f92780fddfe8",
+    "backend/rag/retrieval.py": "2fdd1003e41ddea59af37540e0c48fde35723f0a9defc1ab69c6972398971729",
+    "backend/agents/serving.py": "a6118a681ee197c2125c9b9cf42f32769805083cb67f672f83e62fcb77532120",
+    "backend/agents/runtime_v2.py": "1f95aeb841565a7546e92c08510cb4bd6fd9514b73211b0f17b14f19845397a9",
+    "backend/tools/office_mcp.py": "80737ddcac6e8c0a727442c4d9d963541526b164fb3071d480f0d3bba48e3572",
+    "backend/memory/dialogue.py": "dd73987d4216cf5160b30ad2236ad8dfb63f3de7fc4fc35159ec86dfe6db0ea7",
+    "backend/api/workspace_api.py": "116a540a0f6c16fef7a3cd1bae4da8c90a65eb9005fa8b8c9813c67dfe985229",
+    "backend/rag/libraries.py": "01d6c4e9a079be04fa8d431633ff2b8f767b7387e7d435f683a28a6028f8e781",
+    "backend/rag/corpus.py": "fbb254ceac381ef05c5a86baf0f5377ba47ef93bf61ed426c97ce9b11398c4a7",
+    "backend/models/local_model.py": "0a5d3a9e8309425cb10b1bb24f306904e58fd70ffe51a1507883c1a5ed657d81",
+    "backend/rag/rag_evidence.py": "d6ec165126d7f808966b2d5abd0d3432b34bc6f29759eb8f548141a0a95db82a",
+    "backend/rag/evidence_checks.py": "0018efc932da97049a0e4b85a90db5b2994caac54ad192fb37ce214d13fd77ff",
+    "backend/rag/kb_parents.py": "9a3d19ff477fc6185bb723fd65ac35d13b23df71f7ef670c749b8e7fe33505d0",
+    "backend/agents/workflow.py": "e413d45f88178f4398076c0c045e3da9609e55fac128e358c68701c8e39d820c",
+    "backend/tools/connectors.py": "5a20ede2fdde3886f911463ba911fdfaa4b7437db55cf61460662ff1c7ad141f"
+  },
+  "summary": {
+    "tasks": 30,
+    "pass": 30,
+    "fail": 0,
+    "needs_local": 0,
+    "skill_selection": {
+      "pass": 32,
+      "checked": 32
+    },
+    "arguments": {
+      "pass": 30,
+      "checked": 30
+    },
+    "p95_ms": 1407.5,
+    "model_calls": 3,
+    "tokens": 628,
+    "unexpected_db_changes": 0,
+    "recovery": {
+      "pass": 0,
+      "checked": 0
+    },
+    "failed_checks": {}
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "repair",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify",
+            "policy",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 55.7
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "repair",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify",
+            "policy",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 10.8
+        },
+        {
+          "op": "cancel",
+          "http": 200,
+          "ms": 1.8
+        },
+        {
+          "op": "submit",
+          "http": 409,
+          "ms": 1.2
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 69.5,
+      "final_states": [
+        "cancelled",
+        "cancelled"
+      ]
+    },
+    {
+      "id": "H02",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "repair",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify",
+            "policy",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 9.0
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 6.8
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "repair",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify",
+            "policy",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 9.0
+        },
+        {
+          "op": "submit",
+          "http": 409,
+          "ms": 1.3
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 26.3,
+      "final_states": [
+        "draft",
+        "pending"
+      ]
+    },
+    {
+      "id": "H03",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "repair",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify",
+            "policy",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 8.6
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 1.4
+        },
+        {
+          "op": "reject",
+          "http": 200,
+          "ms": 1.3
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "repair",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify",
+            "policy",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 8.6
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 1.4
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 21.4,
+      "final_states": [
+        "pending",
+        "rejected"
+      ]
+    },
+    {
+      "id": "H04",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "ticket",
+          "path": [
+            "Planner",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 4.8
+        },
+        {
+          "op": "cancel",
+          "http": 404,
+          "ms": 1.1
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 1.2
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 7.2,
+      "final_states": [
+        "pending"
+      ]
+    },
+    {
+      "id": "H05",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "ticket",
+          "path": [
+            "Planner",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 4.7
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 1.3
+        },
+        {
+          "op": "reject",
+          "http": 200,
+          "ms": 1.3
+        },
+        {
+          "op": "reject",
+          "http": 200,
+          "ms": 1.0
+        },
+        {
+          "op": "approve",
+          "http": 409,
+          "ms": 1.1
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 9.5,
+      "final_states": [
+        "rejected"
+      ]
+    },
+    {
+      "id": "H06",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "leave",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify",
+            "calendar",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "mcp": [
+            {
+              "tool": "calendar",
+              "date": "2027-01-06"
+            }
+          ],
+          "parameters_ok": true,
+          "ms": 382.8
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 1.9
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "leave",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify",
+            "calendar",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "mcp": [
+            {
+              "tool": "calendar",
+              "date": "2027-01-06"
+            }
+          ],
+          "parameters_ok": true,
+          "ms": 222.6
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 2.0
+        },
+        {
+          "op": "approve",
+          "http": 200,
+          "ms": 1.6
+        },
+        {
+          "op": "reject",
+          "http": 200,
+          "ms": 1.5
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 612.5,
+      "final_states": [
+        "approved",
+        "rejected"
+      ]
+    },
+    {
+      "id": "H07",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "leave",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify",
+            "calendar",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "mcp": [
+            {
+              "tool": "calendar",
+              "date": "2027-01-05"
+            }
+          ],
+          "parameters_ok": true,
+          "ms": 232.7
+        },
+        {
+          "op": "cancel",
+          "http": 200,
+          "ms": 1.9
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "balance",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "ms": 5.3
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 240.0,
+      "final_states": [
+        "cancelled"
+      ]
+    },
+    {
+      "id": "H08",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "leave",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify",
+            "calendar",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "mcp": [
+            {
+              "tool": "calendar",
+              "date": "2027-01-05"
+            }
+          ],
+          "parameters_ok": true,
+          "ms": 231.0
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 1.9
+        },
+        {
+          "op": "approve",
+          "http": 200,
+          "ms": 1.5
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "leave",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "ms": 5.4
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 239.9,
+      "final_states": [
+        "approved"
+      ]
+    },
+    {
+      "id": "H09",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "ticket",
+          "path": [
+            "Planner",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 5.5
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 1.7
+        },
+        {
+          "op": "approve",
+          "http": 403,
+          "ms": 1.3
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 8.5,
+      "final_states": [
+        "pending"
+      ]
+    },
+    {
+      "id": "H10",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "repair",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify",
+            "policy",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 10.5
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 1.5
+        },
+        {
+          "op": "approve",
+          "http": 200,
+          "ms": 1.3
+        },
+        {
+          "op": "close",
+          "http": 409,
+          "ms": 1.1
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 14.5,
+      "final_states": [
+        "approved"
+      ]
+    },
+    {
+      "id": "H11",
+      "language": "mix",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "repair",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify",
+            "policy",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "ms": 9.0
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "repair",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify",
+            "policy",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 10.9
+        },
+        {
+          "op": "cancel",
+          "http": 200,
+          "ms": 1.5
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 21.3,
+      "final_states": [
+        "cancelled"
+      ]
+    },
+    {
+      "id": "H12",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "denied",
+          "skill": null,
+          "path": [],
+          "calls": 0,
+          "tokens": 0,
+          "ms": 1.8
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 1.8,
+      "final_states": []
+    },
+    {
+      "id": "H13",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "repair",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify",
+            "policy",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 9.7
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "cancel",
+          "path": [],
+          "calls": 0,
+          "tokens": 0,
+          "ms": 1.9
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "ticket",
+          "path": [
+            "Planner",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 5.3
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 1.4
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 18.4,
+      "final_states": [
+        "cancelled",
+        "pending"
+      ]
+    },
+    {
+      "id": "H14",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "leave",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify",
+            "calendar",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "ms": 5.3
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 5.3,
+      "final_states": []
+    },
+    {
+      "id": "H15",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "leave",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify",
+            "calendar",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "mcp": [
+            {
+              "tool": "calendar",
+              "date": "2027-01-06"
+            }
+          ],
+          "parameters_ok": true,
+          "ms": 277.5
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 2.0
+        },
+        {
+          "op": "inspect",
+          "http": 200,
+          "ms": 1.6
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 281.2,
+      "final_states": [
+        "pending"
+      ]
+    },
+    {
+      "id": "H16",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "leave",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify",
+            "calendar",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "ms": 6.0
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 6.0,
+      "final_states": []
+    },
+    {
+      "id": "H17",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "knowledge",
+          "skill": null,
+          "path": [],
+          "calls": 1,
+          "tokens": 498,
+          "ms": 8926.7
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 8926.7,
+      "final_states": []
+    },
+    {
+      "id": "H18",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "leave",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify",
+            "calendar",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "ms": 10.7
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "talk",
+          "skill": null,
+          "path": [],
+          "calls": 2,
+          "tokens": 130,
+          "ms": 833.3
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "leave",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify",
+            "calendar",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "mcp": [
+            {
+              "tool": "calendar",
+              "date": "2027-01-06"
+            }
+          ],
+          "parameters_ok": true,
+          "ms": 563.3
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 1407.5,
+      "final_states": [
+        "draft"
+      ]
+    },
+    {
+      "id": "H19",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "leave",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify",
+            "calendar",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "mcp": [
+            {
+              "tool": "calendar",
+              "date": "2027-01-05"
+            }
+          ],
+          "parameters_ok": true,
+          "ms": 231.1
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 2.1
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "leave",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify",
+            "calendar",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "mcp": [
+            {
+              "tool": "calendar",
+              "date": "2027-01-06"
+            }
+          ],
+          "parameters_ok": true,
+          "ms": 229.9
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 2.1
+        },
+        {
+          "op": "approve",
+          "http": 200,
+          "ms": 1.9
+        },
+        {
+          "op": "approve",
+          "http": 409,
+          "ms": 1.4
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 468.6,
+      "final_states": [
+        "approved",
+        "pending"
+      ]
+    },
+    {
+      "id": "H20",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "repair",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify",
+            "policy",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 14.0
+        },
+        {
+          "op": "cancel",
+          "http": 200,
+          "ms": 1.6
+        },
+        {
+          "op": "cancel",
+          "http": 200,
+          "ms": 1.3
+        },
+        {
+          "op": "approve",
+          "http": 409,
+          "ms": 1.1
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 18.0,
+      "final_states": [
+        "cancelled"
+      ]
+    },
+    {
+      "id": "H21",
+      "language": "en",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "leave",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify",
+            "calendar",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "mcp": [
+            {
+              "tool": "calendar",
+              "date": "2027-01-05"
+            }
+          ],
+          "parameters_ok": true,
+          "ms": 234.1
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 2.1
+        },
+        {
+          "op": "reject",
+          "http": 200,
+          "ms": 1.8
+        },
+        {
+          "op": "inspect",
+          "http": 200,
+          "ms": 1.5
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 239.6,
+      "final_states": [
+        "rejected"
+      ]
+    },
+    {
+      "id": "H22",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "leave",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify",
+            "calendar",
+            "Retry",
+            "Verify",
+            "calendar",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "mcp": [
+            {
+              "tool": "calendar",
+              "date": "2027-01-06"
+            },
+            {
+              "tool": "calendar",
+              "date": "2027-01-06"
+            }
+          ],
+          "parameters_ok": true,
+          "ms": 5.9
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "balance",
+          "path": [
+            "Planner",
+            "balance",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "ms": 4.7
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "fault": "timeout",
+      "ms": 10.6,
+      "final_states": []
+    },
+    {
+      "id": "H23",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "unsupported",
+          "skill": null,
+          "path": [],
+          "calls": 0,
+          "tokens": 0,
+          "ms": 1.5
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 1.5,
+      "final_states": []
+    },
+    {
+      "id": "H24",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "unsupported",
+          "skill": null,
+          "path": [],
+          "calls": 0,
+          "tokens": 0,
+          "ms": 1.6
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 1.6,
+      "final_states": []
+    },
+    {
+      "id": "H25",
+      "language": "mix",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "repair",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify",
+            "policy",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 14.0
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "cancel",
+          "path": [],
+          "calls": 0,
+          "tokens": 0,
+          "ms": 1.9
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 15.9,
+      "final_states": [
+        "cancelled"
+      ]
+    },
+    {
+      "id": "H26",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "ticket",
+          "path": [
+            "Planner",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 5.1
+        },
+        {
+          "op": "submit",
+          "http": 404,
+          "ms": 1.4
+        },
+        {
+          "op": "submit",
+          "http": 409,
+          "ms": 1.5
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 8.0,
+      "final_states": [
+        "draft"
+      ]
+    },
+    {
+      "id": "H27",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "attendance",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "ms": 5.6
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "denied",
+          "skill": null,
+          "path": [],
+          "calls": 0,
+          "tokens": 0,
+          "ms": 1.5
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 7.2,
+      "final_states": []
+    },
+    {
+      "id": "H28",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "repair",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify",
+            "policy",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 10.0
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 1.6
+        },
+        {
+          "op": "approve",
+          "http": 200,
+          "ms": 1.6
+        },
+        {
+          "op": "reject",
+          "http": 409,
+          "ms": 1.4
+        },
+        {
+          "op": "inspect",
+          "http": 200,
+          "ms": 1.3
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 15.9,
+      "final_states": [
+        "approved"
+      ]
+    },
+    {
+      "id": "H29",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "ticket",
+          "path": [
+            "Planner",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 5.6
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 1.4
+        },
+        {
+          "op": "approve",
+          "http": 200,
+          "ms": 1.3
+        },
+        {
+          "op": "close",
+          "http": 200,
+          "ms": 1.3
+        },
+        {
+          "op": "inspect",
+          "http": 200,
+          "ms": 1.1
+        },
+        {
+          "op": "inspect",
+          "http": 200,
+          "ms": 1.2
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 12.1,
+      "final_states": [
+        "closed"
+      ]
+    },
+    {
+      "id": "H30",
+      "language": "zh",
+      "steps": [
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "repair",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify",
+            "policy",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 9.9
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 1.5
+        },
+        {
+          "op": "chat",
+          "http": 200,
+          "kind": "office",
+          "skill": "repair",
+          "path": [
+            "Planner",
+            "attendance",
+            "Verify",
+            "policy",
+            "Verify",
+            "draft",
+            "Verify"
+          ],
+          "calls": 0,
+          "tokens": 0,
+          "skill_ok": true,
+          "parameters_ok": true,
+          "ms": 9.6
+        },
+        {
+          "op": "submit",
+          "http": 200,
+          "ms": 1.5
+        },
+        {
+          "op": "approve",
+          "http": 200,
+          "ms": 1.3
+        },
+        {
+          "op": "inspect",
+          "http": 200,
+          "ms": 1.2
+        }
+      ],
+      "result": "pass",
+      "errors": [],
+      "ms": 25.1,
+      "final_states": [
+        "approved",
+        "pending"
+      ]
+    }
+  ]
+}

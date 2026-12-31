@@ -1,0 +1,43 @@
+{
+  "source": "Wix.com AI Research — WixQA, ExpertWritten test",
+  "url": "https://huggingface.co/datasets/Wix/WixQA",
+  "revision": "d662dc42479c14e202eccd832f8c4b66a035c4cc",
+  "sha256": {
+    "wix_kb_corpus.jsonl": "46b852c60b85fb1828e7c6118bb56ba796eba99120a6b69c6b984c06e1c5e1fe",
+    "test.jsonl": "a1bb6888a8394f980bc88f0d09b873fcd283ff4c9782600bc203f8103c2f1bad"
+  },
+  "engine": "SQLite 3.50.4 FTS5 in-memory, Porter, BM25 title:2 contents:1, rowid tie-break",
+  "scope": "Article retrieval only. English question tokens, no answers or LLM. Recall@5 averaged over questions; MRR@5 uses first relevant article. Nearest-rank query P95 excludes index build.",
+  "docs": 6221,
+  "missing_references": 0,
+  "all": {
+    "n": 200,
+    "hit1_count": 47,
+    "hit_at_1": 0.235,
+    "recall_at_5": 0.491667,
+    "full_evidence_count": 85,
+    "full_evidence_at_5": 0.425,
+    "mrr_at_5": 0.354917,
+    "p95_query_ms": 12.16
+  },
+  "single_source": {
+    "n": 148,
+    "hit1_count": 30,
+    "hit_at_1": 0.202703,
+    "recall_at_5": 0.506757,
+    "full_evidence_count": 75,
+    "full_evidence_at_5": 0.506757,
+    "mrr_at_5": 0.314977,
+    "p95_query_ms": 11.537
+  },
+  "multi_source": {
+    "n": 52,
+    "hit1_count": 17,
+    "hit_at_1": 0.326923,
+    "recall_at_5": 0.448718,
+    "full_evidence_count": 10,
+    "full_evidence_at_5": 0.192308,
+    "mrr_at_5": 0.46859,
+    "p95_query_ms": 14.755
+  }
+}

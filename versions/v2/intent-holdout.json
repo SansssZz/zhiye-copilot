@@ -1,0 +1,358 @@
+{
+  "scope": "V40 office.select only. Other = no office skill. No dispatch, model fallback, permissions or task execution.",
+  "split": "holdout",
+  "origin": "AI-authored scenarios. Holdout candidates are from the same author, not independently annotated.",
+  "model": "BAAI/bge-small-zh-v1.5 (local weights)",
+  "sha256": {
+    "intent.jsonl": "bda5ec515314ce9eb4f559371eb8fdcc301552eadf63cb794fadface9f729c27",
+    "office.py": "80fad4c72e371444d370b8f227c373380d16da2db1eb48b3c46f28227c5b47a9",
+    "office_forms.py": "9d15a747fe4367393427e66747087e0315bfaaab38d4aaa972434ed5f521da2b",
+    "office_intent.py": "e4459cdc9de74eab73b210c71bb830e4ece77b2f453fc9300f151e291dc8a718",
+    "skills.json": "924927059741a813808595f61341df93ceef9202245daed504ba22b86b1464cd",
+    "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026"
+  },
+  "rules_only": {
+    "n": 24,
+    "correct": 24,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "f1_by_label": {
+      "attendance": 1.0,
+      "balance": 1.0,
+      "employee": 1.0,
+      "leave": 1.0,
+      "list": 1.0,
+      "notify": 1.0,
+      "onboard": 1.0,
+      "other": 1.0,
+      "policy": 1.0,
+      "repair": 1.0,
+      "report": 1.0,
+      "ticket": 1.0
+    },
+    "confusion": []
+  },
+  "rules_and_bge": {
+    "n": 24,
+    "correct": 24,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "f1_by_label": {
+      "attendance": 1.0,
+      "balance": 1.0,
+      "employee": 1.0,
+      "leave": 1.0,
+      "list": 1.0,
+      "notify": 1.0,
+      "onboard": 1.0,
+      "other": 1.0,
+      "policy": 1.0,
+      "repair": 1.0,
+      "report": 1.0,
+      "ticket": 1.0
+    },
+    "confusion": []
+  },
+  "language": {
+    "en": {
+      "n": 5,
+      "correct": 5,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "f1_by_label": {
+        "employee": 1.0,
+        "leave": 1.0,
+        "other": 1.0,
+        "policy": 1.0,
+        "report": 1.0
+      },
+      "confusion": []
+    },
+    "zh": {
+      "n": 19,
+      "correct": 19,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "f1_by_label": {
+        "attendance": 1.0,
+        "balance": 1.0,
+        "leave": 1.0,
+        "list": 1.0,
+        "notify": 1.0,
+        "onboard": 1.0,
+        "other": 1.0,
+        "policy": 1.0,
+        "repair": 1.0,
+        "report": 1.0,
+        "ticket": 1.0
+      },
+      "confusion": []
+    }
+  },
+  "cases": [
+    {
+      "id": "holdout-01",
+      "split": "holdout",
+      "group": "attendance-reboot",
+      "language": "zh",
+      "query": "外勤回来了，查一查我午间签到的记录。",
+      "expected": "attendance",
+      "rules": "attendance",
+      "predicted": "attendance",
+      "via": "punch · read"
+    },
+    {
+      "id": "holdout-02",
+      "split": "holdout",
+      "group": "attendance-arrival",
+      "language": "zh",
+      "query": "我今天几点到公司的，想核实一下。",
+      "expected": "attendance",
+      "rules": "attendance",
+      "predicted": "attendance",
+      "via": "punch · read"
+    },
+    {
+      "id": "holdout-03",
+      "split": "holdout",
+      "group": "policy-late-notice",
+      "language": "zh",
+      "query": "比规定的到岗时间晚了几分钟，需要向上级报备吗？",
+      "expected": "policy",
+      "rules": "policy",
+      "predicted": "policy",
+      "via": "punch · policy"
+    },
+    {
+      "id": "holdout-04",
+      "split": "holdout",
+      "group": "policy-lost-badge",
+      "language": "en",
+      "query": "What is the attendance policy for a lost employee badge?",
+      "expected": "policy",
+      "rules": "policy",
+      "predicted": "policy",
+      "via": "punch · policy"
+    },
+    {
+      "id": "holdout-05",
+      "split": "holdout",
+      "group": "repair-shift",
+      "language": "zh",
+      "query": "临时换班，帮我补昨天的卡，原因是系统还没更新。",
+      "expected": "repair",
+      "rules": "repair",
+      "predicted": "repair",
+      "via": "punch · create"
+    },
+    {
+      "id": "holdout-06",
+      "split": "holdout",
+      "group": "repair-return",
+      "language": "zh",
+      "query": "我需要办理前天补卡，原因是返岗时忘记刷卡。",
+      "expected": "repair",
+      "rules": "repair",
+      "predicted": "repair",
+      "via": "punch · create"
+    },
+    {
+      "id": "holdout-07",
+      "split": "holdout",
+      "group": "balance-entitlement",
+      "language": "zh",
+      "query": "当前还可以使用多少天年假？我想先核对额度。",
+      "expected": "balance",
+      "rules": "balance",
+      "predicted": "balance",
+      "via": "leave · balance"
+    },
+    {
+      "id": "holdout-08",
+      "split": "holdout",
+      "group": "balance-sufficient",
+      "language": "zh",
+      "query": "系统上的可休天数够我请三天吗？暂时不办申请。",
+      "expected": "balance",
+      "rules": "balance",
+      "predicted": "balance",
+      "via": "leave · balance"
+    },
+    {
+      "id": "holdout-09",
+      "split": "holdout",
+      "group": "leave-visit",
+      "language": "zh",
+      "query": "想休后天一天年假回老家。",
+      "expected": "leave",
+      "rules": "leave",
+      "predicted": "leave",
+      "via": "leave · create"
+    },
+    {
+      "id": "holdout-10",
+      "split": "holdout",
+      "group": "leave-anniversary",
+      "language": "en",
+      "query": "Can I book vacation for today? Reason: anniversary.",
+      "expected": "leave",
+      "rules": "leave",
+      "predicted": "leave",
+      "via": "leave · create"
+    },
+    {
+      "id": "holdout-11",
+      "split": "holdout",
+      "group": "ticket-software",
+      "language": "zh",
+      "query": "我装开发工具缺少本机权限，请提交服务工单。",
+      "expected": "ticket",
+      "rules": "ticket",
+      "predicted": "ticket",
+      "via": "it · create"
+    },
+    {
+      "id": "holdout-12",
+      "split": "holdout",
+      "group": "ticket-external-monitor",
+      "language": "zh",
+      "query": "帮我创建工单，外接屏幕一直在闪。",
+      "expected": "ticket",
+      "rules": "ticket",
+      "predicted": "ticket",
+      "via": "it · create"
+    },
+    {
+      "id": "holdout-13",
+      "split": "holdout",
+      "group": "list-leave-status",
+      "language": "zh",
+      "query": "我提交的年假申请进度到哪一步了？",
+      "expected": "list",
+      "rules": "list",
+      "predicted": "list",
+      "via": "requests · read"
+    },
+    {
+      "id": "holdout-14",
+      "split": "holdout",
+      "group": "list-review-status",
+      "language": "zh",
+      "query": "昨晚我提交过的流程，今天还有哪些没批？",
+      "expected": "list",
+      "rules": "list",
+      "predicted": "list",
+      "via": "requests · read"
+    },
+    {
+      "id": "holdout-15",
+      "split": "holdout",
+      "group": "report-brief",
+      "language": "zh",
+      "query": "输出问答质量报告，我需要给同事做分享。",
+      "expected": "report",
+      "rules": "report",
+      "predicted": "report",
+      "via": "metrics · read"
+    },
+    {
+      "id": "holdout-16",
+      "split": "holdout",
+      "group": "report-ratings",
+      "language": "en",
+      "query": "Summarize this month's negative ratings in a knowledge base quality report.",
+      "expected": "report",
+      "rules": "report",
+      "predicted": "report",
+      "via": "metrics · read"
+    },
+    {
+      "id": "holdout-17",
+      "split": "holdout",
+      "group": "onboard-orientation",
+      "language": "zh",
+      "query": "拿到入职指引之后，新人如何开始第一轮培训？",
+      "expected": "onboard",
+      "rules": "onboard",
+      "predicted": "onboard",
+      "via": "onboard · read"
+    },
+    {
+      "id": "holdout-18",
+      "split": "holdout",
+      "group": "employee-employee-en",
+      "language": "en",
+      "query": "Please export a summary of my basic employee profile for a transfer form.",
+      "expected": "employee",
+      "rules": "employee",
+      "predicted": "employee",
+      "via": "profile · read"
+    },
+    {
+      "id": "holdout-19",
+      "split": "holdout",
+      "group": "notify-remote",
+      "language": "zh",
+      "query": "周五全员在家办公，帮我准备一份通知草稿。",
+      "expected": "notify",
+      "rules": "notify",
+      "predicted": "notify",
+      "via": "announcement · compose"
+    },
+    {
+      "id": "holdout-20",
+      "split": "holdout",
+      "group": "other-meeting",
+      "language": "zh",
+      "query": "只问一下开会的房间在哪儿预订，不用帮忙安排。",
+      "expected": "other",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    },
+    {
+      "id": "holdout-21",
+      "split": "holdout",
+      "group": "other-reset",
+      "language": "zh",
+      "query": "账号密码记不清了，找谁重置？",
+      "expected": "other",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    },
+    {
+      "id": "holdout-22",
+      "split": "holdout",
+      "group": "other-training",
+      "language": "zh",
+      "query": "公司安全培训主要包含哪些模块？",
+      "expected": "other",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    },
+    {
+      "id": "holdout-23",
+      "split": "holdout",
+      "group": "other-refusal",
+      "language": "en",
+      "query": "Please do not submit any correction on my behalf.",
+      "expected": "other",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    },
+    {
+      "id": "holdout-24",
+      "split": "holdout",
+      "group": "other-archive",
+      "language": "zh",
+      "query": "知识库里归档的旧版本可以直接用于审批吗？",
+      "expected": "other",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    }
+  ]
+}

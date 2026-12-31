@@ -1,61 +1,111 @@
-name: Core tests
+name: Full verification
 on:
   push:
-    branches: [main, v39.1-windows]
+    branches: [main, validation]
   pull_request:
   workflow_dispatch:
     inputs:
       models:
-        description: 'Also download model weights and smoke-test the packaged client on Windows CPU'
         type: boolean
         default: false
+        description: 'Validate optional Qwen and BGE on Windows CPU'
+
 permissions:
   contents: read
 jobs:
-  core:
+  python:
+    name: Python / ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-2022, macos-15]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+        suite: [core, integration]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements-test.txt
-      - run: python -m pytest -q --junitxml=results.xml
-      - run: python practice/check.py --reference
-      - uses: actions/upload-artifact@v4
-        if: always()
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Check for local data and file links
+        run: python scripts/check_source.py
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-ci.txt
+      - if: matrix.suite == 'integration'
+        id: bge
+        uses: actions/cache@v4
         with:
-          name: tests-${{ matrix.os }}
-          path: results.xml
+          path: data/bge
+          key: bge-small-zh-v1.5-${{ hashFiles('fetch_models.py') }}
+      - if: matrix.suite == 'integration' && steps.bge.outputs.cache-hit != 'true'
+        run: python fetch_models.py --bge-only
+      - run: python preflight.py ${{ matrix.suite }}
+      - name: Run offline tests
+        env:
+          HF_HUB_OFFLINE: '1'
+        run: |
+          if [ "${{ matrix.suite }}" = core ]; then
+            python -m pytest -q --strict-markers -m "not integration"
+          else
+            python -m pytest -q --strict-markers -m integration
+          fi
+      - run: python -m evaluations.eval_tasks --suite check
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci && npm run build
-        working-directory: web
-        shell: bash
-      - if: runner.os == 'Windows'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Check committed workspace bundle
+        run: git diff --exit-code -- dist/workspace.js
+
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "huggingface-hub<1"
+      - uses: actions/cache@v4
+        id: model
+        with:
+          path: data/bge
+          key: bge-small-zh-v1.5-${{ hashFiles('fetch_models.py') }}
+      - if: steps.model.outputs.cache-hit != 'true'
+        run: python fetch_models.py --bge-only
+      - name: Test 7 services, real job, Redis outage, restart and dashboards
         run: |
-          python -m venv .venv
-          .\Start-Windows.bat --check
+          export ADMIN_TOKEN="$(openssl rand -hex 24)" MEMBER_TOKEN="$(openssl rand -hex 24)"
+          export GRAFANA_PASSWORD="$(openssl rand -hex 24)" KB_DB_PASSWORD="$(openssl rand -hex 24)"
+          sh scripts/compose_smoke.sh
+
   windows:
     runs-on: windows-2022
-    timeout-minutes: 18
+    timeout-minutes: 32
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - uses: NuGet/setup-nuget@v2
-      - run: ./windows/build.ps1
-      - run: ./windows/smoke.ps1
+      - run: ./desktop/windows/build.ps1
+      - run: ./desktop/windows/smoke.ps1
       - name: Optional Windows CPU model integration
-        if: inputs.models || (github.ref == 'refs/heads/v39.1-windows' && contains(github.event.head_commit.message, '[check-models]'))
-        run: ./windows/smoke.ps1 -Models
+        if: inputs.models || (github.ref == 'refs/heads/validation' && contains(github.event.head_commit.message, '[check-models]'))
+        run: ./desktop/windows/smoke.ps1 -Models
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -64,6 +114,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: windows-client
-          path: portable/Zhiye-Windows-x64-v39.1.zip
+          path: portable/Zhiye-Windows-x64-v40.0.zip
           compression-level: 0
           if-no-files-found: error

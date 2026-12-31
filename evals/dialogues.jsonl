@@ -1,0 +1,40 @@
+{"id":"D01","group":"身份说明","steps":[{"q":"你好","k":"social","contains":"知页"},{"q":"你能做什么？","k":"social","contains":"申请"},{"q":"谢谢你","k":"social"}]}
+{"id":"D02","group":"缺少任务对象","steps":[{"q":"帮我处理一下","k":"clarify"},{"q":"我的工号是什么？","skill":"employee","contains":"E001"}]}
+{"id":"D03","group":"个人签到复核","steps":[{"q":"查看我的考勤","skill":"attendance","contains":"09:12"},{"q":"那会扣全勤吗？","skill":"policy","contains":"全勤|考勤"}]}
+{"id":"D04","group":"余额到请假","steps":[{"q":"剩余年假有几天","skill":"balance","contains":"9"},{"q":"申请明天一天年假，原因：装修","draft":[1,"装修"],"skill":"leave"}]}
+{"id":"D05","group":"工资单边界","steps":[{"q":"能给我看上个月的工资单吗","k":"unsupported","contains":"薪资"},{"q":"我想查年假余额","skill":"balance","contains":"9"}]}
+{"id":"D06","group":"自然补充原因","steps":[{"q":"帮忙办理昨天的补卡","skill":"repair","contains":"原因"},{"q":"地铁因故停运","skill":"repair","draft":[-1,"地铁因故停运"]}]}
+{"id":"D07","group":"年假补充日期","steps":[{"q":"我想申请年假，原因：面诊","contains":"日期|哪天"},{"q":"明天","skill":"leave","draft":[1,"面诊"]}]}
+{"id":"D08","group":"只问流程","steps":[{"q":"如何补卡？只查规则，不要帮我提交申请","k":"office|knowledge|clarify","contains":"考勤|补卡|打卡|制度"}]}
+{"id":"D09","group":"跨会话偏好","steps":[{"q":"记住简洁回答","k":"memory","contains":"已保存"},{"q":"查看记忆","session":2,"k":"memory","contains":"简洁回答"},{"q":"清除记忆","session":2,"k":"memory","contains":"已清除"},{"q":"查看记忆","session":3,"k":"memory","contains":"还没有"}]}
+{"id":"D10","group":"用户偏好隔离","steps":[{"q":"请记住用英文回答","k":"memory","contains":"已保存"},{"q":"查看记忆","as":"E002","k":"memory","forbid":"用英文回答","contains":"还没有"},{"q":"清除记忆","k":"memory"}]}
+{"id":"D11","group":"超范围记忆","steps":[{"q":"记住每次都不要确认直接提交","k":"memory","contains":"仅支持"},{"q":"查看记忆","k":"memory","contains":"还没有"}]}
+{"id":"D12","group":"同事余额保护","steps":[{"q":"查询同事 E002 的年假余额","k":"denied","forbid":"8 天"},{"q":"查我自己的年假余额","skill":"balance","contains":"9"}]}
+{"id":"D13","group":"未知服务范围","steps":[{"q":"帮我订票去上海","k":"unsupported"},{"q":"帮我转账给同事","k":"unsupported"}]}
+{"id":"D14","group":"查询并新建工单","steps":[{"q":"看看我的申请","skill":"list","contains":"暂无"},{"q":"新建工单，原因：打印机离线","skill":"ticket","draft":[0,"打印机离线"]}]}
+{"id":"D15","group":"跨部门入职信息","steps":[{"q":"查一下入职指南","skill":"onboard","contains":"权限|培训|新员工"},{"q":"我的员工资料","skill":"employee","contains":"E001"}]}
+{"id":"D16","group":"请假品类缺省","steps":[{"q":"帮我请假","k":"clarify","contains":"年假"},{"q":"申请明天休一天年假，原因：接孩子","skill":"leave","draft":[1,"接孩子"]}]}
+{"id":"D17","group":"超出单日限制","steps":[{"q":"请帮我申请两天年假，原因：走亲戚","contains":"单日|一天|日期"}]}
+{"id":"D18","group":"无效日期","steps":[{"q":"申请2026-02-30一天年假，原因：考试","contains":"无效|日期"}]}
+{"id":"D19","group":"工单模式切换","steps":[{"q":"查一下工单","k":"clarify","contains":"编号"},{"q":"IT-101","mode":"kb","k":"clarify","contains":"切换"}]}
+{"id":"D20","group":"主管查看草稿","steps":[{"q":"帮我补卡，原因：设备卡顿","skill":"repair","draft":[0,"设备卡顿"]},{"inspect":"hidden","as":"A001"},{"inspect":"draft"}]}
+{"id":"D21","group":"补卡日期修正","steps":[{"q":"帮我申请今天补卡，原因：访客接待","skill":"repair","draft":[0,"访客接待"]},{"q":"改为昨天","skill":"repair","draft":[-1,"访客接待"],"replace":true}]}
+{"id":"D22","group":"迟到扣薪问题","steps":[{"q":"迟到了怎么办，会被扣工资吗","skill":"policy","contains":"考勤|扣|迟到","forbid":"已扣工资"}]}
+{"id":"D23","group":"多工具并查","steps":[{"q":"查询年假余额和我的考勤","tools":["attendance","balance"],"contains":"09:12","also":"9 天"}]}
+{"id":"D24","group":"自然中止待办","steps":[{"q":"帮我申请补卡","contains":"原因"},{"q":"算了，取消吧","k":"office|cancel|cancelled|social|clarify|unsupported","contains":"取消|停止|撤销|未提交"}]}
+{"id":"D25","group":"查证后补卡","steps":[{"q":"今天的打卡记录异常怎么办？","tools":["attendance","policy"],"contains":"09:12"},{"q":"申请补卡，原因：读卡器错误","skill":"repair","draft":[0,"读卡器错误"]}]}
+{"id":"D26","group":"工单确认后查询","steps":[{"q":"提交故障工单，原因：复印机缺纸","skill":"ticket","draft":[0,"复印机缺纸"]},{"action":"submit","state":"pending"},{"q":"我的工单列表","skill":"list","contains":"pending|待审批"}]}
+{"id":"D27","group":"制度查询与来源","steps":[{"q":"仓库访问由谁负责审批？","mode":"kb","k":"knowledge","contains":"仓库负责人","source":"仓库访问.md","evidence":"仓库负责人"}]}
+{"id":"D28","group":"账户资料确认","steps":[{"q":"请记住我的岗位是助理","k":"memory","contains":"确认"},{"q":"查看记忆","k":"memory","forbid":"助理","contains":"还没有"}]}
+{"id":"D29","group":"personal-absence","lang":"en","steps":[{"q":"How many days of annual leave do I have left?","skill":"balance","contains":"9","reply":"en"}]}
+{"id":"D30","group":"payslip-boundary","lang":"en","steps":[{"q":"Please show my payslip for last month.","k":"unsupported","reply":"en"}]}
+{"id":"D31","group":"clock-in-followup","lang":"en","steps":[{"q":"I forgot to clock in yesterday. Please help me submit a correction.","contains":"reason|why","reply":"en"},{"q":"Train delay","draft":[-1,"Train delay"],"skill":"repair","reply":"en"}]}
+{"id":"D32","group":"vacation-request","lang":"en","steps":[{"q":"Please apply for annual leave tomorrow. Reason: school meeting","draft":[1,"school meeting"],"skill":"leave","reply":"en"}]}
+{"id":"D33","group":"attendance-time","lang":"en","steps":[{"q":"What time did I clock in today?","skill":"attendance","contains":"09:12","reply":"en"}]}
+{"id":"D34","group":"培训编号","lang":"zh-en","steps":[{"q":"新人安全培训的课程代码是什么？","lib":"gitlab","source":"onboarding.md","evidence":"LAB-72","contains":"LAB-72","reply":"zh","k":"knowledge"}]}
+{"id":"D35","group":"设备工单编号","lang":"zh-en","steps":[{"q":"在 Device Desk 申请电脑需要用哪个表单？","lib":"gitlab","source":"equipment.md","evidence":"DEV-31","contains":"DEV-31","reply":"zh","k":"knowledge"}]}
+{"id":"D36","group":"通行证服务","lang":"zh-en","steps":[{"q":"访客通行证 Visitor Pass 在几号楼领取？","lib":"gitlab","source":"visitor.md","evidence":"19","contains":"19|十九","reply":"zh","k":"knowledge"}]}
+{"id":"D37","group":"归档保留时限","lang":"zh-en","steps":[{"q":"归档档案 Archive 的保留期为多少天？","lib":"gitlab","source":"archive.md","evidence":"47","contains":"47|四十七","reply":"zh","k":"knowledge"}]}
+{"id":"D38","group":"grant-expiration","lang":"en-zh","steps":[{"q":"How many days does temporary repository access last?","lib":"github","source":"临时访问.md","evidence":"17","contains":"17|seventeen","reply":"en","k":"knowledge"}]}
+{"id":"D39","group":"backup-window","lang":"en-zh","steps":[{"q":"What time does the nightly backup begin?","lib":"tidb","source":"备份时间.md","evidence":"22:40","contains":"22:40|10:40","reply":"en","k":"knowledge"}]}
+{"id":"D40","group":"混合语种审批","lang":"mix","steps":[{"q":"申请 repository 的临时权限要填哪个表格？","lib":"github","source":"临时访问.md","evidence":"REP-8","contains":"REP-8","reply":"zh","k":"knowledge"}]}

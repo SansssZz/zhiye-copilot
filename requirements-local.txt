@@ -1,5 +1,4 @@
--r requirements.txt
-qdrant-client>=1.13,<2
-numpy>=1.26
+# Add to requirements.txt to enable local Qwen, BGE and the optional cross-encoder.
+torch>=2.6,<3
 transformers==4.57.6
-torch>=2.6
+huggingface-hub<1

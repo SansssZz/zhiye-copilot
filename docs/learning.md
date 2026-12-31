@@ -1,58 +1,30 @@
-# 七天独立复现
+# 跟着两次请求读代码
 
-建议每天留 45–60 分钟。先在空白纸上画出输入、输出和可能的失败，再读一个函数，最后关掉提示自己重写。前六天可用基础环境完成。下表的路径以仓库根目录为准。
+## 一、昨天的补卡申请
 
-## 第一天 · 一次请求如何到达后端
+打开 [工作台](../frontend/main.tsx)，按顺序输入“帮我申请昨天补卡”和“地铁延误”。发送请求后，先观察响应中的 `path`、`skill`、`draft` 和 `budget.calls`，再读实现。某些步骤不必调用模型。
 
-按 [启动说明](../README.md) 运行基础版，问「仓库访问由谁审批？」。对照 [前端](../web/main.tsx) 的 `send` 和 [后端](../app.py) 的 `chat`。浏览器提交问题与可选确认标识，服务端按会话读取草稿，再交给工作流。
+1. [FastAPI 入口](../backend/api/app.py) 取得登录身份，通过会话状态保留追问上下文。身份来自服务端，不能靠模型返回的工号授权。
+2. [办公意图](../backend/business/office_intent.py) 区分查记录、咨询制度、请求办理与否定。规则不确定时，[办公分流](../backend/business/office.py) 可以按相似度补充只读技能，或在模型模式下使用受限分类。单凭向量相似度不能写入申请。
+3. [表单](../backend/business/office_forms.py) 管理日期、原因与待补信息。LangGraph 在动作和核验之间推进，计划受技能列表和步数限制。日期校验通过本机 [MCP 服务](../backend/tools/office_mcp.py) 调用。草稿和正式申请有独立状态。
+4. 提交需要用户操作。服务端再次检查申请人、当前状态、日期和角色。审批时在同一事务内更新申请和年假余额。可从 [MySQL 并发测试](../tests/test_mysql_v31.py) 查看重复批准、同日冲突以及最后一天余额争用的预期。
 
-打开 [接口文档](http://127.0.0.1:8767/docs) 试 `GET /api/info` 和 `POST /api/chat`。用普通窗口和隐私窗口分别查看「我的申请」。解释为什么服务端不在请求体里接收员工编号，以及为什么匿名会话仍不能替代员工身份认证。
+**练习**　把“帮我补卡”改成“只想了解补卡流程，先别提交”。比较两个响应和数据库草稿数量，再试一次未说明假别的请假请求。
 
-## 第二天 · 为什么分两路检索
+## 二、新员工申请仓库权限
 
-从 [Store.search](../kb.py) 跟到 [LexicalIndex.top 与 fuse](../kb_rank.py)。BM25 结合词频、稀有程度和文本长度打分，适合匹配具体术语。向量检索能找相似表达。基础版只用前者。模型版两路各取有限候选，再合并名次。
+1. [文档库](../backend/rag/kb.py) 解析制度、记录版本和可见范围。[表格解析](../backend/rag/rag_ingest.py) 给 XLSX 内容保留行信息与表头。
+2. 本地模型模式使用 BGE 和 Qdrant 召回语义相近的内容，BM25 保留原词匹配信号。RRF 按名次合并，避免直接比较两种评分的数值。[进阶排序](../backend/rag/retrieval.py) 只在配好相关模型时启用。
+3. 命中的子块会按 [父块映射](../backend/rag/kb_parents.py) 补充邻近上下文。[证据处理](../backend/rag/rag_evidence.py) 与 [检查条件](../backend/rag/evidence_checks.py) 对来源、版本、引用和证据充分性做限制。文档只读，不作为执行工具的指令。
+4. 回到 [问答服务](../backend/agents/serving.py) 和 [交互层](../frontend/main.tsx)，看引用折叠、用户反馈和报告。原文引用能被核实，仍需检查它是否回答了问题。具体例子见 [五道失败题](rag-diff.md)。
 
-手算 `[甲,乙]` 和 `[乙,丙]`。第一名每次得 1/61，第二名得 1/62。乙在两路都出现，得分最高。独立实现 [tasks.py](../practice/tasks.py) 的 `fuse`，再写一条并列成绩的例子。
+**练习**　用同一批文档比较纯向量与混合检索。先标定应命中的文档，再比较 Top-1 和耗时。开发题用于调整参数，新增未看过的问题留到配置固定后再评测。
 
-## 第三天 · 召回后还要查证什么
+## 并发与交付
 
-[父子块](../kb_parents.py) 允许检索命中短片段后补回上下文。只合并可证明存在重叠的同版本、同页、同章节内容，最多 8 个子块、1,400 字符。观察 [证据候选](../rag_evidence.py) 如何过滤候选，再看 [输出核验](../serving.py) 如何重新读取可见版本并核对原文。
+- [请求执行](../backend/agents/runtime_v2.py) 和 [模型调用](../backend/models/local_model.py) 分别控制会话状态与模型资源。同一用户的多轮对话需要按序更新。不同会话能并行进入，不保证单机模型推理也能并行。
+- [受限指标查询](../backend/tools/nlquery.py) 将允许的指标与分组转成参数化查询，不能把模型生成的任意 SQL 直接交给数据库。
+- [任务队列](../backend/database/jobs.py) 使用 Redis 与 Celery。[容器验收](../scripts/compose_smoke.sh) 还会检查 Redis 暂停后的降级和重启后的数据。
+- [Windows 窗口](../desktop/windows/) 和 [进程入口](../desktop/server.py) 负责启动后端、限制回环访问与退出清理。桌面使用独立模拟账号，网页模式仍要求登录。
 
-独立实现 `supports`。试着让「每天开放至 21:30」回答「从哪天开始预约」。引文校验会通过，语义上仍缺少起始日期。写下一个必要的补充检查，并设计一道会被误伤的题。
-
-## 第四天 · 什么时候该追问
-
-阅读 [office.py](../office.py) 的 `route`、`fields`、`prepare`。LangGraph 每次请求只执行当前分支，跨轮信息保存在 SQLite 草稿里。比较「请假流程是什么？」和「帮我申请明天请假」。前者查制度，后者要先确认假别，不能擅自扣年假。
-
-练习画出「申请 → 追问 → 补原因 → 改日期 → 取消」的状态表。标出每步有哪些字段，哪一步可以写正式记录。试试查询期间插入一个制度问题。
-
-## 第五天 · 工具失败和重复点击
-
-[客户端](../tools_mcp.py) 用标准输入输出启动 [本地 MCP 服务](../office_mcp.py)，发现允许的工具并调用日历。核验返回日期后才产生可确认的草稿。工具失败则停止。用户修改内容会更换确认标识，草稿 15 分钟过期。提交时检查当前会话的最新草稿，数据库唯一约束拦截同一会话、类型、日期的重复记录。
-
-独立实现 `can_submit`。在 [测试](../tests/test_core.py) 里找 `test_replacement` 和 `test_duplicate`，说明旧按钮失效和同日重复提交分别由什么机制处理。练习将确认过期时间改成与当前时间相同，观察边界。
-
-## 第六天 · 为什么评测要拆开
-
-查看 [评测脚本](../scripts/eval_core.py) 的 `load`、`check`、`summary`。主题分组用来降低相近问题跨集合的风险。对有答案题检查来源、原文和必需字段，对无答案题检查是否安全拒答。实现 `score`，用 [五道失败题](changes.md) 解释为何要单列拒答。
-
-```sh
-python practice/check.py
-# 完成后再对照
-python practice/check.py --reference
-python -m pytest -q
-```
-
-练习文件初始留空，第一次自测会提示待完成。参考答案在 [solutions.py](../practice/solutions.py)，只覆盖练习约定。练习检查和项目测试独立计数。
-
-## 第七天 · 不看代码讲解
-
-在自己的空目录用模拟文档、两组候选、一个草稿字典和一张 SQLite 表串起最小版本。先不用模型，验证三条路径。制度问题带出处，缺少假别先追问，重复确认只记录一次。再按首页运行本地模型开发集，对比其中一条回答的候选、引文与判分。没有本地权重也可以读 [已保存的结果](results/dev.json)。
-
-合上电脑试答 [20 道问题](interview.md)。能具体说明一次失败、一个设计选择和一项尚未验证的假设后，再考虑扩展功能。
-
-## 可选实验
-
-- 修改前端时，用 Node 22 在 `web` 中执行 `npm ci` 和 `npm run build`。重新生成 `site/workspace.js` 后回到仓库根目录。浏览器测试需要 Chrome 和 Node 版 Playwright，可在根目录执行 `npm install --no-save --package-lock=false playwright` 后运行 `node scripts/browser.cjs`。测试使用临时数据与 18767 端口。
-- 监控实验先安装 `python -m pip install -r requirements-extras.txt`，执行 `ZHIYE_METRICS=1 python app.py`。发一个请求，再访问本机 `/metrics`，查看 HTTP 状态和耗时。监控仅记录请求统计。
-- 异步评测需要模型权重、扩展依赖和本机 Redis。仅在隔离的测试环境使用 6379 端口、数据库 9。执行 `python -m celery -A extensions.worker:app worker -P solo -l INFO`，在另一个激活相同环境的终端执行 `python -c "from extensions.worker import evaluate; evaluate.delay('dev')"`。结果写入 `data/eval` 下独立目录。默认问答不依赖队列。
+若想从更小的代码量开始，可阅读 [V39.1 精简版学习路线](https://github.com/SansssZz/zhiye-copilot/blob/v39.1/docs/learning.md)。

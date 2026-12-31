@@ -1,0 +1,44 @@
+# docker compose -f compose.yaml -f compose.full.yaml up --build -d
+services:
+  mysql:
+    image: mysql:8.4
+    command: ["--innodb-buffer-pool-size=128M","--performance-schema=OFF"]
+    environment:
+      MYSQL_DATABASE: zhiye
+      MYSQL_USER: zhiye
+      MYSQL_PASSWORD: ${KB_DB_PASSWORD:?set KB_DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes: ["mysql_data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD-SHELL",'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h127.0.0.1 -uzhiye zhiye -e "SELECT 1"']
+      interval: 4s
+      timeout: 4s
+      retries: 40
+  qdrant:
+    image: qdrant/qdrant:v1.20.0
+    volumes: ["vectors:/qdrant/storage"]
+    healthcheck:
+      test: ["CMD-SHELL","bash -ec 'exec 3<>/dev/tcp/127.0.0.1/6333; printf \"GET /readyz HTTP/1.0\\r\\n\\r\\n\" >&3; grep -m1 \" 200 \" <&3'"]
+      interval: 4s
+      timeout: 3s
+      retries: 30
+  redis:
+    command: ["redis-server","--appendonly","yes","--appendfsync","everysec"]
+    volumes: ["redis_data:/data"]
+  app:
+    depends_on:
+      mysql: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+    environment:
+      KB_PATH: data/db/full
+      KB_DB_HOST: mysql
+      KB_DB_PASSWORD: ${KB_DB_PASSWORD:?set KB_DB_PASSWORD}
+      KB_QDRANT_URL: http://qdrant:6333
+      KB_PUBLIC_ROOT: data/db/full/libraries
+      KB_WARMUP: ${KB_WARMUP:-0}
+    volumes:
+      - ./data/reference:/srv/data/reference:ro
+volumes:
+  mysql_data: {}
+  vectors: {}
+  redis_data: {}

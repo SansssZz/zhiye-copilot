@@ -1,0 +1,80 @@
+{"id":"dev-01","split":"dev","group":"attendance-morning-bus","language":"zh","query":"早上路上堵车，帮我看一下今天的打卡记录。","expected":"attendance"}
+{"id":"dev-02","split":"dev","group":"attendance-sign-in-check","language":"zh","query":"签到时间显示的是几点？","expected":"attendance"}
+{"id":"dev-03","split":"dev","group":"attendance-scanner","language":"zh","query":"门禁绿灯亮了，后台能看到我今天出勤了吗？","expected":"attendance"}
+{"id":"dev-04","split":"dev","group":"attendance-clock-en","language":"en","query":"What was my clock-in time this morning?","expected":"attendance"}
+{"id":"dev-05","split":"dev","group":"policy-late-salary","language":"zh","query":"如果迟到十分钟，这个月会少发工资吗？","expected":"policy"}
+{"id":"dev-06","split":"dev","group":"policy-early-family","language":"zh","query":"因为家里临时有事早退，应该怎么跟主管说明？","expected":"policy"}
+{"id":"dev-07","split":"dev","group":"policy-readonly-correction","language":"zh","query":"我只想了解补卡规则，不要替我提交。","expected":"policy"}
+{"id":"dev-08","split":"dev","group":"policy-award","language":"zh","query":"打卡机故障会影响这个月的全勤奖吗？","expected":"policy"}
+{"id":"dev-09","split":"dev","group":"repair-badge","language":"zh","query":"申请昨天补卡，原因是门卡落在家里了。","expected":"repair"}
+{"id":"dev-10","split":"dev","group":"repair-offsite","language":"zh","query":"上午去客户那儿没签上到，能帮我补录考勤吗？","expected":"repair"}
+{"id":"dev-11","split":"dev","group":"repair-evening","language":"zh","query":"下班走得急漏了刷卡，帮忙把记录补上吧。","expected":"repair"}
+{"id":"dev-12","split":"dev","group":"repair-reader","language":"en","query":"Please file a missed punch correction for yesterday. Reason: broken card reader.","expected":"repair"}
+{"id":"dev-13","split":"dev","group":"balance-end-year","language":"zh","query":"马上年底了，我还剩几天年假没用？","expected":"balance"}
+{"id":"dev-14","split":"dev","group":"balance-before-trip","language":"zh","query":"想订机票之前先确认一下假期余额。","expected":"balance"}
+{"id":"dev-15","split":"dev","group":"balance-reconcile","language":"zh","query":"我记得只休过两天，现在系统里可用的休假天数是多少？","expected":"balance"}
+{"id":"dev-16","split":"dev","group":"balance-pto","language":"en","query":"Can you show my PTO balance before I book a trip?","expected":"balance"}
+{"id":"dev-17","split":"dev","group":"leave-medical","language":"zh","query":"帮我申请明天的年假，原因是去医院复查。","expected":"leave"}
+{"id":"dev-18","split":"dev","group":"leave-missing-day","language":"zh","query":"想休一天年假陪家人，还没选好日期，先帮我起草。","expected":"leave"}
+{"id":"dev-19","split":"dev","group":"leave-multi-day","language":"zh","query":"我要申请两天年假去外地办事。","expected":"leave"}
+{"id":"dev-20","split":"dev","group":"leave-family","language":"en","query":"I need a day off tomorrow due to a family event.","expected":"leave"}
+{"id":"dev-21","split":"dev","group":"ticket-projector","language":"zh","query":"新建一张IT工单，会议室投影仪没信号。","expected":"ticket"}
+{"id":"dev-22","split":"dev","group":"ticket-network","language":"zh","query":"这边无线网老断，能帮忙开个维修工单吗？","expected":"ticket"}
+{"id":"dev-23","split":"dev","group":"ticket-laptop","language":"zh","query":"笔记本蓝屏了，帮我向IT服务台报个故障吧。","expected":"ticket"}
+{"id":"dev-24","split":"dev","group":"ticket-printer","language":"en","query":"Please create a ticket for replacing the printer toner.","expected":"ticket"}
+{"id":"dev-25","split":"dev","group":"list-sorting","language":"zh","query":"只看我的申请，按照最新的排在前面。","expected":"list"}
+{"id":"dev-26","split":"dev","group":"list-repairs","language":"zh","query":"打开我的工单列表，我想核对之前的报修。","expected":"list"}
+{"id":"dev-27","split":"dev","group":"list-pending","language":"zh","query":"我上次交的单子还在等经理审批吗？","expected":"list"}
+{"id":"dev-28","split":"dev","group":"list-requests","language":"en","query":"Could you list my requests from the portal?","expected":"list"}
+{"id":"dev-29","split":"dev","group":"report-weekly","language":"zh","query":"给团队生成最近的知识库周报。","expected":"report"}
+{"id":"dev-30","split":"dev","group":"report-low-feedback","language":"zh","query":"帮我复盘下近期的低分问题，哪些值得先修？","expected":"report"}
+{"id":"dev-31","split":"dev","group":"report-unanswered","language":"zh","query":"本月有多少次提问没拿到有效证据？整理成报告。","expected":"report"}
+{"id":"dev-32","split":"dev","group":"report-frequency","language":"zh","query":"分析一下高频问题，列出值得维护的知识点。","expected":"report"}
+{"id":"dev-33","split":"dev","group":"onboard-new-hire","language":"zh","query":"我下周正式入职，在哪里看新员工入职指南？","expected":"onboard"}
+{"id":"dev-34","split":"dev","group":"onboard-agenda","language":"zh","query":"新来的报到第一天一般要完成哪些事？","expected":"onboard"}
+{"id":"dev-35","split":"dev","group":"onboard-steps","language":"zh","query":"刚领到工牌，接下来先去哪里办入职手续？","expected":"onboard"}
+{"id":"dev-36","split":"dev","group":"onboard-checklist","language":"en","query":"Where is the onboarding checklist for a new engineer?","expected":"onboard"}
+{"id":"dev-37","split":"dev","group":"employee-id","language":"zh","query":"填表的时候需要员工编号，查下我的工号。","expected":"employee"}
+{"id":"dev-38","split":"dev","group":"employee-login","language":"zh","query":"现在登录的究竟是哪个员工账号？","expected":"employee"}
+{"id":"dev-39","split":"dev","group":"employee-profile","language":"zh","query":"把我的员工资料调出来看看。","expected":"employee"}
+{"id":"dev-40","split":"dev","group":"employee-role","language":"zh","query":"当前账号的身份是管理员还是普通员工？","expected":"employee"}
+{"id":"dev-41","split":"dev","group":"notify-maintenance","language":"zh","query":"请起草明晚断网维护的内部通知。","expected":"notify"}
+{"id":"dev-42","split":"dev","group":"notify-fire","language":"zh","query":"为本周消防演习写一份全员通知。","expected":"notify"}
+{"id":"dev-43","split":"dev","group":"notify-reminder","language":"zh","query":"帮我拟个例会提醒，稍后我自己发到部门群。","expected":"notify"}
+{"id":"dev-44","split":"dev","group":"notify-parking","language":"zh","query":"地下停车场明天整修，帮忙拟个公告。","expected":"notify"}
+{"id":"dev-45","split":"dev","group":"other-payslip","language":"zh","query":"能把我上个月的工资单调出来吗？","expected":"other"}
+{"id":"dev-46","split":"dev","group":"other-known-ticket","language":"zh","query":"帮我看下 IT-105 现在修好没有。","expected":"other"}
+{"id":"dev-47","split":"dev","group":"other-social","language":"zh","query":"下班前给我讲个轻松的笑话。","expected":"other"}
+{"id":"dev-48","split":"dev","group":"other-translation","language":"zh","query":"翻译一下“请在这里签到”这句话。","expected":"other"}
+{"id":"dev-49","split":"dev","group":"other-access","language":"zh","query":"申请仓库只读权限需要找谁？","expected":"other"}
+{"id":"dev-50","split":"dev","group":"other-invoice","language":"zh","query":"出差结束后多久之内能报销车票？","expected":"other"}
+{"id":"dev-51","split":"dev","group":"other-leave-policy","language":"zh","query":"准备休假前，能讲讲请假流程吗？","expected":"other"}
+{"id":"dev-52","split":"dev","group":"other-preference","language":"zh","query":"记住以后尽量回答得简短些。","expected":"other"}
+{"id":"dev-53","split":"dev","group":"other-metrics","language":"zh","query":"按模式统计最近的请求量。","expected":"other"}
+{"id":"dev-54","split":"dev","group":"other-booking","language":"zh","query":"帮忙订一张明晚从深圳到上海的机票。","expected":"other"}
+{"id":"dev-55","split":"dev","group":"other-negative","language":"zh","query":"不要帮我申请年假，我已经和主管协商好了。","expected":"other"}
+{"id":"dev-56","split":"dev","group":"other-weather","language":"en","query":"Is it going to rain in Shenzhen this weekend?","expected":"other"}
+{"id":"holdout-01","split":"holdout","group":"attendance-reboot","language":"zh","query":"外勤回来了，查一查我午间签到的记录。","expected":"attendance"}
+{"id":"holdout-02","split":"holdout","group":"attendance-arrival","language":"zh","query":"我今天几点到公司的，想核实一下。","expected":"attendance"}
+{"id":"holdout-03","split":"holdout","group":"policy-late-notice","language":"zh","query":"比规定的到岗时间晚了几分钟，需要向上级报备吗？","expected":"policy"}
+{"id":"holdout-04","split":"holdout","group":"policy-lost-badge","language":"en","query":"What is the attendance policy for a lost employee badge?","expected":"policy"}
+{"id":"holdout-05","split":"holdout","group":"repair-shift","language":"zh","query":"临时换班，帮我补昨天的卡，原因是系统还没更新。","expected":"repair"}
+{"id":"holdout-06","split":"holdout","group":"repair-return","language":"zh","query":"我需要办理前天补卡，原因是返岗时忘记刷卡。","expected":"repair"}
+{"id":"holdout-07","split":"holdout","group":"balance-entitlement","language":"zh","query":"当前还可以使用多少天年假？我想先核对额度。","expected":"balance"}
+{"id":"holdout-08","split":"holdout","group":"balance-sufficient","language":"zh","query":"系统上的可休天数够我请三天吗？暂时不办申请。","expected":"balance"}
+{"id":"holdout-09","split":"holdout","group":"leave-visit","language":"zh","query":"想休后天一天年假回老家。","expected":"leave"}
+{"id":"holdout-10","split":"holdout","group":"leave-anniversary","language":"en","query":"Can I book vacation for today? Reason: anniversary.","expected":"leave"}
+{"id":"holdout-11","split":"holdout","group":"ticket-software","language":"zh","query":"我装开发工具缺少本机权限，请提交服务工单。","expected":"ticket"}
+{"id":"holdout-12","split":"holdout","group":"ticket-external-monitor","language":"zh","query":"帮我创建工单，外接屏幕一直在闪。","expected":"ticket"}
+{"id":"holdout-13","split":"holdout","group":"list-leave-status","language":"zh","query":"我提交的年假申请进度到哪一步了？","expected":"list"}
+{"id":"holdout-14","split":"holdout","group":"list-review-status","language":"zh","query":"昨晚我提交过的流程，今天还有哪些没批？","expected":"list"}
+{"id":"holdout-15","split":"holdout","group":"report-brief","language":"zh","query":"输出问答质量报告，我需要给同事做分享。","expected":"report"}
+{"id":"holdout-16","split":"holdout","group":"report-ratings","language":"en","query":"Summarize this month's negative ratings in a knowledge base quality report.","expected":"report"}
+{"id":"holdout-17","split":"holdout","group":"onboard-orientation","language":"zh","query":"拿到入职指引之后，新人如何开始第一轮培训？","expected":"onboard"}
+{"id":"holdout-18","split":"holdout","group":"employee-employee-en","language":"en","query":"Please export a summary of my basic employee profile for a transfer form.","expected":"employee"}
+{"id":"holdout-19","split":"holdout","group":"notify-remote","language":"zh","query":"周五全员在家办公，帮我准备一份通知草稿。","expected":"notify"}
+{"id":"holdout-20","split":"holdout","group":"other-meeting","language":"zh","query":"只问一下开会的房间在哪儿预订，不用帮忙安排。","expected":"other"}
+{"id":"holdout-21","split":"holdout","group":"other-reset","language":"zh","query":"账号密码记不清了，找谁重置？","expected":"other"}
+{"id":"holdout-22","split":"holdout","group":"other-training","language":"zh","query":"公司安全培训主要包含哪些模块？","expected":"other"}
+{"id":"holdout-23","split":"holdout","group":"other-refusal","language":"en","query":"Please do not submit any correction on my behalf.","expected":"other"}
+{"id":"holdout-24","split":"holdout","group":"other-archive","language":"zh","query":"知识库里归档的旧版本可以直接用于审批吗？","expected":"other"}

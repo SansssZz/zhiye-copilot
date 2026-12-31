@@ -1,61 +1,40 @@
-# Windows 本地复现
+# Windows 免安装版
 
-## 选择入口
+[下载 V40.0 的 ZIP](https://github.com/SansssZz/zhiye-copilot/releases/download/v40.0/Zhiye-Windows-x64-v40.0.zip)　·　[校验文件和版本说明](https://github.com/SansssZz/zhiye-copilot/releases/tag/v40.0)
 
-**想先看效果**　[1 分 29 秒中文解说版](https://sanssszz.github.io/zhiye-copilot/tour.mp4) 演示制度检索、补卡追问和确认提交，配有中文字幕。画面经过剪辑，不能用于推断响应速度。
+## 第一次打开
 
-**想试用应用**　从 [Release](https://github.com/SansssZz/zhiye-copilot/releases/tag/v39.1) 下载 `Zhiye-Windows-x64-v39.1.zip`，完整解压到用户目录，打开 `Zhiye\Zhiye.exe`。不要只复制 EXE。轻量版内含 64 位 Python、依赖、前端与模拟制度，使用 BM25 和证据规则，可直接办理模拟申请。建议使用较短的解压目录，避免 Windows 长路径限制。
+1. 选择 Windows x64 电脑。面向 Windows 10/11，要求 .NET Framework 4.8 和 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。实际窗口验收使用 GitHub 托管的 Windows Server 2022 x64，未逐一覆盖 Windows 10/11 的版本和安全策略。
+2. 用文件管理器“全部解压”，选择较短的路径。保留 `Zhiye.exe`、`service`、`runtime` 以及同级 DLL。不要从压缩包内直接双击或单独复制 EXE。
+3. 双击 `Zhiye.exe` 即可在窗口中选身份，无须手填账号或令牌。员工为 E001 至 E004，管理员为 A001。按 [首页的四步体验](../README.md#试一次完整流程) 试用。
+4. 关闭窗口后，本地服务随之退出。再次打开可以查看此前已提交的申请。请先关闭原窗口再切换模式。可为原位置的 EXE 创建快捷方式。
 
-**想读源码或改代码**　下载 [V39.1 源码](https://github.com/SansssZz/zhiye-copilot/archive/refs/tags/v39.1.zip)，完整解压，安装 64 位 Python 3.12 后双击 `Start-Windows.bat`。脚本在项目内创建 .venv、安装依赖并打开本地页面。关闭源码版请在启动窗口按 Ctrl+C。
+这是未签名的个人作品。可在 PowerShell 运行 `Get-FileHash .\Zhiye-Windows-x64-v40.0.zip -Algorithm SHA256`，与发布页的校验值比对。如果设备策略阻止运行，请遵循组织要求，或查看 [静态实录](https://sanssszz.github.io/zhiye-copilot/)。
 
-## 两分钟核验
+## 可选本地模型
 
-1. 点「制度问答」，核对「仓库负责人」与「仓库访问.md · v1」。
-2. 点「补卡申请」，输入「地铁延误」。出现待确认草稿后输入「改成前天」，检查日期发生变化、原因保留。
-3. 点击「确认提交」，再点「记录查询」。同一身份同日同类申请最多一条，系统不对接真实审批。
-4. 关闭客户端，再次打开后查记录。模拟申请写入当前系统用户的 `%LOCALAPPDATA%\ZhiyeCore\store`。一个桌面用户共用一个模拟身份。切换到源码浏览器版会进入独立数据目录。
+- 默认模式使用 BM25、规则路由、本地 MCP、LangGraph 和 SQLite。它能查制度、办模拟申请和看报告，界面会显示零次模型调用。
+- 如需语义检索和大模型，关闭窗口，运行 `Install-Models.cmd` 并按提示确认。需要能访问 PyPI 和 Hugging Face，建议预留至少 12 GB 空间。下载成功后双击 `Start-Qwen.cmd`，使用 BGE-small 和 Qwen3-1.7B。CPU 首次回答会较慢。
+- 模型安装失败时仍可打开默认版。重新运行下载脚本可重试。默认模式不会自动安装模型，也不会读取在线模型配置。
+- 客户端使用本地 Qdrant 索引。BGE-M3、交叉编码重排、三套外部资料库与独立数据库服务可在 [源码环境](deployment.md) 验证。
 
-## 模型可选
+## 数据与排查
 
-退出轻量客户端，双击 `Install-Models.cmd`，阅读提示后确认安装。模型和额外 Python 包存于 `%LOCALAPPDATA%\ZhiyeCore\models`。安装需要能访问 PyPI 和 Hugging Face，建议预留 12 GB 以上空间，CPU 模式建议至少 16 GB 内存。完成后用 `Start-Qwen.cmd` 打开。同一时间只运行一个客户端窗口。首次加载需要等待，不要反复启动。
+`%LOCALAPPDATA%\ZhiyeFull` 存放服务日志、演示账号、审批、工作台缓存和可选模型。应用目录可以移动，数据目录保留。删除应用文件夹不会清除这些数据。需重置时先退出应用、备份并重命名数据目录。日志排查可查看 `service.log`，不要公开含账号或私人输入的内容。
 
-模型是 Qwen3-1.7B 和 BGE-small-zh-v1.5，推理在本机执行。Qwen 优先使用 PyTorch 可用的 CUDA，其次为 Apple MPS 和 CPU。BGE 维持 CPU 编码。默认安装的 PyTorch 未必包含 CUDA 支持。自动选择不负责安装显卡驱动，也不保证显存充足。如需指定 CPU，可在程序目录的 PowerShell 运行下列命令。
+程序只监听回环地址上的动态端口。Windows 窗口向本地服务附加每次启动生成的随机凭证，普通浏览器无法直接请求桌面快捷登录。此功能用于本机试用，请勿提供给不受信任的多人环境。
 
-```powershell
-$env:KB_DEVICE = "cpu"
-.\Zhiye.exe --local
-```
+## 在 Windows 上复建和验收
 
-## 源码核验
-
-在含 app.py 的目录打开 PowerShell。以下命令不依赖 PowerShell 激活脚本。
+从干净仓库根目录，使用 PowerShell 7、.NET SDK 和 .NET Framework 4.8 构建环境、NuGet CLI、Python 3.12、Git、WebView2 运行时执行以下命令。构建目录 `portable` 需要预先不存在。构建机需要这些工具，下载发布包的使用者不需要。
 
 ```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-test.txt
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe practice\check.py --reference
-.\.venv\Scripts\python.exe app.py
+./desktop/windows/build.ps1
+./desktop/windows/smoke.ps1
+# 以下可选，需要下载模型。先运行上一步，让测试脚本完成解压
+./desktop/windows/smoke.ps1 -Models
 ```
 
-手动启动默认使用 [本地 8767 端口](http://127.0.0.1:8767)。想复现本地模型评测，在源码根目录运行以下命令。源码和客户端各自管理模型，避免重复下载只需选择一种复现方式。
+[构建脚本](../desktop/windows/build.ps1) 调用 [压缩包校验器](../scripts/check_portable.py)，检查程序架构、文件清单、后端和前端文件内容、模拟文档数量与 CRC。工作台测试从带中文和空格的目录运行，清空系统 Python、Node 的搜索路径，实际打开 WebView2，进行员工提问、补卡、报告、管理员批准、进程退出和重启验证。模型验收额外检查模型调用次数。
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-local.txt
-.\.venv\Scripts\python.exe fetch_models.py
-$env:HF_HUB_OFFLINE = "1"
-$env:ZHIYE_LOCAL = "1"
-.\.venv\Scripts\python.exe -c "from local_model import device; print(device())"
-.\.venv\Scripts\python.exe scripts\eval_core.py data\eval-dev dev
-.\.venv\Scripts\python.exe scripts\eval_core.py data\eval-holdout holdout
-```
-
-再次评测请换一个不存在的输出目录。不要修改冻结题库与散列文件。示例中使用的 95/100 是历史模拟问答的本机实验结果，各后端可能产生细微差异。
-
-## 构建与排错
-
-- 在干净的 Windows x64 源码目录准备 PowerShell 7、.NET SDK、.NET Framework 4.8 开发包、NuGet CLI 与 Python 3.12。执行 `pwsh -File windows/build.ps1`，再执行 `pwsh -File windows/smoke.ps1`。可查看 [CI 步骤](../.github/workflows/check.yml)。脚本会从 NuGet 获取 CPython 和 WebView2 组件，使用 pip 安装依赖，输出到 `portable`。重新打包请使用新检出的目录。
-- 有安装限制的公司电脑请遵守设备策略。客户端使用系统 .NET Framework 4.8 和 WebView2 Runtime，缺少组件时请联系管理员或先查看视频。
-- 打开失败可检查 `%LOCALAPPDATA%\ZhiyeCore\service.log`。轻量版不依赖模型。模型下载失败时可以继续用 `Zhiye.exe`。
-- 免安装包未购买代码签名证书。可在 PowerShell 用 `Get-FileHash .\Zhiye-Windows-x64-v39.1.zip -Algorithm SHA256` 核对发布页的校验值。
-- 关闭应用后可移除解压目录。卸载客户端不会自动清除用户目录中的模型、日志、模拟记录。
+`packages.txt` 记录打包时实际安装的依赖。重新构建时上游依赖可能变化，请以对应 Release 的 SHA-256 核实下载文件。

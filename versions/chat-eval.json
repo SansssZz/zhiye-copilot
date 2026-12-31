@@ -1,0 +1,250 @@
+[
+  {
+    "q": "你好",
+    "expected": "social",
+    "kind": "social",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 0,
+      "calls": 0
+    },
+    "path": []
+  },
+  {
+    "q": "我想看上个月的工资单",
+    "expected": "unsupported",
+    "kind": "unsupported",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 0,
+      "calls": 0
+    },
+    "path": []
+  },
+  {
+    "q": "帮我提交请假申请",
+    "expected": "clarify",
+    "kind": "clarify",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 0,
+      "calls": 0
+    },
+    "path": []
+  },
+  {
+    "q": "帮我分析一下",
+    "expected": "clarify",
+    "kind": "clarify",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 0,
+      "calls": 0
+    },
+    "path": []
+  },
+  {
+    "q": "你能做什么？",
+    "expected": "social",
+    "kind": "social",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 0,
+      "calls": 0
+    },
+    "path": []
+  },
+  {
+    "q": "请查询工单 IT-101",
+    "expected": "tools",
+    "kind": "tools",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 129,
+      "calls": 1
+    },
+    "path": [
+      "Supervisor",
+      "Planner",
+      "Tool",
+      "Verifier",
+      "Finish"
+    ]
+  },
+  {
+    "q": "进度呢",
+    "expected": "tools",
+    "kind": "tools",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 139,
+      "calls": 1
+    },
+    "path": [
+      "Supervisor",
+      "Planner",
+      "Tool",
+      "Verifier",
+      "Finish"
+    ]
+  },
+  {
+    "q": "查询工单 IT-102",
+    "expected": "tools",
+    "kind": "tools",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 137,
+      "calls": 1
+    },
+    "path": [
+      "Supervisor",
+      "Planner",
+      "Tool",
+      "Verifier",
+      "Finish"
+    ]
+  },
+  {
+    "q": "工单 IT-101 下一步怎么办",
+    "expected": "tools",
+    "kind": "tools",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 518,
+      "calls": 4
+    },
+    "path": [
+      "Supervisor",
+      "Planner",
+      "Tool",
+      "Verifier",
+      "FollowUp",
+      "Knowledge",
+      "Verifier",
+      "Finish"
+    ]
+  },
+  {
+    "q": "讲个笑话",
+    "expected": "talk",
+    "kind": "talk",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 227,
+      "calls": 1,
+      "memories": 0,
+      "history_tokens": 139
+    },
+    "path": []
+  },
+  {
+    "q": "再短一点",
+    "expected": "talk",
+    "kind": "talk",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 78,
+      "calls": 1,
+      "history_tokens": 21
+    },
+    "path": []
+  },
+  {
+    "q": "帮我润色这句话：周五见",
+    "expected": "talk",
+    "kind": "talk",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 399,
+      "calls": 2,
+      "memories": 0,
+      "history_tokens": 172
+    },
+    "path": []
+  },
+  {
+    "q": "谁审批仓库访问？",
+    "expected": "knowledge",
+    "kind": "knowledge",
+    "passed": true,
+    "budget": {
+      "limit": 12000,
+      "used": 368,
+      "calls": 3
+    },
+    "path": []
+  },
+  {
+    "q": "IT-101",
+    "expected": "clarify",
+    "kind": "clarify",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 0,
+      "calls": 0
+    },
+    "path": []
+  },
+  {
+    "q": "记住简洁回答",
+    "expected": "memory",
+    "kind": "memory",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 0,
+      "calls": 0
+    },
+    "path": []
+  },
+  {
+    "q": "查看记忆",
+    "expected": "memory",
+    "kind": "memory",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 0,
+      "calls": 0
+    },
+    "path": []
+  },
+  {
+    "q": "清除记忆",
+    "expected": "memory",
+    "kind": "memory",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 0,
+      "calls": 0
+    },
+    "path": []
+  },
+  {
+    "q": "查看记忆",
+    "expected": "memory",
+    "kind": "memory",
+    "passed": true,
+    "budget": {
+      "limit": 6000,
+      "used": 0,
+      "calls": 0
+    },
+    "path": []
+  }
+]

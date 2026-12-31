@@ -1,0 +1,763 @@
+{
+  "scope": "V40 office.select only. Other = no office skill. No dispatch, model fallback, permissions or task execution.",
+  "split": "dev",
+  "origin": "AI-authored scenarios. Holdout candidates are from the same author, not independently annotated.",
+  "model": "BAAI/bge-small-zh-v1.5 (local weights)",
+  "sha256": {
+    "intent.jsonl": "bda5ec515314ce9eb4f559371eb8fdcc301552eadf63cb794fadface9f729c27",
+    "office.py": "80fad4c72e371444d370b8f227c373380d16da2db1eb48b3c46f28227c5b47a9",
+    "office_forms.py": "9d15a747fe4367393427e66747087e0315bfaaab38d4aaa972434ed5f521da2b",
+    "office_intent.py": "e4459cdc9de74eab73b210c71bb830e4ece77b2f453fc9300f151e291dc8a718",
+    "skills.json": "924927059741a813808595f61341df93ceef9202245daed504ba22b86b1464cd",
+    "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026"
+  },
+  "rules_only": {
+    "n": 56,
+    "correct": 53,
+    "accuracy": 0.9464,
+    "macro_f1": 0.9587,
+    "f1_by_label": {
+      "attendance": 1.0,
+      "balance": 1.0,
+      "employee": 1.0,
+      "leave": 0.8571,
+      "list": 1.0,
+      "notify": 1.0,
+      "onboard": 1.0,
+      "other": 0.8696,
+      "policy": 0.8889,
+      "repair": 1.0,
+      "report": 0.8889,
+      "ticket": 1.0
+    },
+    "confusion": [
+      {
+        "expected": "leave",
+        "predicted": "other",
+        "n": 1
+      },
+      {
+        "expected": "other",
+        "predicted": "policy",
+        "n": 1
+      },
+      {
+        "expected": "other",
+        "predicted": "report",
+        "n": 1
+      }
+    ]
+  },
+  "rules_and_bge": {
+    "n": 56,
+    "correct": 53,
+    "accuracy": 0.9464,
+    "macro_f1": 0.9587,
+    "f1_by_label": {
+      "attendance": 1.0,
+      "balance": 1.0,
+      "employee": 1.0,
+      "leave": 0.8571,
+      "list": 1.0,
+      "notify": 1.0,
+      "onboard": 1.0,
+      "other": 0.8696,
+      "policy": 0.8889,
+      "repair": 1.0,
+      "report": 0.8889,
+      "ticket": 1.0
+    },
+    "confusion": [
+      {
+        "expected": "leave",
+        "predicted": "other",
+        "n": 1
+      },
+      {
+        "expected": "other",
+        "predicted": "policy",
+        "n": 1
+      },
+      {
+        "expected": "other",
+        "predicted": "report",
+        "n": 1
+      }
+    ]
+  },
+  "language": {
+    "en": {
+      "n": 8,
+      "correct": 7,
+      "accuracy": 0.875,
+      "macro_f1": 0.8333,
+      "f1_by_label": {
+        "attendance": 1.0,
+        "balance": 1.0,
+        "leave": 0.0,
+        "list": 1.0,
+        "onboard": 1.0,
+        "other": 0.6667,
+        "repair": 1.0,
+        "ticket": 1.0
+      },
+      "confusion": [
+        {
+          "expected": "leave",
+          "predicted": "other",
+          "n": 1
+        }
+      ]
+    },
+    "zh": {
+      "n": 48,
+      "correct": 46,
+      "accuracy": 0.9583,
+      "macro_f1": 0.9731,
+      "f1_by_label": {
+        "attendance": 1.0,
+        "balance": 1.0,
+        "employee": 1.0,
+        "leave": 1.0,
+        "list": 1.0,
+        "notify": 1.0,
+        "onboard": 1.0,
+        "other": 0.9,
+        "policy": 0.8889,
+        "repair": 1.0,
+        "report": 0.8889,
+        "ticket": 1.0
+      },
+      "confusion": [
+        {
+          "expected": "other",
+          "predicted": "policy",
+          "n": 1
+        },
+        {
+          "expected": "other",
+          "predicted": "report",
+          "n": 1
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "dev-01",
+      "split": "dev",
+      "group": "attendance-morning-bus",
+      "language": "zh",
+      "query": "早上路上堵车，帮我看一下今天的打卡记录。",
+      "expected": "attendance",
+      "rules": "attendance",
+      "predicted": "attendance",
+      "via": "punch · read"
+    },
+    {
+      "id": "dev-02",
+      "split": "dev",
+      "group": "attendance-sign-in-check",
+      "language": "zh",
+      "query": "签到时间显示的是几点？",
+      "expected": "attendance",
+      "rules": "attendance",
+      "predicted": "attendance",
+      "via": "punch · read"
+    },
+    {
+      "id": "dev-03",
+      "split": "dev",
+      "group": "attendance-scanner",
+      "language": "zh",
+      "query": "门禁绿灯亮了，后台能看到我今天出勤了吗？",
+      "expected": "attendance",
+      "rules": "attendance",
+      "predicted": "attendance",
+      "via": "punch · read"
+    },
+    {
+      "id": "dev-04",
+      "split": "dev",
+      "group": "attendance-clock-en",
+      "language": "en",
+      "query": "What was my clock-in time this morning?",
+      "expected": "attendance",
+      "rules": "attendance",
+      "predicted": "attendance",
+      "via": "punch · read"
+    },
+    {
+      "id": "dev-05",
+      "split": "dev",
+      "group": "policy-late-salary",
+      "language": "zh",
+      "query": "如果迟到十分钟，这个月会少发工资吗？",
+      "expected": "policy",
+      "rules": "policy",
+      "predicted": "policy",
+      "via": "punch · policy"
+    },
+    {
+      "id": "dev-06",
+      "split": "dev",
+      "group": "policy-early-family",
+      "language": "zh",
+      "query": "因为家里临时有事早退，应该怎么跟主管说明？",
+      "expected": "policy",
+      "rules": "policy",
+      "predicted": "policy",
+      "via": "punch · policy"
+    },
+    {
+      "id": "dev-07",
+      "split": "dev",
+      "group": "policy-readonly-correction",
+      "language": "zh",
+      "query": "我只想了解补卡规则，不要替我提交。",
+      "expected": "policy",
+      "rules": "policy",
+      "predicted": "policy",
+      "via": "punch · policy"
+    },
+    {
+      "id": "dev-08",
+      "split": "dev",
+      "group": "policy-award",
+      "language": "zh",
+      "query": "打卡机故障会影响这个月的全勤奖吗？",
+      "expected": "policy",
+      "rules": "policy",
+      "predicted": "policy",
+      "via": "punch · policy"
+    },
+    {
+      "id": "dev-09",
+      "split": "dev",
+      "group": "repair-badge",
+      "language": "zh",
+      "query": "申请昨天补卡，原因是门卡落在家里了。",
+      "expected": "repair",
+      "rules": "repair",
+      "predicted": "repair",
+      "via": "punch · create"
+    },
+    {
+      "id": "dev-10",
+      "split": "dev",
+      "group": "repair-offsite",
+      "language": "zh",
+      "query": "上午去客户那儿没签上到，能帮我补录考勤吗？",
+      "expected": "repair",
+      "rules": "repair",
+      "predicted": "repair",
+      "via": "punch · create"
+    },
+    {
+      "id": "dev-11",
+      "split": "dev",
+      "group": "repair-evening",
+      "language": "zh",
+      "query": "下班走得急漏了刷卡，帮忙把记录补上吧。",
+      "expected": "repair",
+      "rules": "repair",
+      "predicted": "repair",
+      "via": "punch · create"
+    },
+    {
+      "id": "dev-12",
+      "split": "dev",
+      "group": "repair-reader",
+      "language": "en",
+      "query": "Please file a missed punch correction for yesterday. Reason: broken card reader.",
+      "expected": "repair",
+      "rules": "repair",
+      "predicted": "repair",
+      "via": "punch · create"
+    },
+    {
+      "id": "dev-13",
+      "split": "dev",
+      "group": "balance-end-year",
+      "language": "zh",
+      "query": "马上年底了，我还剩几天年假没用？",
+      "expected": "balance",
+      "rules": "balance",
+      "predicted": "balance",
+      "via": "leave · balance"
+    },
+    {
+      "id": "dev-14",
+      "split": "dev",
+      "group": "balance-before-trip",
+      "language": "zh",
+      "query": "想订机票之前先确认一下假期余额。",
+      "expected": "balance",
+      "rules": "balance",
+      "predicted": "balance",
+      "via": "leave · balance"
+    },
+    {
+      "id": "dev-15",
+      "split": "dev",
+      "group": "balance-reconcile",
+      "language": "zh",
+      "query": "我记得只休过两天，现在系统里可用的休假天数是多少？",
+      "expected": "balance",
+      "rules": "balance",
+      "predicted": "balance",
+      "via": "leave · balance"
+    },
+    {
+      "id": "dev-16",
+      "split": "dev",
+      "group": "balance-pto",
+      "language": "en",
+      "query": "Can you show my PTO balance before I book a trip?",
+      "expected": "balance",
+      "rules": "balance",
+      "predicted": "balance",
+      "via": "leave · balance"
+    },
+    {
+      "id": "dev-17",
+      "split": "dev",
+      "group": "leave-medical",
+      "language": "zh",
+      "query": "帮我申请明天的年假，原因是去医院复查。",
+      "expected": "leave",
+      "rules": "leave",
+      "predicted": "leave",
+      "via": "leave · create"
+    },
+    {
+      "id": "dev-18",
+      "split": "dev",
+      "group": "leave-missing-day",
+      "language": "zh",
+      "query": "想休一天年假陪家人，还没选好日期，先帮我起草。",
+      "expected": "leave",
+      "rules": "leave",
+      "predicted": "leave",
+      "via": "leave · create"
+    },
+    {
+      "id": "dev-19",
+      "split": "dev",
+      "group": "leave-multi-day",
+      "language": "zh",
+      "query": "我要申请两天年假去外地办事。",
+      "expected": "leave",
+      "rules": "leave",
+      "predicted": "leave",
+      "via": "leave · create"
+    },
+    {
+      "id": "dev-20",
+      "split": "dev",
+      "group": "leave-family",
+      "language": "en",
+      "query": "I need a day off tomorrow due to a family event.",
+      "expected": "leave",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    },
+    {
+      "id": "dev-21",
+      "split": "dev",
+      "group": "ticket-projector",
+      "language": "zh",
+      "query": "新建一张IT工单，会议室投影仪没信号。",
+      "expected": "ticket",
+      "rules": "ticket",
+      "predicted": "ticket",
+      "via": "it · create"
+    },
+    {
+      "id": "dev-22",
+      "split": "dev",
+      "group": "ticket-network",
+      "language": "zh",
+      "query": "这边无线网老断，能帮忙开个维修工单吗？",
+      "expected": "ticket",
+      "rules": "ticket",
+      "predicted": "ticket",
+      "via": "it · create"
+    },
+    {
+      "id": "dev-23",
+      "split": "dev",
+      "group": "ticket-laptop",
+      "language": "zh",
+      "query": "笔记本蓝屏了，帮我向IT服务台报个故障吧。",
+      "expected": "ticket",
+      "rules": "ticket",
+      "predicted": "ticket",
+      "via": "it · create"
+    },
+    {
+      "id": "dev-24",
+      "split": "dev",
+      "group": "ticket-printer",
+      "language": "en",
+      "query": "Please create a ticket for replacing the printer toner.",
+      "expected": "ticket",
+      "rules": "ticket",
+      "predicted": "ticket",
+      "via": "it · create"
+    },
+    {
+      "id": "dev-25",
+      "split": "dev",
+      "group": "list-sorting",
+      "language": "zh",
+      "query": "只看我的申请，按照最新的排在前面。",
+      "expected": "list",
+      "rules": "list",
+      "predicted": "list",
+      "via": "requests · read"
+    },
+    {
+      "id": "dev-26",
+      "split": "dev",
+      "group": "list-repairs",
+      "language": "zh",
+      "query": "打开我的工单列表，我想核对之前的报修。",
+      "expected": "list",
+      "rules": "list",
+      "predicted": "list",
+      "via": "requests · read"
+    },
+    {
+      "id": "dev-27",
+      "split": "dev",
+      "group": "list-pending",
+      "language": "zh",
+      "query": "我上次交的单子还在等经理审批吗？",
+      "expected": "list",
+      "rules": "list",
+      "predicted": "list",
+      "via": "requests · read"
+    },
+    {
+      "id": "dev-28",
+      "split": "dev",
+      "group": "list-requests",
+      "language": "en",
+      "query": "Could you list my requests from the portal?",
+      "expected": "list",
+      "rules": "list",
+      "predicted": "list",
+      "via": "requests · read"
+    },
+    {
+      "id": "dev-29",
+      "split": "dev",
+      "group": "report-weekly",
+      "language": "zh",
+      "query": "给团队生成最近的知识库周报。",
+      "expected": "report",
+      "rules": "report",
+      "predicted": "report",
+      "via": "metrics · read"
+    },
+    {
+      "id": "dev-30",
+      "split": "dev",
+      "group": "report-low-feedback",
+      "language": "zh",
+      "query": "帮我复盘下近期的低分问题，哪些值得先修？",
+      "expected": "report",
+      "rules": "report",
+      "predicted": "report",
+      "via": "metrics · read"
+    },
+    {
+      "id": "dev-31",
+      "split": "dev",
+      "group": "report-unanswered",
+      "language": "zh",
+      "query": "本月有多少次提问没拿到有效证据？整理成报告。",
+      "expected": "report",
+      "rules": "report",
+      "predicted": "report",
+      "via": "metrics · read"
+    },
+    {
+      "id": "dev-32",
+      "split": "dev",
+      "group": "report-frequency",
+      "language": "zh",
+      "query": "分析一下高频问题，列出值得维护的知识点。",
+      "expected": "report",
+      "rules": "report",
+      "predicted": "report",
+      "via": "metrics · read"
+    },
+    {
+      "id": "dev-33",
+      "split": "dev",
+      "group": "onboard-new-hire",
+      "language": "zh",
+      "query": "我下周正式入职，在哪里看新员工入职指南？",
+      "expected": "onboard",
+      "rules": "onboard",
+      "predicted": "onboard",
+      "via": "onboard · read"
+    },
+    {
+      "id": "dev-34",
+      "split": "dev",
+      "group": "onboard-agenda",
+      "language": "zh",
+      "query": "新来的报到第一天一般要完成哪些事？",
+      "expected": "onboard",
+      "rules": "onboard",
+      "predicted": "onboard",
+      "via": "onboard · read"
+    },
+    {
+      "id": "dev-35",
+      "split": "dev",
+      "group": "onboard-steps",
+      "language": "zh",
+      "query": "刚领到工牌，接下来先去哪里办入职手续？",
+      "expected": "onboard",
+      "rules": "onboard",
+      "predicted": "onboard",
+      "via": "onboard · read"
+    },
+    {
+      "id": "dev-36",
+      "split": "dev",
+      "group": "onboard-checklist",
+      "language": "en",
+      "query": "Where is the onboarding checklist for a new engineer?",
+      "expected": "onboard",
+      "rules": "onboard",
+      "predicted": "onboard",
+      "via": "onboard · read"
+    },
+    {
+      "id": "dev-37",
+      "split": "dev",
+      "group": "employee-id",
+      "language": "zh",
+      "query": "填表的时候需要员工编号，查下我的工号。",
+      "expected": "employee",
+      "rules": "employee",
+      "predicted": "employee",
+      "via": "profile · read"
+    },
+    {
+      "id": "dev-38",
+      "split": "dev",
+      "group": "employee-login",
+      "language": "zh",
+      "query": "现在登录的究竟是哪个员工账号？",
+      "expected": "employee",
+      "rules": "employee",
+      "predicted": "employee",
+      "via": "profile · read"
+    },
+    {
+      "id": "dev-39",
+      "split": "dev",
+      "group": "employee-profile",
+      "language": "zh",
+      "query": "把我的员工资料调出来看看。",
+      "expected": "employee",
+      "rules": "employee",
+      "predicted": "employee",
+      "via": "profile · read"
+    },
+    {
+      "id": "dev-40",
+      "split": "dev",
+      "group": "employee-role",
+      "language": "zh",
+      "query": "当前账号的身份是管理员还是普通员工？",
+      "expected": "employee",
+      "rules": "employee",
+      "predicted": "employee",
+      "via": "profile · read"
+    },
+    {
+      "id": "dev-41",
+      "split": "dev",
+      "group": "notify-maintenance",
+      "language": "zh",
+      "query": "请起草明晚断网维护的内部通知。",
+      "expected": "notify",
+      "rules": "notify",
+      "predicted": "notify",
+      "via": "announcement · compose"
+    },
+    {
+      "id": "dev-42",
+      "split": "dev",
+      "group": "notify-fire",
+      "language": "zh",
+      "query": "为本周消防演习写一份全员通知。",
+      "expected": "notify",
+      "rules": "notify",
+      "predicted": "notify",
+      "via": "announcement · compose"
+    },
+    {
+      "id": "dev-43",
+      "split": "dev",
+      "group": "notify-reminder",
+      "language": "zh",
+      "query": "帮我拟个例会提醒，稍后我自己发到部门群。",
+      "expected": "notify",
+      "rules": "notify",
+      "predicted": "notify",
+      "via": "announcement · compose"
+    },
+    {
+      "id": "dev-44",
+      "split": "dev",
+      "group": "notify-parking",
+      "language": "zh",
+      "query": "地下停车场明天整修，帮忙拟个公告。",
+      "expected": "notify",
+      "rules": "notify",
+      "predicted": "notify",
+      "via": "announcement · compose"
+    },
+    {
+      "id": "dev-45",
+      "split": "dev",
+      "group": "other-payslip",
+      "language": "zh",
+      "query": "能把我上个月的工资单调出来吗？",
+      "expected": "other",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    },
+    {
+      "id": "dev-46",
+      "split": "dev",
+      "group": "other-known-ticket",
+      "language": "zh",
+      "query": "帮我看下 IT-105 现在修好没有。",
+      "expected": "other",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    },
+    {
+      "id": "dev-47",
+      "split": "dev",
+      "group": "other-social",
+      "language": "zh",
+      "query": "下班前给我讲个轻松的笑话。",
+      "expected": "other",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    },
+    {
+      "id": "dev-48",
+      "split": "dev",
+      "group": "other-translation",
+      "language": "zh",
+      "query": "翻译一下“请在这里签到”这句话。",
+      "expected": "other",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    },
+    {
+      "id": "dev-49",
+      "split": "dev",
+      "group": "other-access",
+      "language": "zh",
+      "query": "申请仓库只读权限需要找谁？",
+      "expected": "other",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    },
+    {
+      "id": "dev-50",
+      "split": "dev",
+      "group": "other-invoice",
+      "language": "zh",
+      "query": "出差结束后多久之内能报销车票？",
+      "expected": "other",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    },
+    {
+      "id": "dev-51",
+      "split": "dev",
+      "group": "other-leave-policy",
+      "language": "zh",
+      "query": "准备休假前，能讲讲请假流程吗？",
+      "expected": "other",
+      "rules": "policy",
+      "predicted": "policy",
+      "via": "leave · policy"
+    },
+    {
+      "id": "dev-52",
+      "split": "dev",
+      "group": "other-preference",
+      "language": "zh",
+      "query": "记住以后尽量回答得简短些。",
+      "expected": "other",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    },
+    {
+      "id": "dev-53",
+      "split": "dev",
+      "group": "other-metrics",
+      "language": "zh",
+      "query": "按模式统计最近的请求量。",
+      "expected": "other",
+      "rules": "report",
+      "predicted": "report",
+      "via": "metrics · read"
+    },
+    {
+      "id": "dev-54",
+      "split": "dev",
+      "group": "other-booking",
+      "language": "zh",
+      "query": "帮忙订一张明晚从深圳到上海的机票。",
+      "expected": "other",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    },
+    {
+      "id": "dev-55",
+      "split": "dev",
+      "group": "other-negative",
+      "language": "zh",
+      "query": "不要帮我申请年假，我已经和主管协商好了。",
+      "expected": "other",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    },
+    {
+      "id": "dev-56",
+      "split": "dev",
+      "group": "other-weather",
+      "language": "en",
+      "query": "Is it going to rain in Shenzhen this weekend?",
+      "expected": "other",
+      "rules": "other",
+      "predicted": "other",
+      "via": "no match"
+    }
+  ]
+}
